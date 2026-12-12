@@ -6,7 +6,7 @@ LionBoost is released under the GNU General Public License, version 2 or later (
 
 | Component | Copyright | Licence |
 |---|---|---|
-| WP Rocket 3.24.4, the code LionBoost is based on | 2013-2026 WP Media and the contributors listed in [contributors.txt](contributors.txt) | GPL-2.0-or-later |
+| WP Rocket 3.24.4, the code LionBoost is based on | 2013-2026 WP Media and contributors | GPL-2.0-or-later |
 
 LionBoost is based on the open-source WP Rocket by WP Media. It is not affiliated with or endorsed by WP Media. "WP Rocket" is a trademark of its owner and is used here only to credit the original project.
 

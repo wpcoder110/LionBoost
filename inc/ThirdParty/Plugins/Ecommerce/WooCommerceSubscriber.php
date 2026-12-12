@@ -61,6 +61,8 @@ class WooCommerceSubscriber implements Event_Manager_Aware_Subscriber_Interface 
 			$events['update_option_woocommerce_checkout_page_id']         = [ 'after_update_single_option', 10, 2 ];
 			$events['update_option_woocommerce_myaccount_page_id']        = [ 'after_update_single_option', 10, 2 ];
 			$events['update_option_woocommerce_default_customer_address'] = [ 'after_update_single_option', 10, 2 ];
+			$events['update_option_woocommerce_coming_soon']              = [ 'clean_cache_after_store_visibility_change', 10, 2 ];
+			$events['update_option_woocommerce_store_pages_only']         = [ 'clean_cache_after_store_visibility_change', 10, 2 ];
 
 			$events['shutdown']                           = 'maybe_update_config';
 			$events['woocommerce_save_product_variation'] = 'clean_cache_after_woocommerce_save_product_variation';
@@ -176,6 +178,24 @@ class WooCommerceSubscriber implements Event_Manager_Aware_Subscriber_Interface 
 
 		// Regenerate the config file.
 		lionboost_generate_config_file();
+	}
+
+	/**
+	 * Clears the whole cache when WooCommerce's "coming soon" store visibility changes,
+	 * so visitors don't keep getting cached "coming soon" pages after launch (or the shop after it closes).
+	 *
+	 * @param mixed $old_value Previous option value.
+	 * @param mixed $value     New option value.
+	 * @return bool True when the cache was cleared.
+	 */
+	public function clean_cache_after_store_visibility_change( $old_value, $value ): bool {
+		if ( $old_value === $value ) {
+			return false;
+		}
+
+		lionboost_clean_domain();
+
+		return true;
 	}
 
 	/**

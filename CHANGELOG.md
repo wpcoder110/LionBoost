@@ -18,6 +18,7 @@ First release, based on WP Rocket 3.24.4 (GPLv2 or later).
 - A guard that stops LionBoost from running next to WP Rocket or another page cache plugin.
 - Updates from GitHub releases for the GitHub edition, with WordPress.org taking priority once LionBoost is listed there.
 - Release zip builder for the GitHub and WordPress.org editions.
+- Clears the cache when WooCommerce's "coming soon" mode is switched on or off, so visitors don't keep seeing a cached "coming soon" page after the shop opens.
 
 ### Security
 - Includes WP Rocket's fix for CVE-2026-125812 (fixed upstream in 3.24.2).

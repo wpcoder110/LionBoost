@@ -90,4 +90,5 @@ Turn the last option you changed back off and clear the cache. Delay JavaScript 
 * New settings design.
 * Refuses to run next to WP Rocket or another page cache plugin.
 * GitHub release updates for the GitHub edition.
+* Clears the cache when WooCommerce's coming soon mode is switched on or off.
 * Security: includes WP Rocket's fix for CVE-2026-125812, blocks scripts in cache folders and hides the debug log.
