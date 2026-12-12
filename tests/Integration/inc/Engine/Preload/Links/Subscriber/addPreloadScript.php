@@ -1,0 +1,51 @@
+<?php
+
+namespace LionBoost\Tests\Integration\inc\Engine\Preload\Links\Subscriber;
+
+use LionBoost\Tests\Integration\TestCase;
+
+/**
+ * Test class covering \LionBoost\Engine\Preload\Links\Subscriber::add_preload_script
+ *
+ * @group  PreloadLinks
+ */
+class Test_AddPreloadScript extends TestCase {
+	private $preload_links;
+
+	public function tear_down() {
+		parent::tear_down();
+
+		unset( $_GET['nolionboost'] );
+		remove_filter( 'pre_get_lionboost_option_preload_links', [ $this, 'set_preload_links' ] );
+
+		wp_dequeue_script('lionboost-browser-checker');
+		wp_dequeue_script('lionboost-preload-links');
+	}
+
+	/**
+	 * @dataProvider configTestData
+	 */
+	public function testShouldDoExpected( $config, $expected ) {
+		if ( $config['bypass'] ) {
+			$_GET['nolionboost'] = 1;
+		}
+
+		$this->preload_links = $config['options']['preload_links'];
+
+		add_filter( 'pre_get_lionboost_option_preload_links', [ $this, 'set_preload_links' ] );
+
+		do_action( 'wp_enqueue_scripts' );
+
+		if ( false === $expected ) {
+			$this->assertFalse( wp_script_is( 'lionboost-browser-checker' ) );
+			$this->assertFalse( wp_script_is( 'lionboost-preload-links' ) );
+		} else {
+			$this->assertTrue( wp_script_is( 'lionboost-browser-checker' ) );
+			$this->assertTrue( wp_script_is( 'lionboost-preload-links' ) );
+		}
+	}
+
+	public function set_preload_links() {
+		return $this->preload_links;
+	}
+}

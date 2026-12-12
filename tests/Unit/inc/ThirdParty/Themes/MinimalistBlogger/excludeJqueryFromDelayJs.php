@@ -1,0 +1,27 @@
+<?php
+namespace LionBoost\Tests\Unit\inc\ThirdParty\Themes\MinimalistBlogger;
+
+use LionBoost\Tests\Unit\TestCase;
+use LionBoost\ThirdParty\Themes\MinimalistBlogger;
+
+/**
+ * Test class covering \LionBoost\ThirdParty\Themes\MinimalistBlogger::exclude_jquery_from_delay_js
+ *
+ * @group  ThirdParty
+ */
+class Test_ExcludeJqueryFromDelayJs extends TestCase {
+	protected $subscriber;
+
+	protected function setUp(): void
+	{
+		parent::setUp();
+		$this->subscriber = new MinimalistBlogger();
+	}
+
+	/**
+	 * @dataProvider configTestData
+	 */
+	public function testShouldReturnAsExpected($config, $expected) {
+		$this->assertEquals($expected, $this->subscriber->exclude_jquery_from_delay_js($config['excluded']));
+	}
+}

@@ -1,0 +1,530 @@
+// compressedFilenamePattern: ../../assets/css/lb-admin-rtl.css
+
+/*-----------------------------------------------*\
+
+Author: Thomas Geisen (www.thomasgeisen.fr)
+Method : SUITCSS (modified)
+
+--- This file is only for RTL languages
+
+\*-----------------------------------------------*/
+
+//--> Abstracts
+@import "abstracts/_variables";
+@import "abstracts/_mixins";
+
+
+// base/base
+.lb-wrap {
+    margin: 0 -20px 0 0;
+}
+
+#hs-beacon{
+    iframe:nth-child(1){
+        right: inherit !important;
+        left: 18px !important;
+    }
+    iframe:nth-child(2){
+        right: inherit !important;
+        left: 6px !important;
+    }
+}
+
+
+// layout/Content
+.lb-Content{
+    border: 1px solid $cGrey;
+    border-right: none;
+
+    // Dashboard: transparent container, no border.
+    &.isNotFull[data-page="dashboard"]{
+        border: none;
+    }
+}
+
+// layout/Page (Dashboard columns)
+.lb-Dashboard{
+    &-main{
+        border-radius: 4px 0 0 4px;
+
+        @include respond-to('md') {
+            border-radius: 4px;
+        }
+    }
+
+    &-sidebar-section--ribbon:before{
+        right: auto;
+        left: $space*2;
+    }
+
+    // Dashboard sidebar content, mirrored.
+    &-sidebar{
+        // Add-on cards: check list bullets on the right.
+        .lb-addonCard-list li{
+            padding-left: 0;
+            padding-right: $space*3;
+
+            &:before{
+                right: 0;
+                left: auto;
+            }
+        }
+
+        // Add-on cards: room for the close button on the left.
+        .lb-addonCard-title{
+            padding-right: 0;
+            padding-left: $space*3;
+        }
+
+        // License banners: close button on the left, arrow of the buttons mirrored.
+        .lionboost-renew-cta::after{
+            margin-right: $space;
+            margin-left: 0;
+            transform: scaleX(-1);
+        }
+
+        .lb-notice-close{
+            right: auto;
+            left: $space*1.5;
+        }
+    }
+}
+
+// layout/Sidebar
+.lb-Sidebar{
+    &-notice{
+        border: 1px solid $cGreyLight1;
+        border-right: 2px solid $cBlue;
+    }
+    .lb-Sidebar-info h4 {
+        padding-left: inherit;
+        padding-right: $space*7;
+    }
+}
+
+
+
+
+// layout/Header
+.lb-Header{
+    padding-left: 0;
+    padding-right: $space*2;
+    border-radius: 0 4px 4px 0;
+
+    @include respond-to('xs') {
+        padding-right: 0;
+    }
+
+    &-logo{
+        padding-right: 0;
+        padding-left: $space*2;
+    }
+}
+
+// components/menuItem
+.lb-menuItem:not(.lb-menuItem--sub).isActive,
+.lb-menuGroup.has-active{
+    box-shadow: inset -2px 0 0 $cOrange;
+}
+
+.lb-menuGroup.is-open{
+    box-shadow: inset -1px 0 0 $cGreyLighter1;
+}
+
+
+
+// components/sectionHeader
+.lb-sectionHeader{
+    &:before{
+        left: inherit;
+        right: 0;
+    }
+    .lb-title1{
+        &:before{
+            margin-left: 24px;
+            margin-right: 0;
+        }
+    }
+}
+
+
+
+// components/optionHeader
+.lb-optionHeader{
+    .lb-title2 {
+        padding-right: 0;
+        padding-left: 40px;
+    }
+}
+
+
+
+// components/infoAction
+.lb-infoAction{
+    &:before{
+        right: -26px;
+    }
+}
+
+
+// components/fieldWarning
+.lb-fieldWarning{
+    padding: $space*2 56px $space*3 $space*2;
+
+    &:after{
+        left: inherit;
+        right: 20px;
+    }
+
+    &:before{
+        left: inherit;
+        right: -$space*2;
+    }
+
+    &-title:before{
+        left: inherit;
+        right: -$space*5;
+    }
+  &.lb-radio-warning{
+	margin-left: 0;
+	margin-right: -32px;
+	&:after{
+	  left: inherit;
+	  right: 40px;
+	}
+  }
+}
+@media only screen and (max-width: 400px) {
+  .lb-fieldWarning{
+	&.lb-radio-warning{
+	  margin-left: 0;
+	  margin-right: -32px;
+	  .lb-button{
+		padding-right: 8px;
+		padding-left: 32px;
+	  }
+	}
+  }
+}
+@media only screen and (max-width: 350px) {
+  .lb-radio-buttons {
+	padding-left:0;
+	padding-right:24px;
+  }
+  .lb-fieldWarning{
+	&.lb-radio-warning{
+	  margin-left: 0;
+	  margin-right: -24px;
+	  padding-left: 0;
+	  padding-right: 30px;
+	  .lb-button{
+		white-space:normal;
+		padding-right: 8px;
+		padding-left: 25px;
+	  }
+	}
+  }
+}
+
+// components/fields/checkbox
+.lb-checkbox{
+    padding-left: 0;
+    padding-right: $space*4;
+
+    [type="checkbox"]:not(:checked),
+    [type="checkbox"]:checked {
+        right: -9999px;
+    }
+
+    [type="checkbox"]:not(:checked) + label:before,
+    [type="checkbox"]:checked + label:before {
+        left:inherit;
+        right: 0;
+    }
+
+    [type="checkbox"]:not(:checked) + label:after,
+    [type="checkbox"]:checked + label:after {
+        left: inherit;
+        right: 2px;
+    }
+}
+
+// components/addon - user cache card
+.add-on-container--user-cache{
+    .lb-addon-text{
+        margin-left: inherit;
+        margin-right: $space*6;
+
+        @include respond-to('md') {
+            margin-right: $space*2;
+        }
+
+        @include respond-to('sm') {
+            margin-right: $space*6;
+        }
+
+        @include respond-to('xs') {
+            margin-right: 0;
+        }
+    }
+}
+
+// components/fields/radio
+.lb-radio{
+    padding-left: 0;
+    padding-right: $space*11;
+
+    [type="checkbox"]:not(:checked),
+    [type="checkbox"]:checked {
+        right: -9999px;
+    }
+
+    [type="checkbox"]:not(:checked) + label:before,
+    [type="checkbox"]:checked + label:before {
+        left:inherit;
+        right: 0;
+    }
+
+    [type="checkbox"]:not(:checked) + label:after,
+    [type="checkbox"]:checked + label:after {
+        left: inherit;
+        right: 3px;
+    }
+
+    [type="checkbox"]:checked + label:after {
+        right: 33px;
+    }
+
+    [type="checkbox"]:checked + label .lb-radio-ui,
+    [type="checkbox"]:not(:checked) + label .lb-radio-ui:before,
+    [type="checkbox"]:checked + label .lb-radio-ui:after {
+        right: 4px;
+    }
+
+    // OFF text
+    [type="checkbox"]:not(:checked) + label .lb-radio-ui:before {
+        right: 27px;
+    }
+
+    // Reverse label/checkbox
+    &--reverse{
+        padding-left: 0;
+        padding-right: $space*9;;
+
+        // The box
+        [type="checkbox"]:not(:checked) + label:before,
+        [type="checkbox"]:checked + label:before {
+            right:0;
+            left: inherit;
+        }
+
+        // The ball
+        [type="checkbox"]:not(:checked) + label:after,
+        [type="checkbox"]:checked + label:after {
+            right: 33px;
+            left: inherit;
+        }
+
+        // Checked ball
+        [type="checkbox"]:checked + label:after {
+            right: 3px;
+            left: inherit;
+        }
+
+        [type="checkbox"]:checked + label .lb-radio-ui,
+        [type="checkbox"]:not(:checked) + label .lb-radio-ui:before,
+        [type="checkbox"]:checked + label .lb-radio-ui:after {
+            right: 15px;
+            left: inherit;
+        }
+
+        // OFF text
+        [type="checkbox"]:not(:checked) + label .lb-radio-ui:before {
+            right: 6px;
+            left: inherit;
+        }
+    }
+}
+
+
+
+// components/fields/multiple
+.lb-multiple{
+    .lb-button{
+        margin-right: $space*2;
+        margin-left: 0;
+    }
+    &-close{
+        margin-right: 0;
+        margin-left: $space*2;
+    }
+}
+
+
+
+// components/addon
+.lb-addon{
+    .lb-flex > div{
+        text-align: right;
+    }
+
+    .lb-addon-text{
+        margin-left: inherit;
+        margin-right: $space*4;
+
+        @include respond-to('md') {
+            margin-right: $space*2;
+        }
+
+        @include respond-to('sm') {
+            margin-right: $space*4;
+        }
+
+        @include respond-to('xs') {
+            margin-right: 0;
+        }
+    }
+}
+
+
+
+// components/tools
+.lb-tools{
+    &-col{
+        &:first-child{
+            padding-right: $space*9;
+            padding-left: $space*3;
+        }
+
+        &:last-child{
+            text-align: left;
+
+            @include respond-to('xs') {
+                text-align: right;
+            }
+        }
+    }
+    &-label:before{
+        left: inherit;
+        right: 0;
+    }
+}
+
+
+
+// components/field
+.lb-field{
+    .lb-flex--egal>div:last-child {
+        text-align: left;
+    }
+    &-list li:before{
+        display: inline-block;
+        margin-right: 0;
+        margin-left: $space;
+    }
+
+    // Split field
+    &--split{
+        padding-right: 0;
+    }
+    &--split+.lb-field--split {
+        padding-left: 0;
+        padding-right: 16px;
+    }
+    // Children
+    &--children{
+        padding-left: 0;
+        padding-right: $space*4;
+
+        &.lb-field--textarea{
+            padding-left: $space*10;
+            padding-right: $space*4;
+
+            @include respond-to('md') {
+                padding-left: $space*4;
+                padding-right: 0;
+            }
+
+            @include respond-to('xs') {
+                padding-left: 0;
+            }
+        }
+	  &.no-space{
+		padding-right:0;
+	  }
+    }
+    // Checkbox
+    &--checkbox .lb-field-description{
+        margin-left: 0;
+        margin-right: $space*4;
+    }
+    // Checkbox radio
+    &--radio .lb-field-description{
+        margin-left: 0;
+        margin-right: $space*11;
+    }
+
+}
+
+
+// components/adblock
+.lb-adblock{
+    img{
+        margin-right: 0;
+        margin-left: $space*2;
+    }
+    &-close{
+        right: inherit;
+        left: $space*3;
+    }
+}
+
+
+// components/notice
+.lb-notice{
+    background-position: 10% bottom;
+
+    &-container{
+        padding: 24px 40px 24px 25%;
+    }
+    &-close{
+        right: inherit;
+        left: $space*3;
+    }
+}
+
+
+// Score metric tooltips (inner pages sidebar and Dashboard card): the sides are swapped, the columns being mirrored.
+.lb-ri-score-widget__metric-column:not(:first-child) .lb-ri-score-widget__metric-info .lb-tooltip,
+.lb-dash-score__metric:nth-last-child(-n + 2) .lb-ri-score-widget__metric-info .lb-tooltip {
+    left: 18px;
+    right: auto;
+
+    &:before {
+        left: -14px;
+        right: auto;
+        border-left: none;
+        border-right: 8px solid #0e1428;
+    }
+}
+
+.lb-ri-score-widget__metric-column:first-child .lb-ri-score-widget__metric-info .lb-tooltip,
+.lb-dash-score__metric:nth-child(-n + 2) .lb-ri-score-widget__metric-info .lb-tooltip {
+    left: auto;
+    right: 16px;
+
+    &:before {
+        left: auto;
+        right: -8px;
+        border-right: none;
+        border-left: 8px solid #0e1428;
+    }
+}
+
+/*-----------------------------------------------*\
+    WAP support chat launcher button
+\*-----------------------------------------------*/
+.wap-chat-column__launcher,
+.lb-support-launcher {
+    padding: 10px 12px 10px 16px !important;
+}

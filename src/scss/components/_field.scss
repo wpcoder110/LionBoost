@@ -1,0 +1,345 @@
+// main: ../main.scss
+
+/*-----------------------------------------------*\
+
+    Field container
+
+\*-----------------------------------------------*/
+
+.lb-field{
+    padding: $space*2 0;
+    @include transition(opacity,150ms);
+
+    & + .lb-field,
+    & + .lb-warningContainer{
+        border-top: 1px solid $cGrey;
+    }
+
+    &:first-child{
+        padding-top: 0;
+    }
+
+    &:last-child{
+        padding-bottom: 0;
+    }
+
+    &-description{
+        margin-top: 4px;
+        color: $cGreyDark2;
+        @include font-size(13,20);
+
+        .lb-js-popin{
+            color: $cGreyDark1;
+            text-decoration: underline;
+
+            &:hover,
+            &:focus{
+                color: $cBlue;
+            }
+        }
+
+        a:hover,
+        a:focus{
+            color: $cBlue;
+        }
+
+        &-helper{
+            color: $cGreenDark1;
+        }
+    }
+
+    &-description-label{
+        @include font-size(14,20);
+        font-weight: 500;
+        color: $cGreyDark2;
+    }
+
+    &-list{
+        margin: 0;
+        color: $cGreyDark2;
+        font-weight: 500;
+
+        li{
+            &+li{
+                margin-top: $space*2;
+            }
+
+            &:before{
+                position: relative;
+                top: 3px;
+                margin-right: $space;
+                color: $cBlueDark1;
+                @include font-size(18,20);
+            }
+        }
+
+        a{
+            text-decoration: none;
+
+            &:hover,
+            &:focus{
+                color: $cBlue;
+            }
+        }
+    }
+
+    &-betweenText{
+        margin: 0 $space*2;
+        font-weight: bold;
+    }
+
+    .lb-button{
+        margin: $space 0;
+    }
+
+    .lb-flex{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        @include respond-to('xs') {
+            text-align: left;
+            flex-direction: column;
+        }
+    }
+
+    .lb-flex--egal > div{
+        flex: 0 0 50%;
+
+        @include respond-to('xs') {
+            width: 100%;
+        }
+
+        &:last-child{
+            text-align: right;
+
+            @include respond-to('xs') {
+                text-align: left;
+            }
+        }
+
+        .lb-field-description{
+            font-style: normal;
+            color: $cGreyDark2;
+        }
+    }
+
+    p{
+        margin-bottom: 0;
+    }
+
+    label{
+        font-weight: 500;
+    }
+
+    h4{
+        @include font-size(14,24);
+    }
+
+    &.lb-isDisabled {
+        label {
+            color: #8a8b8d;
+        }
+    }
+    // Parent field
+    &.lb-isParent{
+        padding-bottom: 0;
+        margin-bottom: $space*2;
+    }
+
+    &.lb-Delayjs{
+        margin-top: $space*2;
+    }
+
+    &.lb-NoPaddingBottom{
+	  padding-bottom: 0;
+	}
+
+    &.lb-isLastElem{
+        margin-top: $space*2;
+    }
+
+    &.lb-isHidden{
+        display: none;
+    }
+
+    .lb-isHidden{
+        display: none;
+    }
+
+
+    // Children field
+    &--children{
+        display: none;
+        padding-left: $space*4;
+
+        &.lb-isOpen{
+            display: block;
+        }
+
+        &.lb-field--textarea{
+            padding-right: $space*10;
+
+            @include respond-to('md') {
+                padding-right: $space*4;
+            }
+
+            @include respond-to('xs') {
+                padding-right: 0;
+            }
+        }
+	  &.no-space{
+		padding-left:0;
+	  }
+    }
+    // Checkbox
+    &--checkbox{
+        .lb-field-description{
+            margin-left: $space*4;
+        }
+    }
+
+    &--checkbox.lb-isDisabled {
+        .lb-field-description {
+            color: #b0b0b1;
+        }
+    }
+
+    // Checkbox radio
+    &--radio{
+        padding: $space*3 $space*2;
+
+        &:first-child{
+            padding-top: $space;
+        }
+
+        &:last-child{
+            padding-bottom: $space;
+        }
+
+        .lb-field-description{
+            margin-left: $space*11;
+
+            button{
+                color: $cGreyDark2;
+            }
+        }
+
+        label{
+            @extend .lb-title3;
+        }
+    }
+
+    // Fields 2 columns
+    &--split{
+        display: inline-block;
+        width: 50%;
+        padding-right: $space*2;
+        padding-bottom: 0;
+
+        & + .lb-field--split{
+            padding-left: $space*2;
+            padding-right: 0;
+
+            &:nth-child(2){
+                padding-top: 0;
+                border-top: none;
+            }
+        }
+    }
+
+    // Special for cache lifespan
+    &--cache{
+        .lb-field--number,
+        .lb-field--select{
+            display: inline-block;
+            padding-top: 0;
+            width: auto;
+            padding-bottom: 0;
+            font-weight: bold;
+        }
+
+        .lb-field--select{
+            position: relative;
+            padding-left: $space;
+            top: -2px;
+            border-top: none;
+        }
+
+        .lb-field--number .lb-text input[type=number]{
+            background: $cGreyLight2;
+            height: 35px;
+            border: 1px solid $cGrey;
+            font-family: inherit;
+            font-size: 1em;
+        }
+
+        .lb-field-description{
+            margin: $space 0;
+            color: $cGreenDark1;
+        }
+
+        .lb-field-description-label{
+            color: $cBlack;
+        }
+    }
+
+  	&--textarea {
+	  .lb-field-description {
+		pre {
+		  background: rgba(0, 0, 0, .07);
+		  padding: 1em;
+		  margin: 1em 0 0;
+		  white-space: normal;
+		  code {
+			background: transparent;
+			-webkit-touch-callout: all;
+			-webkit-user-select: all;
+			-khtml-user-select: all;
+			-moz-user-select: all;
+			-ms-user-select: all;
+			user-select: all;
+			color: $cBlack;
+		  }
+		}
+	  }
+	}
+
+    // Highlight applied after a recommendation scrolls the field into view.
+    // Drawn behind the field so the field's own spacing never changes, it extends into the spacing around it.
+    &--highlighted{
+        position: relative;
+        isolation: isolate;
+
+        &::before{
+            content: "";
+            position: absolute;
+            inset-block: var(--lb-highlight-top, 0px) calc(-1 * var(--lb-highlight-end, 0px) + var(--lb-highlight-bottom, 0px));
+            inset-inline: var(--lb-highlight-inset, -#{$space*2});
+            z-index: -1;
+            border-radius: 4px;
+            background-color: $cPrimarySubtle;
+            pointer-events: none;
+            animation: lb-field-highlight 2s ease-out;
+
+            @media (prefers-reduced-motion: reduce){
+                animation: none;
+            }
+        }
+
+        &:first-child::before{
+            inset-block-start: var(--lb-highlight-top, -#{$space*2});
+        }
+    }
+}
+
+@keyframes lb-field-highlight{
+    0%,
+    75%{
+        background-color: $cPrimarySubtle;
+    }
+
+    100%{
+        background-color: transparent;
+    }
+}

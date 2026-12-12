@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# Builds an installable LionBoost zip.
+#
+#   bin/build-release.sh github   # GitHub release: includes the GitHub updater
+#   bin/build-release.sh wporg    # WordPress.org: no updater of its own
+#
+# The zip is written to build/lionboost.zip (github) or build/lionboost-wporg.zip.
+# Assets in assets/ must already be built (npm run build:js && npm run build:css).
+set -euo pipefail
+
+TARGET="${1:-github}"
+case "$TARGET" in
+	github) ZIP_NAME="lionboost.zip" ;;
+	wporg) ZIP_NAME="lionboost-wporg.zip" ;;
+	*) echo "Usage: $0 github|wporg" >&2; exit 1 ;;
+esac
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+WORK="$(mktemp -d)"
+trap 'rm -rf "$WORK"' EXIT
+DEST="$WORK/lionboost"
+mkdir -p "$DEST" "$ROOT/build"
+
+# Tracked files of the working tree, minus the export-ignore paths.
+cd "$ROOT"
+git ls-files -z --cached --others --exclude-standard | while IFS= read -r -d '' file; do
+	attr="$(git check-attr export-ignore -- "$file" | awk -F': ' '{print $3}')"
+	[ "$attr" = "set" ] && continue
+	[ -f "$file" ] || continue
+	mkdir -p "$DEST/$(dirname "$file")"
+	cp -p "$file" "$DEST/$file"
+done
+
+# Source maps are for development only.
+find "$DEST/assets" -name '*.map' -delete
+
+# Runtime Composer packages only. inc/Dependencies is already committed.
+cp "$ROOT/composer.json" "$DEST/composer.json"
+composer install --working-dir="$DEST" --no-dev --no-scripts --no-interaction --prefer-dist --optimize-autoloader --quiet
+rm -f "$DEST/composer.lock"
+
+# Vendor packages ship only what runs: no VCS data, tests or docs.
+find "$DEST/vendor" -type d \( -name .git -o -name tests -o -name Tests -o -name test -o -name docs -o -name .github \) -prune -exec rm -rf {} +
+find "$DEST/vendor" -type f \( -name 'phpunit.xml*' -o -name '.gitattributes' -o -name '.gitignore' -o -name '.travis.yml' \) -delete
+
+if [ "$TARGET" = "wporg" ]; then
+	rm -rf "$DEST/inc/Engine/GitHubUpdater"
+	sed -i '/lionboost-github-updater:start/,/lionboost-github-updater:end/d' "$DEST/inc/main.php"
+	composer dump-autoload --working-dir="$DEST" --no-dev --optimize --quiet
+	if grep -rIl "GitHubUpdater\|lionboost-github-updater" "$DEST" --exclude-dir=vendor; then
+		echo "The WordPress.org build still mentions the GitHub updater." >&2
+		exit 1
+	fi
+fi
+
+# Every PHP file must parse.
+find "$DEST" -name '*.php' -not -path '*/vendor/*' -print0 | xargs -0 -n 50 -P 4 php -l > /dev/null
+
+rm -f "$ROOT/build/$ZIP_NAME"
+(cd "$WORK" && zip -qr "$ROOT/build/$ZIP_NAME" lionboost)
+echo "Built build/$ZIP_NAME"

@@ -1,0 +1,93 @@
+=== LionBoost ===
+Contributors: redlionstech
+Tags: cache, performance, minify, lazy load, page speed
+Requires at least: 5.8
+Tested up to: 7.1
+Requires PHP: 7.4
+Stable tag: 0.1.0
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Page caching, file optimization, lazy loading and database cleanup to make WordPress sites faster. No account, no API key, no external service.
+
+== Description ==
+
+LionBoost speeds up WordPress by serving cached HTML pages and trimming what each page loads. Everything runs on your own server. LionBoost needs no account or licence key and sends no usage data.
+
+= Caching =
+
+* Page cache with separate files for mobile and logged-in users
+* Cache preload from your sitemap, and preload of links on hover
+* Automatic cache purge when content changes, plus a scheduled purge
+* Browser caching and GZIP rules for Apache
+
+= File optimization =
+
+* Minify CSS and JavaScript
+* Combine JavaScript files
+* Load JavaScript deferred
+* Delay JavaScript until the visitor interacts with the page
+* Combine Google Fonts and load them with font-display swap
+* Host Google Fonts on your own server
+
+= Media =
+
+* Lazy load images, iframes, videos and CSS background images
+* Replace YouTube iframes with a preview image until clicked
+* Add missing width and height to images
+* Disable WordPress emoji
+
+= Database =
+
+* Clean post revisions, auto drafts, trashed posts, spam and trashed comments and expired transients
+* Optimize tables, by hand or on a schedule
+
+= Add-ons and compatibility =
+
+* Cloudflare, Sucuri and Varnish cache purge
+* WebP compatibility with popular image plugins
+* Rules for common hosts, themes, page builders, e-commerce and translation plugins
+
+LionBoost is based on the open-source WP Rocket plugin by WP Media, released under the GPL. LionBoost is not affiliated with or endorsed by WP Media.
+
+== Installation ==
+
+1. Upload the `lionboost` folder to `/wp-content/plugins/`, or install the zip from Plugins > Add New > Upload Plugin.
+2. Activate LionBoost from the Plugins screen. Page caching starts right away.
+3. Open Settings > LionBoost to turn on file optimization, lazy loading and the other options.
+
+Deactivate any other page cache plugin first. LionBoost will not activate next to WP Rocket or another page cache plugin, because two page caches on one site conflict.
+
+== Frequently Asked Questions ==
+
+= Does LionBoost send any data to an outside server? =
+
+LionBoost has no tracking, no licence check and no remote service of its own. A few options you turn on yourself contact other services:
+
+* Cloudflare add-on: calls the Cloudflare API with the key you enter, to purge the Cloudflare cache. [Cloudflare terms](https://www.cloudflare.com/website-terms/), [privacy policy](https://www.cloudflare.com/privacypolicy/).
+* Sucuri add-on: calls the Sucuri firewall API with the key you enter, to purge its cache. [Sucuri terms](https://sucuri.net/terms/), [privacy policy](https://sucuri.net/privacy/).
+* Host Google Fonts locally: downloads the font files your pages use from Google Fonts once, then serves them from your server. [Google terms](https://policies.google.com/terms), [privacy policy](https://policies.google.com/privacy).
+* YouTube preview image: shows the video's thumbnail from YouTube's image server until the visitor clicks play. [Google terms](https://policies.google.com/terms), [privacy policy](https://policies.google.com/privacy).
+* GitHub edition only: checks the public LionBoost releases on GitHub for updates. It sends no site address. [GitHub terms](https://docs.github.com/site-policy/github-terms/github-terms-of-service), [privacy policy](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement).
+
+= How does LionBoost get updates? =
+
+Through WordPress.org, like any plugin listed there. The GitHub edition of the plugin can also check the public LionBoost GitHub releases for updates. Once LionBoost is listed on WordPress.org, WordPress.org updates take priority.
+
+= Can I use LionBoost with WP Rocket? =
+
+No. Both are page cache plugins and would overwrite each other's files. LionBoost refuses to activate while WP Rocket is active, and pauses itself if WP Rocket is turned on later.
+
+= My site looks broken after turning on an option. What do I do? =
+
+Turn the last option you changed back off and clear the cache. Delay JavaScript and Combine JavaScript are the options most likely to need exclusions for some themes and plugins.
+
+== Changelog ==
+
+= 0.1.0 =
+* First release, based on WP Rocket 3.24.4.
+* Removed every feature that needed a WP Media account or server: licence, RocketCDN, Rocket Insights, Remove Unused CSS, Critical Path CSS, the AI assistant, remote exclusion lists, tracking and the WP Media updater.
+* New settings design.
+* Refuses to run next to WP Rocket or another page cache plugin.
+* GitHub release updates for the GitHub edition.
+* Security: includes WP Rocket's fix for CVE-2026-125812, blocks scripts in cache folders and hides the debug log.

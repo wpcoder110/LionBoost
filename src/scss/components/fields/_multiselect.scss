@@ -1,0 +1,85 @@
+// main: ../../main.scss
+
+/*-----------------------------------------------*\
+
+    Multiple select field
+
+\*-----------------------------------------------*/
+
+.lb-multiple-select {
+ .lb-list {
+   border: 2px solid $cGreyLight4;
+   background-color: $cWhite;
+   border-radius: 5px;
+   padding: 10px;
+   margin: 8px 0;
+   .lb-list-header {
+
+	 .lb-multiple-select-exclude_js_ads:before {
+	   font-family: "lb-icomoon";
+	   content: '\e9b7';
+	   padding-right: 8px;
+	 }
+
+	 .lb-multiple-select-exclude_js_plugins:before {
+	   font-family: "lb-icomoon";
+	   content: '\e991';
+	   padding-right: 8px;
+	 }
+
+	 .lb-multiple-select-exclude_js_themes:before {
+	   font-family: "lb-icomoon";
+	   content: '\e927';
+	   padding-right: 8px;
+	 }
+
+	 display: flex;
+	 justify-content: space-between;
+	 .lb-list-header-arrow {
+		width: 15px;
+	   cursor: pointer;
+	   display: flex;
+	   transform: rotate(180deg);
+	 }
+
+	 h3 {
+	   font-weight: 500;
+	   color: $cBlack;
+	   @include font-size(14,21);
+	 }
+   }
+   .lb-list-body {
+	 display: none;
+	 li {
+	   padding-left: 30px;
+	   .lb-checkbox {
+		 img {
+		   width: 15px;
+		 }
+	   }
+	 }
+   }
+   &.open {
+	 .lb-list-body {
+	   display: block;
+
+	   .lb-checkbox label {
+		 color: $cGreyDark3;
+	   }
+
+	   .lb-checkbox input[checked="checked"] + label {
+		 color: $cGreyDark4;
+	   }
+	 }
+	 .lb-list-header {
+	   border-bottom: 1px solid $cGreyLight4;
+	   margin-bottom: 10px;
+	   padding-bottom: 5px;
+	 }
+	 .lb-list-header-arrow {
+	   transform: rotate(0deg);
+	 }
+   }
+
+ }
+}

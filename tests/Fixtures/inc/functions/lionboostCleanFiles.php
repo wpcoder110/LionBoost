@@ -1,0 +1,236 @@
+<?php
+
+return [
+	// Use in tests when the test data starts in this directory.
+	'vfs_dir'   => 'wp-content/cache/',
+
+	// Test data.
+	'test_data' => [
+		'shouldBailOutWhenNoURLsToClean'                        => [
+			'urls'     => [],
+			'configs' => [
+				'post_id' => 0,
+			],
+			'expected' => [
+				'cleaned' => [],
+			],
+		],
+		'shouldBailOutWhenInvalidURLsToClean'                        => [
+			'urls'     => [
+				'test',
+			],
+			'configs' => [
+				'post_id' => 0,
+			],
+			'expected' => [
+				'cleaned' => [],
+			],
+		],
+		'shouldDeleteSingleDirUrl'                              => [
+			'urls'     => [
+				'http://baz.example.org/',
+			],
+			'configs' => [
+				'post_id' => 0,
+			],
+			'expected' => [
+				'cleaned' => [
+					'vfs://public/wp-content/cache/lionboost/baz.example.org/' => [],
+				],
+			],
+		],
+		'shouldDeleteSingleFileUrlFromDomainAndUserCaches'      => [
+			'urls'     => [
+				'http://example.org/index.html',
+			],
+			'configs' => [
+				'post_id' => 0,
+			],
+			'expected' => [
+				'cleaned' => [
+					'vfs://public/wp-content/cache/lionboost/example.org/index.html'                => null,
+					'vfs://public/wp-content/cache/lionboost/example.org-wpmedia-123456/index.html' => null,
+					'vfs://public/wp-content/cache/lionboost/example.org-tester-987654/index.html'  => null,
+				],
+			],
+		],
+		'shouldDeleteGrandchildFilesUrlFromDomainAndUserCaches' => [
+			'urls'     => [
+				'http://example.org/nec-ullamcorper/enim-nunc-faucibus/index.html',
+				'http://example.org/nec-ullamcorper/enim-nunc-faucibus/index.html_gzip',
+			],
+			'configs' => [
+				'post_id' => 0,
+			],
+			'expected' => [
+				'cleaned' => [
+					'vfs://public/wp-content/cache/lionboost/example.org/nec-ullamcorper/enim-nunc-faucibus/index.html'                    => null,
+					'vfs://public/wp-content/cache/lionboost/example.org/nec-ullamcorper/enim-nunc-faucibus/index.html_gzip'               => null,
+					'vfs://public/wp-content/cache/lionboost/example.org-tester-987654/nec-ullamcorper/enim-nunc-faucibus/index.html'      => null,
+					'vfs://public/wp-content/cache/lionboost/example.org-tester-987654/nec-ullamcorper/enim-nunc-faucibus/index.html_gzip' => null,
+				],
+			],
+		],
+		'shouldDeletePageUrlInCacheAndUserCache'                => [
+			'urls'     => [
+				'http://example.org/lorem-ipsum/',
+			],
+			'configs' => [
+				'post_id' => 0,
+			],
+			'expected' => [
+				'cleaned' => [
+					'vfs://public/wp-content/cache/lionboost/example.org/lorem-ipsum/'                => null,
+					'vfs://public/wp-content/cache/lionboost/example.org-wpmedia-123456/lorem-ipsum/' => null,
+				],
+			],
+		],
+		'shouldDeleteChildPageUrlInCacheAndUserCache'           => [
+			'urls'     => [
+				'http://example.org/nec-ullamcorper/enim-nunc-faucibus/',
+			],
+			'configs' => [
+				'post_id' => 0,
+			],
+			'expected' => [
+				'cleaned' => [
+					'vfs://public/wp-content/cache/lionboost/example.org/nec-ullamcorper/enim-nunc-faucibus/'               => null,
+					'vfs://public/wp-content/cache/lionboost/example.org-tester-987654/nec-ullamcorper/enim-nunc-faucibus/' => null,
+				],
+			],
+		],
+		'shouldDeleteLangUrlInCacheAndUserCaches'               => [
+			'urls'     => [
+				'http://example.org/fr/',
+			],
+			'configs' => [
+				'post_id' => 0,
+			],
+			'expected' => [
+				'cleaned' => [
+					'vfs://public/wp-content/cache/lionboost/example.org/fr/'                => null,
+					'vfs://public/wp-content/cache/lionboost/example.org-wpmedia-123456/fr/' => null,
+					'vfs://public/wp-content/cache/lionboost/example.org-tester-987654/fr/'  => null,
+				],
+			],
+		],
+		'shouldDeleteDirsAndFilesUrlInCacheAndUserCache'        => [
+			'urls'     => [
+				'http://example.org/category/wordpress/',
+				'http://example.org/lorem-ipsum/',
+				'http://example.org/nec-ullamcorper/enim-nunc-faucibus/index.html',
+				'http://example.org/nec-ullamcorper/enim-nunc-faucibus/index.html_gzip',
+			],
+			'configs' => [
+				'post_id' => 0,
+			],
+			'expected' => [
+				'cleaned' => [
+					'vfs://public/wp-content/cache/lionboost/example.org/category/wordpress/'         => null,
+					'vfs://public/wp-content/cache/lionboost/example.org/lorem-ipsum/'                => null,
+					'vfs://public/wp-content/cache/lionboost/example.org-wpmedia-123456/lorem-ipsum/' => null,
+
+					'vfs://public/wp-content/cache/lionboost/example.org/nec-ullamcorper/enim-nunc-faucibus/index.html'                    => null,
+					'vfs://public/wp-content/cache/lionboost/example.org/nec-ullamcorper/enim-nunc-faucibus/index.html_gzip'               => null,
+					'vfs://public/wp-content/cache/lionboost/example.org-tester-987654/nec-ullamcorper/enim-nunc-faucibus/index.html'      => null,
+					'vfs://public/wp-content/cache/lionboost/example.org-tester-987654/nec-ullamcorper/enim-nunc-faucibus/index.html_gzip' => null,
+				],
+			],
+		],
+		'shouldDeleteSiteUrlInCacheAndUserCaches'               => [
+			'urls'     => [
+				'http://example.org/',
+			],
+			'configs' => [
+				'post_id' => 0,
+			],
+			'expected' => [
+				'cleaned' => [
+					'vfs://public/wp-content/cache/lionboost/example.org/'                => null,
+					'vfs://public/wp-content/cache/lionboost/example.org-wpmedia-123456/' => null,
+					'vfs://public/wp-content/cache/lionboost/example.org-tester-987654/'  => null,
+				],
+			],
+		],
+		'shouldOnlyDeleteQueryStringDirForHomeUrlWithQuery'     => [
+			'urls'     => [
+				'http://example.org/?p=245',
+			],
+			'configs' => [
+				'post_id' => 0,
+				'create'  => [
+					'vfs://public/wp-content/cache/lionboost/example.org/#p=245/index.html',
+				],
+			],
+			'expected' => [
+				'cleaned' => [
+					'vfs://public/wp-content/cache/lionboost/example.org/#p=245' => [],
+				],
+			],
+		],
+		'shouldOnlyDeleteQueryStringDirForLanguageUrlWithQuery' => [
+			'urls'     => [
+				'http://example.org/de/?p=245/',
+			],
+			'configs' => [
+				'post_id' => 0,
+				'create'  => [
+					'vfs://public/wp-content/cache/lionboost/example.org/de/#p=245%2f/index.html',
+				],
+			],
+			'expected' => [
+				'cleaned' => [
+					'vfs://public/wp-content/cache/lionboost/example.org/de/#p=245%2f' => [],
+				],
+			],
+		],
+		'shouldDeletePageDirWhenOnlyIgnoredParameters'     => [
+			'urls'     => [
+				'http://example.org/lorem-ipsum/?utm_source=test',
+			],
+			'configs'  => [
+				'post_id'        => 0,
+				'ignored_params' => [ 'utm_source' => 1 ],
+			],
+			'expected' => [
+				'cleaned' => [
+					'vfs://public/wp-content/cache/lionboost/example.org/lorem-ipsum/'                => null,
+					'vfs://public/wp-content/cache/lionboost/example.org-wpmedia-123456/lorem-ipsum/' => null,
+				],
+			],
+		],
+		'shouldDeleteSortedQueryStringDirWithoutIgnored'   => [
+			'urls'     => [
+				'http://example.org/?utm_source=test&size=xl&color=red',
+			],
+			'configs'  => [
+				'post_id'        => 0,
+				'ignored_params' => [ 'utm_source' => 1 ],
+				'create'         => [
+					'vfs://public/wp-content/cache/lionboost/example.org/#color=red&size=xl/index.html',
+				],
+			],
+			'expected' => [
+				'cleaned' => [
+					'vfs://public/wp-content/cache/lionboost/example.org/#color=red&size=xl' => [],
+				],
+			],
+		],
+		'shouldDeleteQueryStringDirWithEncodedValue'       => [
+			'urls'     => [
+				'http://example.org/?color=caf%C3%A9%20au%20lait',
+			],
+			'configs'  => [
+				'post_id' => 0,
+				'create'  => [
+					'vfs://public/wp-content/cache/lionboost/example.org/#color=caf%c3%a9+au+lait/index.html',
+				],
+			],
+			'expected' => [
+				'cleaned' => [
+					'vfs://public/wp-content/cache/lionboost/example.org/#color=caf%c3%a9+au+lait' => [],
+				],
+			],
+		],
+	],
+];

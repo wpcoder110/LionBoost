@@ -1,0 +1,394 @@
+// main: ../main.scss
+
+/*-----------------------------------------------*\
+
+    Navigation menu: standalone items, collapsible groups and their sub-items
+
+\*-----------------------------------------------*/
+
+// Shared by standalone items and group triggers.
+.lb-menuItem:not(.lb-menuItem--sub),
+.lb-menuGroup-trigger {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    margin: 0;
+    // The design's 1px top border is inside the 16px padding.
+    padding: calc($space * 2 - 1px) $space*2 $space*2;
+    border: 0;
+    border-top: 1px solid $cGreyLighter1;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    text-align: start;
+    text-decoration: none;
+    color: $cTextPrimary;
+    cursor: pointer;
+    @include transition(all, 100ms);
+
+    @include respond-to('xs') {
+        align-items: center;
+        justify-content: center;
+        height: 50px;
+        padding: 0;
+    }
+
+    &:hover,
+    &:focus-visible {
+        color: $cTextPrimary;
+        box-shadow: none;
+
+        .lb-menuItem-title,
+        .lb-menuItem-icon {
+            color: $cOrange;
+        }
+    }
+
+    &:focus-visible {
+        outline: 2px solid $cOrange;
+        outline-offset: -2px;
+    }
+
+    // Standalone item of the page being displayed.
+    &.isActive {
+        background: $cWhite;
+        box-shadow: inset 2px 0 0 $cOrange;
+
+        .lb-menuItem-title,
+        .lb-menuItem-icon {
+            color: $cOrange;
+        }
+    }
+}
+
+// Group trigger: the group is expanded, or holds the page being displayed.
+.lb-menuGroup-trigger {
+    padding-bottom: $space;
+
+    // Guide line under the icon, shown while the group is open.
+    &:after {
+        content: '';
+        position: absolute;
+        top: 39px;
+        // 1px past the trigger, so it meets the first sub-item line.
+        bottom: -1px;
+        inset-inline-start: 22.5px;
+        width: 1px;
+        background: $cGreyLighter1;
+        opacity: 0;
+        @include transition(opacity, 250ms);
+
+        // Icon-only menu: there are no inline sub-items to connect to.
+        @include respond-to('xs') {
+            display: none;
+        }
+    }
+
+    @include respond-to('xs') {
+        padding-bottom: 0;
+    }
+}
+
+.lb-menuItem-icon {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    width: 14px;
+    height: 24px;
+    color: $cGreyLighter3;
+
+    // Only shown for entries that have an icon (see lb-nav-icon below), so items added through
+    // `lionboost_settings_menu_navigation` get an empty, aligned slot instead of a filled square.
+    &:before {
+        content: '';
+        display: none;
+        width: 14px;
+        height: 14px;
+        background-color: currentColor;
+        -webkit-mask-image: var(--lb-nav-icon);
+        mask-image: var(--lb-nav-icon);
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+    }
+}
+
+.lb-menuItem-text {
+    display: flex;
+    flex: 1 0 0;
+    flex-direction: column;
+    min-width: 1px;
+    overflow: hidden;
+
+    @include respond-to('xs') {
+        display: none;
+    }
+}
+
+.lb-menuItem-title {
+    display: flex;
+    align-items: center;
+    gap: $space;
+    @include font-size(16,24);
+    font-weight: 600;
+    color: $cTextPrimary;
+    white-space: nowrap;
+}
+
+.lb-menuItem-description {
+    @include font-size(13,20);
+    color: $cGreyLighter3;
+}
+
+.lb-menuGroup {
+    &-chevron {
+        flex: 0 0 auto;
+        width: 16px;
+        height: 16px;
+        background-color: $cGreyLighter3;
+        -webkit-mask-image: url("../img/lb-nav-chevron-down.svg");
+        mask-image: url("../img/lb-nav-chevron-down.svg");
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        @include transition(transform, 150ms);
+
+        @include respond-to('xs') {
+            display: none;
+        }
+    }
+
+    // Slides open and closed: the row grows from 0fr to 1fr.
+    &-items {
+        display: grid;
+        grid-template-rows: 0fr;
+        visibility: hidden;
+        transition: grid-template-rows 250ms ease-out, visibility 0s linear 250ms;
+
+        // Icon-only menu: the sub-items open as a panel beside the icon.
+        @include respond-to('xs') {
+            position: absolute;
+            top: 0;
+            inset-inline-start: 100%;
+            z-index: 10;
+            display: block;
+            min-width: 200px;
+            padding: $space 0;
+            border: 1px solid $cGreyLighter1;
+            border-radius: 4px;
+            background: $cWhite;
+            box-shadow: 0 4px 16px rgba($cBlack, 0.12);
+            opacity: 0;
+            transition: opacity 150ms ease-out, visibility 0s linear 150ms;
+        }
+    }
+
+    &-list {
+        min-height: 0;
+        overflow: hidden;
+
+        // Bottom spacing of an open group, inside the sliding area so it animates with it.
+        &:after {
+            content: '';
+            display: block;
+            height: $space*1.5;
+
+            @include respond-to('xs') {
+                display: none;
+            }
+        }
+    }
+
+    // Open groups are highlighted. Only one is open at a time.
+    &.is-open {
+        background: $cWhite;
+        box-shadow: inset 1px 0 0 $cGreyLighter1;
+
+        // Icon-only menu: only the orange marker of .has-active is shown.
+        @include respond-to('xs') {
+            box-shadow: none;
+        }
+
+        .lb-menuGroup-chevron {
+            transform: rotate(180deg);
+        }
+
+        .lb-menuGroup-trigger:after {
+            opacity: 1;
+        }
+
+        .lb-menuGroup-items {
+            grid-template-rows: 1fr;
+            visibility: visible;
+            transition-delay: 0s;
+
+            // Icon-only menu: an open group is only highlighted, its panel opens on hover, focus or tap.
+            @include respond-to('xs') {
+                visibility: hidden;
+                opacity: 0;
+                transition-delay: 150ms;
+            }
+        }
+
+        .lb-menuItem-title,
+        .lb-menuItem-icon {
+            color: $cOrange;
+        }
+    }
+
+    @include respond-to('xs') {
+        position: relative;
+
+        &:hover .lb-menuGroup-items,
+        &:focus-within .lb-menuGroup-items,
+        &.is-flyout-open .lb-menuGroup-items {
+            visibility: visible;
+            opacity: 1;
+            transition-delay: 0s;
+        }
+
+        &:hover,
+        &:focus-within,
+        &.is-flyout-open {
+            .lb-menuItem-icon {
+                color: $cOrange;
+            }
+        }
+    }
+
+    // Icon-only menu: groups cannot expand, so the group holding the current page is highlighted instead.
+    &.has-active {
+        @include respond-to('xs') {
+            background: $cWhite;
+            box-shadow: inset 2px 0 0 $cOrange;
+
+            .lb-menuItem-title,
+            .lb-menuItem-icon {
+                color: $cOrange;
+            }
+        }
+    }
+
+    @include transition(all, 250ms);
+
+    @media (prefers-reduced-motion: reduce) {
+        &-items,
+        &-chevron {
+            transition: none;
+        }
+    }
+}
+
+// Sub-items of a group.
+.lb-menuItem--sub {
+    position: relative;
+    display: block;
+    height: 32px;
+    padding-block: 0;
+    padding-inline: $space*5 $space*2.5;
+    @include font-size(14,32);
+    font-weight: 400;
+    text-decoration: none;
+    color: $cNavTextSecondary;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &:before {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        inset-inline-start: 22.5px;
+        width: 1px;
+        background: $cGreyLighter1;
+    }
+
+    &:hover,
+    &:focus-visible {
+        color: $cOrange;
+        box-shadow: none;
+    }
+
+    &:focus-visible {
+        outline: 2px solid $cOrange;
+        outline-offset: -2px;
+    }
+
+    &.isActive {
+        font-weight: 500;
+        color: $cOrange;
+
+        // 2px marker: shares its start edge with the 1px guide line and grows towards the text.
+        &:before {
+            width: 2px;
+            background: $cOrange;
+        }
+    }
+
+    // Inside the flyout panel: no guide line, padding of the panel.
+    @include respond-to('xs') {
+        padding: 0 $space*2;
+
+        &:before {
+            display: none;
+        }
+
+        &:hover,
+        &:focus-visible {
+            background: $cGreyLight3;
+        }
+    }
+
+    // Shown by JS when the matching add-on is enabled.
+    &.lb-subMenuItem {
+        display: none;
+    }
+}
+
+// New-tab indicator, drawn in the link colour.
+.lb-menuItem-external {
+    display: inline-block;
+    flex: 0 0 auto;
+    width: 12px;
+    height: 12px;
+    margin-inline-start: 4px;
+    vertical-align: -1px;
+    background-color: currentColor;
+    -webkit-mask-image: url("../img/lb-external.svg");
+    mask-image: url("../img/lb-external.svg");
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+}
+
+// For each menu entry, its ID tells which icon is used.
+@mixin lb-nav-icon($file) {
+    .lb-menuItem-icon {
+        --lb-nav-icon: url("../img/#{$file}.svg");
+
+        &:before {
+            display: block;
+        }
+    }
+}
+
+#lb-nav{
+    &-dashboard{ @include lb-nav-icon(lb-nav-home); }
+    &-page_cdn{ @include lb-nav-icon(lb-nav-globe); }
+    &-group-cache{ @include lb-nav-icon(lb-nav-refresh); }
+    &-group-page_optimization{ @include lb-nav-icon(lb-nav-zap); }
+    &-group-backend{ @include lb-nav-icon(lb-nav-database); }
+    &-group-tools{ @include lb-nav-icon(lb-nav-wrench); }
+    &-group-help{ @include lb-nav-icon(lb-nav-book-open); }
+    &-account{ @include lb-nav-icon(lb-nav-user); }
+}

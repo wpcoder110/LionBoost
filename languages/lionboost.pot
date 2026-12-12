@@ -1,0 +1,3016 @@
+# Copyright (C) 2026 RedLionsTech
+# Based on the open-source WP Rocket by WP Media.
+# This file is distributed under the same license as the LionBoost plugin.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: RedLionsTech
+"
+"Last-Translator: RedLionsTech
+"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-10T14:51:48+00:00\n"
+"Project-Id-Version: LionBoost 0.1.0
+"
+"Report-Msgid-Bugs-To: https://github.com/wpcoder110/LionBoost/issues
+"
+"X-Domain: lionboost\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: lionboost.php:3
+msgid "LionBoost"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: lionboost.php:4
+msgid "https://github.com/wpcoder110/LionBoost"
+msgstr ""
+
+#. Description of the plugin
+#: lionboost.php:5
+msgid "Page caching, file optimization, lazy loading and database cleanup to make WordPress sites faster."
+msgstr ""
+
+#. Author of the plugin
+#: lionboost.php:9
+msgid "RedLionsTech"
+msgstr ""
+
+#. Author URI of the plugin
+#: lionboost.php:10
+msgid "https://redlionstech.com"
+msgstr ""
+
+#. Translators: %s = Hosting name.
+#: inc/3rd-party/hosting/flywheel.php:18
+#: inc/3rd-party/hosting/wp-serveur.php:27
+#: inc/ThirdParty/Hostings/Cloudways.php:90
+#: inc/ThirdParty/Hostings/Dreampress.php:44
+#: inc/ThirdParty/Hostings/Godaddy.php:63
+#: inc/ThirdParty/Hostings/O2Switch.php:49
+#: inc/ThirdParty/Hostings/OneCom.php:154
+#: inc/ThirdParty/Hostings/Pressidium.php:50
+#: inc/ThirdParty/Hostings/ProIsp.php:51
+#: inc/ThirdParty/Hostings/Savvii.php:50
+#: inc/ThirdParty/Hostings/WPEngine.php:46
+#: inc/ThirdParty/Hostings/WPXCloud.php:51
+#, php-format
+msgid "Your site is hosted on %s, we have enabled Varnish auto-purge for compatibility."
+msgstr ""
+
+#: inc/Addon/Cloudflare/API/Client.php:129
+msgid "Cloudflare did not provide any reply. Please try again later."
+msgstr ""
+
+#: inc/Addon/Cloudflare/API/Client.php:135
+msgid "Cloudflare unexpected response"
+msgstr ""
+
+#: inc/Addon/Cloudflare/API/Client.php:143
+msgid "Missing Cloudflare result."
+msgstr ""
+
+#: inc/Addon/Cloudflare/API/Client.php:194
+msgid "Incorrect Cloudflare email address or API key."
+msgstr ""
+
+#. translators: %1$s = opening link; %2$s = closing link
+#: inc/Addon/Cloudflare/API/Client.php:198
+#: inc/Addon/Cloudflare/API/Client.php:212
+#: inc/Addon/Cloudflare/Cloudflare.php:75
+#: inc/Addon/Cloudflare/Cloudflare.php:108
+#: inc/classes/subscriber/Tools/class-detect-missing-tags-subscriber.php:157
+#, php-format
+msgid "Read the %1$sdocumentation%2$s for further guidance."
+msgstr ""
+
+#: inc/Addon/Cloudflare/API/Client.php:208
+msgid "Incorrect Cloudflare Zone ID."
+msgstr ""
+
+#. translators: %1$s = opening link; %2$s = closing link
+#: inc/Addon/Cloudflare/Auth/APIKey.php:61
+#, php-format
+msgid "Cloudflare email and/or API key are not set. Read the %1$sdocumentation%2$s for further guidance."
+msgstr ""
+
+#: inc/Addon/Cloudflare/Cloudflare.php:71
+msgid "Missing Cloudflare Zone ID."
+msgstr ""
+
+#: inc/Addon/Cloudflare/Cloudflare.php:104
+msgid "It looks like your domain is not set up on Cloudflare."
+msgstr ""
+
+#: inc/Addon/Cloudflare/Cloudflare.php:200
+msgid "days"
+msgstr ""
+
+#: inc/Addon/Cloudflare/Cloudflare.php:203
+msgid "seconds"
+msgstr ""
+
+#: inc/Addon/Cloudflare/Cloudflare.php:205
+msgid "minutes"
+msgstr ""
+
+#: inc/Addon/Cloudflare/Cloudflare.php:207
+msgid "hours"
+msgstr ""
+
+#. translators: %1$s = <strong>, %2$s = </strong>, %3$s = CloudFare API return message.
+#: inc/Addon/Cloudflare/Subscriber.php:271
+#: inc/Addon/Cloudflare/Subscriber.php:300
+#, php-format
+msgid "%1$sLionBoost:%2$s %3$s"
+msgstr ""
+
+#. translators: %1$s = <strong>, %2$s = </strong>.
+#: inc/Addon/Cloudflare/Subscriber.php:289
+#, php-format
+msgid "%1$sLionBoost:%2$s Cloudflare cache successfully purged."
+msgstr ""
+
+#. translators: %s is the message returned by the CloudFlare API.
+#: inc/Addon/Cloudflare/Subscriber.php:350
+#, php-format
+msgid "Cloudflare development mode error: %s"
+msgstr ""
+
+#. translators: %s is the message returned by the CloudFlare API.
+#: inc/Addon/Cloudflare/Subscriber.php:357
+#, php-format
+msgid "Cloudflare development mode %s"
+msgstr ""
+
+#. translators: %s is the message returned by the CloudFlare API.
+#: inc/Addon/Cloudflare/Subscriber.php:376
+#, php-format
+msgid "Cloudflare cache level error: %s"
+msgstr ""
+
+#: inc/Addon/Cloudflare/Subscriber.php:383
+msgctxt "Cloudflare caching level"
+msgid "standard"
+msgstr ""
+
+#. translators: %s is the caching level returned by the CloudFlare API.
+#: inc/Addon/Cloudflare/Subscriber.php:389
+#, php-format
+msgid "Cloudflare cache level set to %s"
+msgstr ""
+
+#. translators: %s is the message returned by the CloudFlare API.
+#: inc/Addon/Cloudflare/Subscriber.php:407
+#, php-format
+msgid "Cloudflare rocket loader error: %s"
+msgstr ""
+
+#. translators: %s is the message returned by the CloudFlare API.
+#: inc/Addon/Cloudflare/Subscriber.php:414
+#, php-format
+msgid "Cloudflare rocket loader %s"
+msgstr ""
+
+#. translators: %s is the message returned by the CloudFlare API.
+#: inc/Addon/Cloudflare/Subscriber.php:432
+#, php-format
+msgid "Cloudflare browser cache error: %s"
+msgstr ""
+
+#. translators: %s is the message returned by the CloudFlare API.
+#: inc/Addon/Cloudflare/Subscriber.php:439
+#, php-format
+msgid "Cloudflare browser cache set to %s"
+msgstr ""
+
+#. translators: %1$s = strong opening tag, %2$s = strong closing tag.
+#: inc/Addon/Cloudflare/Subscriber.php:546
+#, php-format
+msgid "%1$sLionBoost:%2$s Optimal settings activated for Cloudflare:"
+msgstr ""
+
+#. translators: %1$s = strong opening tag, %2$s = strong closing tag.
+#: inc/Addon/Cloudflare/Subscriber.php:555
+#, php-format
+msgid "%1$sLionBoost:%2$s Optimal settings deactivated for Cloudflare, reverted to previous settings:"
+msgstr ""
+
+#: inc/Addon/Cloudflare/Subscriber.php:671
+#: inc/admin/options.php:169
+#: inc/classes/subscriber/Tools/class-detect-missing-tags-subscriber.php:148
+msgid "LionBoost: "
+msgstr ""
+
+#. translators: %s is the error message returned by the API.
+#: inc/Addon/Sucuri/Subscriber.php:96
+#, php-format
+msgid "Sucuri cache purge error: %s"
+msgstr ""
+
+#: inc/Addon/Sucuri/Subscriber.php:101
+msgid "The Sucuri cache is being cleared. Note that it may take up to two minutes for it to be fully flushed."
+msgstr ""
+
+#: inc/Addon/Sucuri/Subscriber.php:218
+msgid "Sucuri firewall API key was not found."
+msgstr ""
+
+#: inc/Addon/Sucuri/Subscriber.php:231
+msgid "Sucuri firewall API key is invalid."
+msgstr ""
+
+#. translators: %s is an error message.
+#: inc/Addon/Sucuri/Subscriber.php:286
+#, php-format
+msgid "Error when contacting Sucuri firewall API. Error message was: %s"
+msgstr ""
+
+#: inc/Addon/Sucuri/Subscriber.php:301
+msgid "Could not get a response from the Sucuri firewall API."
+msgstr ""
+
+#: inc/Addon/Sucuri/Subscriber.php:316
+msgid "Got an invalid response from the Sucuri firewall API."
+msgstr ""
+
+#: inc/Addon/Sucuri/Subscriber.php:330
+msgid "The Sucuri firewall API returned an unknown error."
+msgstr ""
+
+#. translators: %s is an error message.
+#: inc/Addon/Sucuri/Subscriber.php:334
+#, php-format
+msgid "The Sucuri firewall API returned the following error: %s"
+msgid_plural "The Sucuri firewall API returned the following errors: %s"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Translators: %1$s = plugin name(s), %2$s = opening <a> tag, %3$s = closing </a> tag.
+#: inc/Addon/WebP/AdminSubscriber.php:93
+#, php-format
+msgid "You are using %1$s to serve WebP images so you do not need to enable this option. %2$sMore info%3$s %4$s If you prefer to have LionBoost serve WebP for you instead, please disable WebP display in %1$s."
+msgid_plural "You are using %1$s to serve WebP images so you do not need to enable this option. %2$sMore info%3$s %4$s If you prefer to have LionBoost serve WebP for you instead, please disable WebP display in %1$s."
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/Addon/WebP/AdminSubscriber.php:105
+msgid "WebP cache is disabled by filter."
+msgstr ""
+
+#. Translators: %1$s = plugin name(s), %2$s = opening <a> tag, %3$s = closing </a> tag.
+#: inc/Addon/WebP/AdminSubscriber.php:115
+#: inc/Addon/WebP/AdminSubscriber.php:141
+#, php-format
+msgid "You are using %1$s to convert images to WebP. If you want LionBoost to serve them for you, activate this option. %2$sMore info%3$s"
+msgid_plural "You are using %1$s to convert images to WebP. If you want LionBoost to serve them for you, activate this option. %2$sMore info%3$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Translators: %1$s = plugin name(s), %2$s = opening <a> tag, %3$s = closing </a> tag.
+#: inc/Addon/WebP/AdminSubscriber.php:127
+#: inc/Addon/WebP/AdminSubscriber.php:153
+#, php-format
+msgid "You are using %1$s to convert images to WebP. LionBoost will create separate cache files to serve your WebP images. %2$sMore info%3$s"
+msgid_plural "You are using %1$s to convert images to WebP. LionBoost will create separate cache files to serve your WebP images. %2$sMore info%3$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Translators: %1$s = opening <a> tag, %2$s = closing </a> tag.
+#: inc/Addon/WebP/AdminSubscriber.php:173
+#, php-format
+msgid "%5$sWe have not detected any compatible WebP plugin!%6$s%4$s If you don’t already have WebP images on your site consider using %3$sImagify%2$s or another supported plugin. %1$sMore info%2$s %4$s If you are not using WebP do not enable this option."
+msgstr ""
+
+#: inc/Addon/WebP/AdminSubscriber.php:185
+msgid "LionBoost will create separate cache files to serve your WebP images."
+msgstr ""
+
+#: inc/admin/admin.php:18
+#: inc/common/admin-bar.php:277
+#: inc/Engine/Admin/Settings/Subscriber.php:308
+msgid "Support"
+msgstr ""
+
+#: inc/admin/admin.php:20
+msgid "Docs"
+msgstr ""
+
+#: inc/admin/admin.php:22
+#: inc/common/admin-bar.php:262
+msgid "FAQ"
+msgstr ""
+
+#: inc/admin/admin.php:24
+#: inc/common/admin-bar.php:71
+#: inc/Engine/Admin/Settings/Page.php:1839
+msgid "Settings"
+msgstr ""
+
+#: inc/admin/admin.php:53
+msgid "Changelog"
+msgstr ""
+
+#: inc/admin/admin.php:101
+#: inc/admin/admin.php:122
+#: inc/Engine/Cache/AdminSubscriber.php:135
+msgid "Clear this cache"
+msgstr ""
+
+#: inc/admin/admin.php:399
+msgid "Settings import failed: you do not have the permissions to do this."
+msgstr ""
+
+#: inc/admin/admin.php:403
+msgid "Settings import failed: no file uploaded."
+msgstr ""
+
+#: inc/admin/admin.php:407
+msgid "Settings import failed: incorrect filename. Only JSON format is supported."
+msgstr ""
+
+#: inc/admin/admin.php:418
+msgid "Settings import failed: only JSON format is supported for security reasons."
+msgstr ""
+
+#: inc/admin/admin.php:428
+msgid "Settings import failed: "
+msgstr ""
+
+#: inc/admin/admin.php:439
+msgid "Settings import failed: unexpected file content."
+msgstr ""
+
+#: inc/admin/admin.php:483
+msgid "Settings imported and saved."
+msgstr ""
+
+#: inc/admin/options.php:106
+#: inc/Engine/Admin/Settings/Page.php:661
+msgid "Excluded CSS Files"
+msgstr ""
+
+#: inc/admin/options.php:107
+#: inc/Engine/Admin/Settings/Page.php:809
+msgid "Excluded Inline JavaScript"
+msgstr ""
+
+#: inc/admin/options.php:108
+#: inc/Engine/Admin/Settings/Page.php:827
+#: inc/Engine/Admin/Settings/Page.php:860
+#: inc/Engine/Admin/Settings/Page.php:910
+msgid "Excluded JavaScript Files"
+msgstr ""
+
+#: inc/admin/options.php:109
+msgid "Defer JavaScript Files"
+msgstr ""
+
+#: inc/admin/options.php:110
+msgid "Excluded Delay JavaScript Files"
+msgstr ""
+
+#: inc/admin/options.php:111
+#: inc/Engine/Admin/Settings/Page.php:1335
+msgid "Never Cache URL(s)"
+msgstr ""
+
+#: inc/admin/options.php:112
+#: inc/Engine/Admin/Settings/Page.php:1349
+msgid "Never Cache User Agent(s)"
+msgstr ""
+
+#: inc/admin/options.php:113
+#: inc/Engine/Admin/Settings/Page.php:1355
+msgid "Always Purge URL(s)"
+msgstr ""
+
+#: inc/admin/options.php:114
+msgid "Exclude files from CDN"
+msgstr ""
+
+#. translators: 1 and 2 can be anything.
+#: inc/admin/options.php:135
+#, php-format
+msgid "%1$s: <em>%2$s</em>"
+msgstr ""
+
+#: inc/admin/options.php:145
+msgid "The following pattern is invalid and has been removed:"
+msgid_plural "The following patterns are invalid and have been removed:"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/admin/options.php:161
+msgid "More info"
+msgstr ""
+
+#: inc/admin/ui/meta-boxes.php:37
+#: inc/admin/ui/notices.php:640
+msgid "Clear cache"
+msgstr ""
+
+#. translators: %1$s LionBoost plugin name; %2$s = file name.
+#: inc/admin/ui/notices.php:30
+#: inc/admin/ui/notices.php:43
+#, php-format
+msgid ""
+"<strong>%1$s</strong> has not been deactivated due to missing writing permissions.<br>\n"
+"Make <strong>%2$s</strong> writeable and retry deactivation, or force deactivation now:"
+msgstr ""
+
+#. translators: %s is LionBoost plugin name.
+#: inc/admin/ui/notices.php:97
+#, php-format
+msgid "<strong>%s</strong>: One or more plugins have been enabled or disabled, clear the cache if they affect the front end of your site."
+msgstr ""
+
+#. translators: %s is LionBoost plugin name.
+#: inc/admin/ui/notices.php:141
+#, php-format
+msgid "<strong>%s</strong>: The following plugins are not compatible with this plugin and may cause unexpected results:"
+msgstr ""
+
+#: inc/admin/ui/notices.php:147
+msgid "Deactivate"
+msgstr ""
+
+#: inc/admin/ui/notices.php:189
+msgid "LionBoost Footer JS is not an official add-on. It prevents some options in LionBoost from working correctly. Please deactivate it if you have problems."
+msgstr ""
+
+#. translators: %1$s = opening link tag, %2$s = closing link tag.
+#: inc/admin/ui/notices.php:229
+#, php-format
+msgid "Endurance Cache is currently enabled, which will conflict with LionBoost Cache. Please set the Endurance Cache cache level to Off (Level 0) on the %1$sSettings > General%2$s page to prevent any issues."
+msgstr ""
+
+#. translators: %1$s LionBoost plugin name; %2$s = opening link; %3$s = closing link
+#: inc/admin/ui/notices.php:250
+#, php-format
+msgid "%1$s: A custom permalink structure is required for the plugin to work properly. %2$sGo to permalinks settings%3$s"
+msgstr ""
+
+#. translators: %s = plugin name.
+#: inc/admin/ui/notices.php:297
+#, php-format
+msgid "%s could not modify the .htaccess file due to missing writing permissions."
+msgstr ""
+
+#. translators: This is a doc title! %1$s = opening link; %2$s = closing link
+#: inc/admin/ui/notices.php:303
+#: inc/admin/ui/notices.php:782
+#, php-format
+msgid "Troubleshoot: %1$sHow to make system files writeable%2$s"
+msgstr ""
+
+#: inc/admin/ui/notices.php:311
+msgid "Don’t worry, LionBoost’s page caching and settings will still function correctly."
+msgstr ""
+
+#: inc/admin/ui/notices.php:311
+msgid "For optimal performance, adding the following lines into your .htaccess is recommended (not required):"
+msgstr ""
+
+#: inc/admin/ui/notices.php:474
+msgid "Would you allow LionBoost to collect non-sensitive diagnostic data from this website?"
+msgstr ""
+
+#: inc/admin/ui/notices.php:475
+msgid "This would help us to improve LionBoost for you in the future."
+msgstr ""
+
+#. translators: button text, click will expand data collection preview
+#: inc/admin/ui/notices.php:481
+msgid "What info will we collect?"
+msgstr ""
+
+#: inc/admin/ui/notices.php:486
+msgid "Below is a detailed view of all data LionBoost will collect if granted permission. LionBoost will never transmit any domain names or email addresses (except for license validation), IP addresses, or third-party API keys."
+msgstr ""
+
+#. translators: button text for data collection opt-in
+#: inc/admin/ui/notices.php:495
+msgid "Yes, allow"
+msgstr ""
+
+#. translators: button text for data collection opt-in
+#: inc/admin/ui/notices.php:498
+msgid "No, thanks"
+msgstr ""
+
+#. translators: %1$s = opening strong tag; %2$s = closing strong tag; %3$s = plugin name
+#: inc/admin/ui/notices.php:536
+#, php-format
+msgid "%1$sThank you!%2$s The data you share helps us improve %3$s."
+msgstr ""
+
+#. translators: %s = plugin name.
+#: inc/admin/ui/notices.php:573
+#, php-format
+msgid "%s: Cache cleared."
+msgstr ""
+
+#. translators: %s = plugin name.
+#: inc/admin/ui/notices.php:580
+#, php-format
+msgid "%s: Post cache cleared."
+msgstr ""
+
+#. translators: %s = plugin name.
+#: inc/admin/ui/notices.php:587
+#, php-format
+msgid "%s: Term cache cleared."
+msgstr ""
+
+#. translators: %s = plugin name).
+#: inc/admin/ui/notices.php:594
+#, php-format
+msgid "%s: User cache cleared."
+msgstr ""
+
+#: inc/admin/ui/notices.php:630
+#: views/settings/page-sections/dashboard.php:56
+#: views/settings/partials/sidebar/addon-card.php:64
+msgid "Dismiss this notice"
+msgstr ""
+
+#: inc/admin/ui/notices.php:651
+msgid "Clear Used CSS"
+msgstr ""
+
+#: inc/admin/ui/notices.php:654
+msgid "Stop Preload"
+msgstr ""
+
+#: inc/admin/ui/notices.php:660
+msgid "Enable “Separate Cache Files for Mobile Devices” now"
+msgstr ""
+
+#: inc/admin/ui/notices.php:678
+msgid "Force deactivation "
+msgstr ""
+
+#: inc/admin/ui/notices.php:682
+msgid "Run the test now!"
+msgstr ""
+
+#: inc/admin/ui/notices.php:695
+msgid "Add your pages now"
+msgstr ""
+
+#: inc/admin/ui/notices.php:709
+msgid "Start with my homepage"
+msgstr ""
+
+#: inc/admin/ui/notices.php:739
+msgid "The following code should have been written to this file:"
+msgstr ""
+
+#. translators: %s = plugin name.
+#: inc/admin/ui/notices.php:770
+#, php-format
+msgid "%s cannot configure itself due to missing writing permissions."
+msgstr ""
+
+#. translators: %s = file/folder name
+#: inc/admin/ui/notices.php:776
+#, php-format
+msgid "Affected file/folder: %s"
+msgstr ""
+
+#: inc/classes/admin/class-logs.php:124
+msgid "The debug file could not be deleted."
+msgstr ""
+
+#. Translators: %1$s = Plugin name, %2$s = Plugin version.
+#: inc/classes/class-lionboost-requirements-check.php:147
+#, php-format
+msgid "To function properly, %1$s %2$s requires at least:"
+msgstr ""
+
+#. Translators: %1$s = PHP version required.
+#: inc/classes/class-lionboost-requirements-check.php:151
+#, php-format
+msgid "PHP %1$s. To use this LionBoost version, please ask your web host how to upgrade your server to PHP %1$s or higher."
+msgstr ""
+
+#. Translators: %1$s = WordPress version required.
+#: inc/classes/class-lionboost-requirements-check.php:156
+#, php-format
+msgid "WordPress %1$s. To use this LionBoost version, please upgrade WordPress to version %1$s or higher."
+msgstr ""
+
+#: inc/classes/class-lionboost-requirements-check.php:159
+msgid "If you are not able to upgrade, you can rollback to the previous version by using the button below."
+msgstr ""
+
+#. Translators: %s = Previous plugin version.
+#: inc/classes/class-lionboost-requirements-check.php:161
+#, php-format
+msgid "Re-install version %s"
+msgstr ""
+
+#. translators: %s is the plugin name.
+#: inc/classes/class-lionboost-requirements-check.php:205
+#: inc/classes/class-lionboost-requirements-check.php:232
+#, php-format
+msgid "%s Update Rollback"
+msgstr ""
+
+#. translators: %1$s = missing tags;
+#: inc/classes/subscriber/Tools/class-detect-missing-tags-subscriber.php:151
+#, php-format
+msgid "Failed to detect the following requirement in your theme: closing %1$s."
+msgid_plural "Failed to detect the following requirements in your theme: closing %1$s."
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/common/admin-bar.php:92
+#: inc/common/admin-bar.php:155
+msgid "Clear and Preload Cache"
+msgstr ""
+
+#: inc/common/admin-bar.php:92
+#: inc/common/admin-bar.php:155
+msgid "Clear Cache"
+msgstr ""
+
+#: inc/common/admin-bar.php:132
+#: inc/functions/i18n.php:20
+msgid "All languages"
+msgstr ""
+
+#: inc/common/admin-bar.php:179
+msgid "Clear this post"
+msgstr ""
+
+#: inc/common/admin-bar.php:193
+msgid "Purge this URL"
+msgstr ""
+
+#: inc/common/admin-bar.php:213
+msgid "Purge Sucuri cache"
+msgstr ""
+
+#: inc/common/admin-bar.php:237
+msgid "Purge LionBoostCDN cache"
+msgstr ""
+
+#: inc/common/admin-bar.php:250
+#: inc/Engine/Admin/Settings/Subscriber.php:320
+msgid "Documentation"
+msgstr ""
+
+#: inc/Engine/HealthCheck/HealthCheck.php:73
+msgid "The following scheduled event failed to run. This may indicate the CRON system is not running properly, which can prevent some LionBoost features from working as intended:"
+msgid_plural "The following scheduled events failed to run. This may indicate the CRON system is not running properly, which can prevent some LionBoost features from working as intended:"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/Engine/HealthCheck/HealthCheck.php:80
+msgid "Please contact your host to check if CRON is working."
+msgstr ""
+
+#: inc/Engine/Abilities/Options/Subscriber.php:78
+#: inc/Engine/Admin/Metaboxes/PostEditOptionsSubscriber.php:74
+msgid "LionBoost Options"
+msgstr ""
+
+#: views/metaboxes/post_edit_options.php:19
+msgid "Never cache this page"
+msgstr ""
+
+#: views/metaboxes/post_edit_options.php:23
+msgid "Activate these options on this post:"
+msgstr ""
+
+#. translators: %s is the name of the option.
+#: inc/Engine/Admin/Metaboxes/PostEditOptionsSubscriber.php:117
+#, php-format
+msgid "Activate first the %s option."
+msgstr ""
+
+#. translators: %1$s = opening strong tag, %2$s = closing strong tag.
+#: views/metaboxes/post_edit_options.php:38
+#, php-format
+msgid "%1$sNote:%2$s None of these options will be applied if this post has been excluded from cache in the global cache settings."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Settings.php:438
+msgid "Settings saved."
+msgstr ""
+
+#: views/settings/fields/import-form.php:22
+msgid "Before you can upload your import file, you will need to fix the following error:"
+msgstr ""
+
+#. translators: %s is the maximum upload size set on the current server.
+#: views/settings/fields/import-form.php:35
+#, php-format
+msgid "Choose a file from your computer (maximum size: %s)"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Render.php:1003
+msgid "Upload file and import settings"
+msgstr ""
+
+#: views/settings/fields/cnames.php:101
+msgid "Add CNAME"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1476
+msgid "Database"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1194
+msgid "Preload"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Render.php:164
+#: inc/Engine/Admin/Settings/Subscriber.php:285
+#: views/settings/page-sections/tools.php:39
+msgid "Tools"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:464
+#: inc/Engine/Admin/Settings/Render.php:416
+msgid "License"
+msgstr ""
+
+#: inc/Engine/Admin/Database/Subscriber.php:79
+msgid "weekly"
+msgstr ""
+
+#. translators: %1$s = opening link tag, %2$s = closing link tag.
+#: inc/Engine/Abilities/Admin/AdapterNotice.php:43
+#, php-format
+msgid "LionBoost no longer bundles the MCP Adapter, which is now available as a standalone plugin on WordPress.org. To keep using MCP with LionBoost, please install and activate the %1$sMCP Adapter plugin%2$s."
+msgstr ""
+
+#: inc/Engine/Abilities/Options/GetOptions.php:441
+msgid "Get LionBoost options"
+msgstr ""
+
+#: inc/Engine/Abilities/Options/GetOptions.php:442
+msgctxt "Ability description"
+msgid ""
+"Retrieves current LionBoost settings as a flat key-value object, including toggles and array-type options.\n"
+"Use this when the user asks what is enabled, disabled, or excluded. Do not use it to change settings; use set-option instead.\n"
+"Always call this before set-option when changing an array-type option, to avoid overwriting existing values. Do not show internal, credential, or read-only keys to the user.\n"
+"Unless the user asks for another format, present settings as a grouped dashboard with cards for Caching, File Optimisation, Media, CDN, Database, and Heartbeat. Each card should show a group-level badge, setting rows, status pills, impact bars, and plain-language descriptions using the approved colors."
+msgstr ""
+
+#: inc/Engine/Abilities/Options/SetOption.php:179
+msgid "Set a LionBoost option"
+msgstr ""
+
+#: inc/Engine/Abilities/Options/SetOption.php:180
+msgctxt "Ability description"
+msgid ""
+"Writes one LionBoost option using option_name and option_value. update_mode defaults to update, which appends to arrays; use replace to overwrite a full array.\n"
+"Use this when the user wants to enable, disable, or update a specific setting. For array-type options, always call get-options first.\n"
+"Confirmation is required before calling. First show the setting name and the current value to new value. Then ask: `Confirm this change?` and wait for a clear yes or no.\n"
+"A user request such as `enable it` or `disable it` is not enough confirmation. Only call this ability after the user gives an affirmative answer in the same turn."
+msgstr ""
+
+#: inc/Engine/Abilities/Options/SetOption.php:194
+msgid "The name of the LionBoost option to set"
+msgstr ""
+
+#: inc/Engine/Abilities/Options/SetOption.php:207
+msgid "The value to set for the specified LionBoost option"
+msgstr ""
+
+#: inc/Engine/Abilities/Options/SetOption.php:212
+msgid "For array and textarea options: \"update\" (default) adds new entries to the existing list; \"replace\" overwrites the entire list."
+msgstr ""
+
+#: inc/Engine/Abilities/Options/SetOption.php:222
+msgid "Indicates whether the option was successfully set"
+msgstr ""
+
+#: inc/Engine/Abilities/Options/SetOption.php:226
+msgid "Error message if the option could not be set"
+msgstr ""
+
+#: inc/Engine/Abilities/Options/SetOption.php:238
+msgid "The previous value of the option before it was updated"
+msgstr ""
+
+#: inc/Engine/Abilities/Options/SetOption.php:250
+msgid "The new value of the option after it was updated"
+msgstr ""
+
+#. translators: %s: option name
+#: inc/Engine/Abilities/Options/SetOption.php:303
+#, php-format
+msgid "Invalid option name: %s. This option cannot be set via the ability."
+msgstr ""
+
+#: inc/Engine/Abilities/Options/Subscriber.php:79
+msgid "Abilities that retrieve or update LionBoost options"
+msgstr ""
+
+#: inc/Engine/Admin/Database/Optimization.php:33
+#: inc/Engine/Admin/Settings/Page.php:1521
+msgid "Revisions"
+msgstr ""
+
+#: inc/Engine/Admin/Database/Optimization.php:34
+#: inc/Engine/Admin/Settings/Page.php:1531
+msgid "Auto Drafts"
+msgstr ""
+
+#: inc/Engine/Admin/Database/Optimization.php:35
+#: inc/Engine/Admin/Settings/Page.php:1541
+msgid "Trashed Posts"
+msgstr ""
+
+#: inc/Engine/Admin/Database/Optimization.php:36
+#: inc/Engine/Admin/Settings/Page.php:1551
+msgid "Spam Comments"
+msgstr ""
+
+#: inc/Engine/Admin/Database/Optimization.php:37
+#: inc/Engine/Admin/Settings/Page.php:1561
+msgid "Trashed Comments"
+msgstr ""
+
+#: inc/Engine/Admin/Database/Optimization.php:38
+msgid "Transients"
+msgstr ""
+
+#: inc/Engine/Admin/Database/Optimization.php:39
+msgid "Tables"
+msgstr ""
+
+#: inc/Engine/Admin/Database/Subscriber.php:85
+msgid "monthly"
+msgstr ""
+
+#: inc/Engine/Admin/Database/Subscriber.php:194
+msgid "Database optimization process is running"
+msgstr ""
+
+#: inc/Engine/Admin/Database/Subscriber.php:224
+msgid "Database optimization process is complete. Everything was already optimized!"
+msgstr ""
+
+#: inc/Engine/Admin/Database/Subscriber.php:227
+msgid "Database optimization process is complete. List of optimized items below:"
+msgstr ""
+
+#. translators: %1$d = number of items optimized, %2$s = type of optimization
+#: inc/Engine/Admin/Database/Subscriber.php:235
+#, php-format
+msgid "%1$d %2$s optimized."
+msgstr ""
+
+#. translators: %1$s = <strong>, %2$s = </strong>, %3$s = <a>, %4$s = </a>.
+#: inc/Engine/Admin/DomainChange/Subscriber.php:143
+#, php-format
+msgid "%1$sLionBoost:%2$s We detected that the website domain has changed. The configuration files must be regenerated for the page cache and all other optimizations to work as intended. %3$sLearn More%4$s"
+msgstr ""
+
+#: inc/Engine/Admin/DomainChange/Subscriber.php:171
+msgid "Regenerate LionBoost configuration files now"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1831
+msgid "LionBoost Insights"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:538
+msgid "Dashboard"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:248
+msgid "Save Changes"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:248
+msgid "Validate License"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:316
+msgid "Cache files"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:317
+msgid "Clear and preload all the cache files."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:317
+msgid "Clear all the cache files."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:318
+msgid "Clear and preload"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:318
+msgid "Clear"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:356
+#: inc/functions/admin.php:580
+msgid "Unavailable"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:361
+msgid "Expiration date"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:381
+msgid "Ended"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:395
+msgid "Trial end date"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:481
+msgid "API key"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:496
+msgid "Email address"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:522
+msgid "Account"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:523
+msgid "License & billing"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:539
+msgid "Performance overview"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:586
+msgid "JavaScript & CSS"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:587
+msgid "Optimize CSS & JS"
+msgstr ""
+
+#. translators: %1$s = type of minification (HTML, CSS or JS), %2$s = “LionBoost”.
+#: inc/Engine/Admin/Settings/Page.php:596
+#, php-format
+msgid "%1$s Minification is currently activated in <strong>Autoptimize</strong>. If you want to use %2$s’s minification, disable this option in Autoptimize."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:606
+msgid "JavaScript Files"
+msgstr ""
+
+#. translators: %1$s = type of minification (HTML, CSS or JS), %2$s = “LionBoost”.
+#: inc/Engine/Admin/Settings/Page.php:613
+#, php-format
+msgid "%1$s Minification is currently activated in <strong>Autoptimize</strong>. If you want to use %2$s’s minification, disable those options in Autoptimize."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:616
+msgid "CSS Files"
+msgstr ""
+
+#. translators: %1$s = opening </a> tag, %2$s = closing </a> tag.
+#: inc/Engine/Admin/Settings/Page.php:629
+#, php-format
+msgid "Also, please check our %1$sdocumentation%2$s for a list of compatibility exclusions."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:634
+msgid "Internal scripts are excluded by default to prevent issues. Remove them to take full advantage of this option."
+msgstr ""
+
+#. translators: %1$s = opening </a> tag, %2$s = closing </a> tag.
+#: inc/Engine/Admin/Settings/Page.php:637
+#, php-format
+msgid "If this causes trouble, restore the default exclusions, found %1$shere%2$s"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:646
+msgid "Minify CSS files"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:647
+msgid "Minify CSS removes whitespace and comments to reduce the file size."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:662
+msgid "Specify URLs of CSS files to be excluded from minification (one per line)."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:663
+msgid "<strong>Internal:</strong> The domain part of the URL will be stripped automatically. Use (.*).css wildcards to exclude all CSS files located at a specific path."
+msgstr ""
+
+#. translators: %1$s = opening <a> tag, %2$s = closing </a> tag.
+#: inc/Engine/Admin/Settings/Page.php:665
+#, php-format
+msgid "<strong>3rd Party:</strong> Use either the full URL path or only the domain name, to exclude external CSS. %1$sMore info%2$s"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:678
+#: inc/Engine/Admin/Settings/Page.php:700
+msgid "Optimize CSS delivery"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:683
+msgid "Optimize CSS delivery eliminates render-blocking CSS on your website. Only one method can be selected. Remove Unused CSS is recommended for optimal performance, but limited only to the users with active license."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:683
+msgid "Optimize CSS delivery eliminates render-blocking CSS on your website. Only one method can be selected. Remove Unused CSS is recommended for optimal performance."
+msgstr ""
+
+#. translators: %1$s = opening <a> tag, %2$s = closing </a> tag.
+#: inc/Engine/Admin/Settings/Page.php:693
+#, php-format
+msgid "Optimize CSS Delivery features are disabled on local environments. %1$sLearn more%2$s"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:713
+msgid "Remove Unused CSS"
+msgstr ""
+
+#. translators: %1$s = opening <a> tag, %2$s = closing </a> tag.
+#: inc/Engine/Admin/Settings/Page.php:716
+#, php-format
+msgid "Removes unused CSS per page and helps to reduce page size and HTTP requests. Recommended for best performance. Test thoroughly! %1$sMore info%2$s"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:718
+#: inc/Engine/Admin/Settings/Page.php:802
+msgid "This could break things!"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:719
+#: inc/Engine/Admin/Settings/Page.php:803
+msgid "If you notice any errors on your website after having activated this setting, just deactivate it again, and your site will be back to normal."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:720
+msgid "Activate Remove Unused CSS"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:726
+msgid "CSS safelist"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:727
+msgid "Specify CSS filenames, IDs or classes that should not be removed (one per line)."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:742
+msgid "Load CSS asynchronously"
+msgstr ""
+
+#. translators: %1$s = plugin name.
+#: inc/Engine/Admin/Settings/Page.php:745
+#, php-format
+msgctxt "WP Critical CSS compatibility"
+msgid "Load CSS asynchronously is currently handled by the %1$s plugin. If you want to use LionBoost’s load CSS asynchronously option, disable the %1$s plugin."
+msgstr ""
+
+#. translators: %1$s = opening <a> tag, %2$s = closing </a> tag.
+#: inc/Engine/Admin/Settings/Page.php:747
+#, php-format
+msgid "Generates critical path CSS and loads CSS asynchronously. %1$sMore info%2$s"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:753
+msgid "Fallback critical CSS"
+msgstr ""
+
+#. translators: %1$s = opening <a> tag, %2$s = closing </a> tag.
+#: inc/Engine/Admin/Settings/Page.php:755
+#, php-format
+msgid "Provides a fallback if auto-generated critical path CSS is incomplete. %1$sMore info%2$s"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:770
+msgid "Minify JavaScript files"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:771
+msgid "Minify JavaScript removes whitespace and comments to reduce the file size."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:785
+msgid "Combine JavaScript files <em>(Enable Minify JavaScript files to select)</em>"
+msgstr ""
+
+#. translators: %1$s = opening <a> tag, %2$s = closing </a> tag.
+#: inc/Engine/Admin/Settings/Page.php:787
+#, php-format
+msgid "Combine JavaScript files combines your site’s internal, 3rd party and inline JS reducing HTTP requests. Not recommended if your site uses HTTP/2. %1$sMore info%2$s"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:788
+msgid "For compatibility and best results, this option is disabled when delay javascript execution is enabled."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:804
+msgid "Activate combine JavaScript"
+msgstr ""
+
+#. translators: %1$s = opening <a> tag, %2$s = closing </a> tag.
+#: inc/Engine/Admin/Settings/Page.php:811
+#, php-format
+msgid "Specify patterns of inline JavaScript to be excluded from concatenation (one per line). %1$sMore info%2$s"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:828
+msgid "Specify URLs of JavaScript files to be excluded from minification and concatenation (one per line)."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:829
+msgid "<strong>Internal:</strong> The domain part of the URL will be stripped automatically. Use (.*).js wildcards to exclude all JS files located at a specific path."
+msgstr ""
+
+#. translators: %1$s = opening <a> tag, %2$s = closing </a> tag.
+#: inc/Engine/Admin/Settings/Page.php:831
+#, php-format
+msgid "<strong>3rd Party:</strong> Use either the full URL path or only the domain name, to exclude external JS. %1$sMore info%2$s"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:847
+#: inc/Engine/Optimization/DeferJS/AdminSubscriber.php:76
+msgid "Load JavaScript deferred"
+msgstr ""
+
+#. translators: %1$s = opening <a> tag, %2$s = closing </a> tag.
+#: inc/Engine/Admin/Settings/Page.php:849
+#, php-format
+msgid "Load JavaScript deferred eliminates render-blocking JS on your site and can improve load time. %1$sMore info%2$s"
+msgstr ""
+
+#. translators: %1$s = opening <a> tag, %2$s = closing </a> tag.
+#: inc/Engine/Admin/Settings/Page.php:862
+#, php-format
+msgid "Specify URLs or keywords of JavaScript files to be excluded from defer (one per line). %1$sMore info%2$s"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:878
+#: inc/Engine/Optimization/DelayJS/Admin/Subscriber.php:210
+msgid "Delay JavaScript execution"
+msgstr ""
+
+#. translators: %1$s = opening <a> tag, %2$s = closing </a> tag.
+#: inc/Engine/Admin/Settings/Page.php:880
+#, php-format
+msgid "Improves performance by delaying the loading of JavaScript files until user interaction (e.g. scroll, click). %1$sMore info%2$s"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:889
+msgid "One-click exclusions"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:890
+msgid "When using the Delay JavaScript feature, you might notice that some elements in the viewport take time to appear."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:891
+msgid "If you need these elements to load immediately, select the related plugins, themes, or services below to ensure they appear without delay."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:911
+msgid "Specify URLs or keywords that can identify inline or JavaScript files to be excluded from delaying execution (one per line)."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:925
+msgid "Safe Mode for Delay JavaScript Execution"
+msgstr ""
+
+#. translators: %1$s = opening <a> tag, %2$s = closing </a> tag.
+#: inc/Engine/Admin/Settings/Page.php:927
+msgid "The Safe Mode mode prevents all internal scripts from being delayed."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:943
+msgid "Performance impact"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:944
+msgid "By enabling Safe Mode, you significantly reduce your website performance improvements. We recommend using it only as a temporary solution. If you’re experiencing issues with the Delay JavaScript feature, our support team can help you troubleshoot."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:945
+msgid "ACTIVATE SAFE MODE"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:967
+msgid "Image & Media"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:968
+msgid "LazyLoad, image dimensions, font optimization"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:978
+msgid "Autoptimize"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1032
+msgid "Imagify"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1037
+msgid "LazyLoad"
+msgstr ""
+
+#. translators: %1$s = opening <a> tag, %2$s = closing </a> tag.
+#: inc/Engine/Admin/Settings/Page.php:1040
+#, php-format
+msgid "It can improve actual and perceived loading time as images, iframes, and videos will be loaded only as they enter (or about to enter) the viewport and reduces the number of HTTP requests. %1$sMore Info%2$s"
+msgstr ""
+
+#. translators: %1$s = “LionBoost”, %2$s = a list of plugin names.
+#: inc/Engine/Admin/Settings/Page.php:1047
+#, php-format
+msgid "LazyLoad is currently activated in %2$s. If you want to use LionBoost’s LazyLoad, disable this option in %2$s."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1050
+msgid "Image Dimensions"
+msgstr ""
+
+#. translators: %1$s = opening <a> tag, %2$s = closing </a> tag.
+#: inc/Engine/Admin/Settings/Page.php:1053
+#, php-format
+msgid "Add missing width and height attributes to images. Helps prevent layout shifts and improve the reading experience for your visitors. %1$sMore info%2$s"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1058
+msgid "Fonts"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1078
+msgid "Enable for images"
+msgstr ""
+
+#. translators: %1$s = “LionBoost”, %2$s = a list of plugin names.
+#: inc/Engine/Admin/Settings/Page.php:1090
+#, php-format
+msgid "LazyLoad for images is currently activated in %2$s. If you want to use %1$s’s LazyLoad, disable this option in %2$s."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1098
+msgid "Enable for CSS background images"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1113
+msgid "Enable for iframes and videos"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1128
+msgid "Replace YouTube iframe with preview image"
+msgstr ""
+
+#. translators: %1$s = “LionBoost”, %2$s = a list of plugin or themes names.
+#: inc/Engine/Admin/Settings/Page.php:1130
+#, php-format
+msgid "Replace YouTube iframe with preview image is not compatible with %2$s."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1130
+msgid "This can significantly improve your loading time if you have a lot of YouTube videos on a page."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1145
+msgid "Excluded images or iframes"
+msgstr ""
+
+#. translators: %1$s = opening <a> tag, %2$s = closing </a> tag.
+#: inc/Engine/Admin/Settings/Page.php:1147
+#, php-format
+msgid "Specify keywords (e.g. image filename, CSS filename, CSS class, domain) from the image or iframe code to be excluded (one per line). %1$sMore info%2$s"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1155
+msgid "Add missing image dimensions"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1163
+msgid "Preload fonts"
+msgstr ""
+
+#. translators: %1$s = opening <a> tag, %2$s = closing </a> tag.
+#: inc/Engine/Admin/Settings/Page.php:1165
+#, php-format
+msgid "Preload above-the-fold fonts to enhance layout stability and optimize text-based LCP elements. %1$sMore info%2$s"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1173
+msgid "Self-host Google Fonts"
+msgstr ""
+
+#. translators: %1$s = opening <a> tag, %2$s = closing </a> tag.
+#: inc/Engine/Admin/Settings/Page.php:1175
+#, php-format
+msgid "Download and serve fonts directly from your server. Reduces connections to external servers and minimizes font shifts. %1$sMore info%2$s"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1195
+msgid "Generate cache files"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1207
+msgid "Preload Cache"
+msgstr ""
+
+#. translators: %1$s = opening <a> tag, %2$s = closing </a> tag.
+#: inc/Engine/Admin/Settings/Page.php:1210
+msgid "When you enable preloading LionBoost will automatically detect your sitemaps and save all URLs to the database. The plugin will make sure that your cache is always preloaded."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1218
+msgid "Preload Links"
+msgstr ""
+
+#. translators: %1$s = opening <a> tag, %2$s = closing </a> tag.
+#: inc/Engine/Admin/Settings/Page.php:1221
+#, php-format
+msgid "Link preloading improves the perceived load time by downloading a page when a user hovers over the link. %1$sMore info%2$s"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1235
+msgid "Activate Preloading"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1246
+msgid "Exclude URLs"
+msgstr ""
+
+#. translators: %1$s = opening <a> tag, %2$s = closing </a> tag.
+#: inc/Engine/Admin/Settings/Page.php:1251
+#, php-format
+msgid "Specify URLs to be excluded from the preload feature (one per line). %1$sMore info%2$s"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1262
+msgid "Enable link preloading"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1281
+#: inc/Engine/Admin/Settings/Page.php:1282
+msgid "Cache Rules"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1297
+msgid "Sensitive pages like custom login/logout URLs should be excluded from cache."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1300
+msgctxt "plugin name"
+msgid "WooCommerce"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1302
+msgctxt "plugin name"
+msgid "Easy Digital Downloads"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1304
+msgctxt "plugin name"
+msgid "iThemes Exchange"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1306
+msgctxt "plugin name"
+msgid "Jigoshop"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1308
+msgctxt "plugin name"
+msgid "WP-Shop"
+msgstr ""
+
+#. translators: %1$s = opening <a> tag, %2$s = plugin name, %3$s closing </a> tag.
+#: inc/Engine/Admin/Settings/Page.php:1314
+#, php-format
+msgid "<br>Cart, checkout and \"my account\" pages set in <strong>%1$s%2$s%3$s</strong> will be detected and never cached by default."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1324
+msgid "Cache Lifespan"
+msgstr ""
+
+#. translators: %1$s = opening <a> tag, %2$s = closing </a> tag.
+#: inc/Engine/Admin/Settings/Page.php:1327
+#, php-format
+msgid "Cache files older than the specified lifespan will be deleted.<br>Enable %1$spreloading%2$s for the cache to be rebuilt automatically after lifespan expiration."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1343
+msgid "Never Cache Cookies"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1361
+msgid "Cache Query String(s)"
+msgstr ""
+
+#. translators: %1$s = opening <a> tag, %2$s = closing </a> tag.
+#: inc/Engine/Admin/Settings/Page.php:1364
+#, php-format
+msgid "%1$sCache for query strings%2$s enables you to force caching for specific GET parameters."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1369
+#: inc/Engine/Admin/Settings/Page.php:1440
+msgid "User Cache"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1381
+msgid "Specify time after which the global cache is cleared<br>(0 = unlimited )"
+msgstr ""
+
+#. translators: %1$s = opening <a> tag, %2$s = closing </a> tag.
+#: inc/Engine/Admin/Settings/Page.php:1383
+#, php-format
+msgid "Reduce lifespan to 10 hours or less if you notice issues that seem to appear periodically. %1$sWhy?%2$s"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1389
+msgid "Hours"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1390
+msgid "Days"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1395
+msgid "Specify URLs of pages or posts that should never be cached (one per line)"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1396
+#: inc/Engine/Admin/Settings/Page.php:1424
+msgid "The domain part of the URL will be stripped automatically.<br>Use (.*) wildcards to address multiple URLs under a given path."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1405
+msgid "Specify full or partial IDs of cookies that, when set in the visitor's browser, should prevent a page from getting cached (one per line)"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1413
+msgid "Specify user agent strings that should never see cached pages (one per line)"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1414
+msgid "Use (.*) wildcards to detect parts of UA strings."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1423
+msgid "Specify URLs you always want purged from cache whenever you update any post or page (one per line)"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1432
+msgid "Specify query strings for caching (one per line)"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1448
+msgid "If you need to create a dedicated set of cache files for each logged-in WordPress user, you must activate this add-on."
+msgstr ""
+
+#. translators: %1$s = opening <a> tag, %2$s = closing </a> tag.
+#: inc/Engine/Admin/Settings/Page.php:1450
+#, php-format
+msgid "User cache is great when you have user-specific or restricted content on your website.<br>%1$sLearn more%2$s"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1477
+msgid "Optimize, reduce bloat"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1485
+msgid "Post Cleanup"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1487
+msgid "Post revisions and drafts will be permanently deleted. Do not use this option if you need to retain revisions or drafts."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1492
+msgid "Comments Cleanup"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1494
+msgid "Spam and trashed comments will be permanently deleted."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1498
+msgid "Transients Cleanup"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1500
+msgid "Transients are temporary options; they are safe to remove. They will be automatically regenerated as your plugins require them."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1504
+msgid "Database Cleanup"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1506
+msgid "Reduces overhead of database tables"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1510
+msgid "Automatic Cleanup"
+msgstr ""
+
+#. translators: %s is the number of revisions found in the database. It's a formatted number, don't use %d.
+#: inc/Engine/Admin/Settings/Page.php:1523
+#, php-format
+msgid "%s revision in your database."
+msgid_plural "%s revisions in your database."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s is the number of revisions found in the database. It's a formatted number, don't use %d.
+#: inc/Engine/Admin/Settings/Page.php:1533
+#, php-format
+msgid "%s draft in your database."
+msgid_plural "%s drafts in your database."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s is the number of revisions found in the database. It's a formatted number, don't use %d.
+#: inc/Engine/Admin/Settings/Page.php:1543
+#, php-format
+msgid "%s trashed post in your database."
+msgid_plural "%s trashed posts in your database."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s is the number of revisions found in the database. It's a formatted number, don't use %d.
+#: inc/Engine/Admin/Settings/Page.php:1553
+#, php-format
+msgid "%s spam comment in your database."
+msgid_plural "%s spam comments in your database."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s is the number of revisions found in the database. It's a formatted number, don't use %d.
+#: inc/Engine/Admin/Settings/Page.php:1563
+#, php-format
+msgid "%s trashed comment in your database."
+msgid_plural "%s trashed comments in your database."
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/Engine/Admin/Settings/Page.php:1571
+msgid "All transients"
+msgstr ""
+
+#. translators: %s is the number of revisions found in the database. It's a formatted number, don't use %d.
+#: inc/Engine/Admin/Settings/Page.php:1573
+#, php-format
+msgid "%s transient in your database."
+msgid_plural "%s transients in your database."
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/Engine/Admin/Settings/Page.php:1581
+msgid "Optimize Tables"
+msgstr ""
+
+#. translators: %s is the number of revisions found in the database. It's a formatted number, don't use %d.
+#: inc/Engine/Admin/Settings/Page.php:1583
+#, php-format
+msgid "%s table to optimize in your database."
+msgid_plural "%s tables to optimize in your database."
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/Engine/Admin/Settings/Page.php:1594
+msgid "Schedule Automatic Cleanup"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1606
+msgid "Frequency"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1614
+#: inc/Engine/Admin/Settings/Page.php:1890
+msgid "Daily"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1615
+#: inc/Engine/Admin/Settings/Page.php:1891
+msgid "Weekly"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1616
+#: inc/Engine/Admin/Settings/Page.php:1892
+msgid "Monthly"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1632
+msgid "Content Delivery"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1633
+msgid "Speed up page delivery"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1641
+msgid "Your CDN"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1653
+msgid "Your CDN is active on your website"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1654
+msgid "LionBoostCDN is paused"
+msgstr ""
+
+#. translators: %1$s = opening em tag, %2$l = list of add-on name(s), %3$s = closing em tag.
+#: inc/Engine/Admin/Settings/Page.php:1686
+#, php-format
+msgid "%1$s%2$l Add-on%3$s is currently enabled. Configuration of the CDN settings is not required for %2$l to work on your site."
+msgid_plural "%1$s%2$l Add-ons%3$s are currently enabled. Configuration of the CDN settings is not required for %2$l to work on your site."
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/Engine/Admin/Settings/Page.php:1712
+msgid "Enable Content Delivery Network"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1722
+msgid "CDN CNAME(s)"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1723
+msgid "Specify the CNAME(s) below"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1745
+#: inc/Engine/Admin/Settings/Page.php:1754
+msgid "Heartbeat"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1746
+msgid "Control WordPress Heartbeat API"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1755
+msgid "Reducing or disabling the Heartbeat API’s activity can help save some of your server’s resources."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1761
+msgid "Reduce or disable Heartbeat activity"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1762
+msgid "Reducing activity will change Heartbeat frequency from one hit each minute to one hit every 2 minutes."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1762
+msgid "Disabling Heartbeat entirely may break plugins and themes using this API."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1776
+msgid "Do not limit"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1777
+msgid "Reduce activity"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1778
+msgid "Disable"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1786
+msgid "Control Heartbeat"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1795
+msgid "Behavior in backend"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1802
+msgid "Behavior in post editor"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1808
+msgid "Behavior in frontend"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1832
+msgid "Page insights & recommendations"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1862
+msgid "Performance Monitoring"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1863
+msgid "Enable automatic performance testing for your pages."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1874
+msgid "Upgrade your plan to get access to automatic performance tests"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1913
+#: inc/Engine/Admin/Settings/Render.php:418
+msgid "Add-ons"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1914
+msgid "Add more features"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1922
+msgid "One-click LionBoost Add-ons"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1923
+msgid "One-Click Add-ons are features extending available options without configuration needed. Switch the option \"on\" to enable from this screen."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1933
+msgid "LionBoost Add-ons"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1934
+msgid "LionBoost Add-ons are complementary features extending available options."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1944
+#: inc/Engine/Admin/Settings/Page.php:2111
+msgid "Cloudflare"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1950
+msgid "Integrate your Cloudflare account with this add-on."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:1951
+msgid "Provide your account email, global API key, and domain to use options such as clearing the Cloudflare cache and enabling optimal settings with LionBoost."
+msgstr ""
+
+#. translators: %1$s = opening span tag, %2$s = closing span tag.
+#: inc/Engine/Admin/Settings/Page.php:1954
+#, php-format
+msgid "%1$sPlanning on using Automatic Platform Optimization (APO)?%2$s Just activate the official Cloudflare plugin and configure it. LionBoost will automatically enable compatibility."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:2002
+msgid "Varnish"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:2008
+msgid "If Varnish runs on your server, you must activate this add-on."
+msgstr ""
+
+#. translators: %1$s = opening <a> tag, %2$s = closing </a> tag.
+#: inc/Engine/Admin/Settings/Page.php:2010
+#, php-format
+msgid "Varnish cache will be purged each time LionBoost clears its cache to ensure content is always up-to-date.<br>%1$sLearn more%2$s"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:2043
+msgid "WebP Compatibility"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:2049
+msgid "Improve browser compatibility for WebP images."
+msgstr ""
+
+#. translators: %1$s and %3$s = opening <a> tag, %2$s = closing </a> tag.
+#: inc/Engine/Admin/Settings/Page.php:2053
+#, php-format
+msgid "Enable this option if you would like LionBoost to serve WebP images to compatible browsers. Please note that LionBoost cannot create WebP images for you. To create WebP images we recommend %1$sImagify%2$s. %3$sMore info%2$s"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:2073
+msgid "Clear the Sucuri cache when LionBoost’s cache is cleared."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:2076
+msgid "Provide your API key to clear the Sucuri cache when LionBoost’s cache is cleared."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:2084
+#: inc/Engine/Admin/Settings/Page.php:2228
+msgid "Sucuri"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:2090
+msgid "Synchronize Sucuri cache with this add-on."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:2128
+msgid "Cloudflare credentials"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:2137
+msgid "Cloudflare settings"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:2151
+msgctxt "Cloudflare"
+msgid "Global API key:"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:2152
+msgctxt "Cloudflare"
+msgid "Find your API key"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:2164
+msgctxt "Cloudflare"
+msgid "Account email"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:2173
+msgctxt "Cloudflare"
+msgid "Zone ID"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:2183
+msgid "Development mode"
+msgstr ""
+
+#. translators: %1$s = link opening tag, %2$s = link closing tag.
+#: inc/Engine/Admin/Settings/Page.php:2185
+#, php-format
+msgid "Temporarily activate development mode on your website. This setting will automatically turn off after 3 hours. %1$sLearn more%2$s"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:2193
+msgid "Optimal settings"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:2194
+msgid "Automatically enhances your Cloudflare configuration for speed, performance grade and compatibility."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:2202
+msgid "Relative protocol"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:2203
+msgid "Should only be used with Cloudflare's flexible SSL feature. URLs of static files (CSS, JS, images) will be rewritten to use // instead of http:// or https://."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:2241
+msgid "Sucuri credentials"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:2254
+msgctxt "Sucuri"
+msgid "Firewall API key (for plugin), must be in format {32 characters}/{32 characters}:"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Page.php:2255
+msgctxt "Sucuri"
+msgid "Find your API key"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Render.php:149
+#: inc/Engine/Cache/WPCache.php:355
+msgid "Cache"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Render.php:150
+msgid "Content caching"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Render.php:154
+msgid "Page Optimization"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Render.php:155
+msgid "Image, JavaScript & CSS"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Render.php:159
+msgid "Backend"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Render.php:160
+msgid "Database & Heartbeat"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Render.php:165
+msgid "Tools & Add-ons"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Render.php:169
+msgid "Help"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Render.php:170
+msgid "Support & resources"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Render.php:417
+msgid "Promos"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Render.php:443
+msgid "Quick Actions"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Render.php:565
+msgid "Make images up to 80% lighter"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Render.php:568
+msgid "Comparison between an unoptimized 1.4MB image and the same image optimized with Imagify at 0.4MB"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Render.php:572
+msgid "Give your website an extra speed boost."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Render.php:573
+msgid "Optimize your images in one click with Imagify."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Render.php:575
+msgid "Install Imagify"
+msgstr ""
+
+#. Translators: %1$s = <strong>, %2$s = </strong>.
+#: inc/Engine/Admin/Settings/Render.php:593
+#, php-format
+msgid "%1$sCompress all your images%2$s in one click"
+msgstr ""
+
+#. Translators: %1$s = <strong>, %2$s = </strong>.
+#: inc/Engine/Admin/Settings/Render.php:598
+#, php-format
+msgid "%1$sConvert images%2$s to WebP and Avif"
+msgstr ""
+
+#. Translators: %1$s = <strong>, %2$s = </strong>.
+#: inc/Engine/Admin/Settings/Render.php:603
+#, php-format
+msgid "%1$sResize your images%2$s on the fly"
+msgstr ""
+
+#. Translators: %1$s = <strong>, %2$s = </strong>.
+#: inc/Engine/Admin/Settings/Render.php:608
+#, php-format
+msgid "Free plan %1$sincludes 20MB/month%2$s (around 200 images)"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Settings.php:334
+msgid "Sucuri Add-on: The API key for the Sucuri firewall must be in format <code>{32 characters}/{32 characters}</code>."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Settings.php:560
+msgid "Sorry! Adding /(.*) in Cache Rules > Never Cache URL(s) was not saved because it disables caching and optimizations for every page on your site."
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Subscriber.php:286
+msgid "Export, import, rollback, and set up MCP"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Subscriber.php:309
+msgid "Get help from our team"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Subscriber.php:321
+msgid "Read the documentation"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Subscriber.php:369
+msgid "Tutorials"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Subscriber.php:370
+msgid "Getting started and how to videos"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Subscriber.php:437
+msgid "Our plugins"
+msgstr ""
+
+#: inc/Engine/Admin/Settings/Subscriber.php:438
+msgid "Build Better, Faster, Safer"
+msgstr ""
+
+#: inc/Engine/Cache/Abilities/ClearUrlCache.php:23
+msgid "Clear URL cache"
+msgstr ""
+
+#: inc/Engine/Cache/Abilities/ClearUrlCache.php:24
+msgctxt "Ability description"
+msgid "Clears LionBoost cache for specific URL(s), not a full purge. Before calling: list the URL(s), ask \"Confirm you want to clear cache for this url?\" (use \"these\" if plural), and wait for a yes in the same turn. On success (success: true, error empty): say the cache was cleared and will regenerate on next visit. On failure: error is an object of url => reason; report each failed URL with its own reason, not a generic message."
+msgstr ""
+
+#: inc/Engine/Cache/Abilities/ClearUrlCache.php:48
+msgid "A single absolute URL, including the scheme (http:// or https://), or an array of such URLs whose cache should be purged."
+msgstr ""
+
+#: inc/Engine/Cache/Abilities/ClearUrlCache.php:58
+msgid "Indicates whether the url cache was succesfully purged"
+msgstr ""
+
+#: inc/Engine/Cache/Abilities/ClearUrlCache.php:65
+msgid "Object keyed by URL for each URL whose cache could not be purged, with the reason as the value."
+msgstr ""
+
+#: inc/Engine/Cache/Abilities/ClearUrlCache.php:121
+msgid "URL format is invalid."
+msgstr ""
+
+#: inc/Engine/Cache/Abilities/ClearUrlCache.php:127
+msgid "URL does not belong to this site."
+msgstr ""
+
+#: inc/Engine/Cache/Abilities/ClearUrlCache.php:133
+msgid "URL is an admin page."
+msgstr ""
+
+#: inc/Engine/Cache/Abilities/ClearUrlCache.php:151
+msgid "No cache found for this URL, or a file permission issue prevented cache clearing."
+msgstr ""
+
+#: inc/Engine/Cache/Abilities/ClearWebsiteCache.php:23
+msgid "Clear website cache"
+msgstr ""
+
+#: inc/Engine/Cache/Abilities/ClearWebsiteCache.php:24
+msgctxt "Ability description"
+msgid "Clears the full LionBoost cache for the entire website. Use this when the user asks to clear, purge, or refresh all cached pages for the site. This is a site-wide destructive cache action. Do not use it for a single page; use clear-url-cache instead. Confirmation is required before calling"
+msgstr ""
+
+#: inc/Engine/Cache/Abilities/ClearWebsiteCache.php:36
+msgid "Indicates whether the website cache was successfully cleared"
+msgstr ""
+
+#: inc/Engine/Cache/Abilities/ClearWebsiteCache.php:40
+msgid "Reason the cache could not be cleared, empty on success."
+msgstr ""
+
+#: inc/Engine/Cache/Abilities/ClearWebsiteCache.php:87
+msgid "Unable to clear cache: a content import is currently in progress."
+msgstr ""
+
+#: inc/Engine/Cache/Abilities/ClearWebsiteCache.php:96
+msgid "Unable to clear cache: no cacheable URLs were found for this site."
+msgstr ""
+
+#: inc/Engine/Cache/Abilities/Subscriber.php:84
+msgid "LionBoost Cache"
+msgstr ""
+
+#: inc/Engine/Cache/Abilities/Subscriber.php:85
+msgid "Abilities related to LionBoost Cache."
+msgstr ""
+
+#: inc/Engine/Cache/PurgeExpired/Subscriber.php:75
+msgid "LionBoost Expired Cache Interval"
+msgstr ""
+
+#: inc/Engine/Cache/WPCache.php:338
+msgid "WP_CACHE value"
+msgstr ""
+
+#: inc/Engine/Cache/WPCache.php:359
+msgid "The WP_CACHE constant needs to be set to true for LionBoost cache to work properly"
+msgstr ""
+
+#: inc/Engine/Cache/WPCache.php:368
+msgid "WP_CACHE is set to true"
+msgstr ""
+
+#: inc/Engine/Cache/WPCache.php:376
+msgid "WP_CACHE is not set"
+msgstr ""
+
+#: inc/Engine/Cache/WPCache.php:384
+msgid "WP_CACHE is set to false"
+msgstr ""
+
+#: inc/Engine/Common/PerformanceHints/Admin/AdminBar.php:44
+msgid "Clear Priority Elements"
+msgstr ""
+
+#: inc/Engine/Common/PerformanceHints/Admin/AdminBar.php:73
+msgid "Priority elements"
+msgstr ""
+
+#: inc/Engine/Common/PerformanceHints/Admin/AdminBar.php:74
+msgid "Reset stored optimizations related to Automatic Lazy Rendering, Critical Images, Preconnect to External Domains, and Preload Fonts."
+msgstr ""
+
+#: inc/Engine/Common/PerformanceHints/Admin/AdminBar.php:75
+msgid "Reset"
+msgstr ""
+
+#: inc/Engine/Common/PerformanceHints/Admin/AdminBar.php:121
+msgid "Clear Priority Elements of this URL"
+msgstr ""
+
+#. translators: %1$s = plugin name.
+#: inc/Engine/Common/PerformanceHints/Admin/Controller.php:148
+#, php-format
+msgid "%1$s: Stored optimization data for Automatic Lazy Rendering, Critical Images, Preconnect to External Domains, and Preload Fonts has been cleared! New data will be generated as needed."
+msgstr ""
+
+#: inc/Engine/Common/PerformanceHints/AJAX/AJAXControllerTrait.php:19
+msgid "Script error"
+msgstr ""
+
+#: inc/Engine/Common/PerformanceHints/AJAX/AJAXControllerTrait.php:22
+msgid "Script timeout"
+msgstr ""
+
+#. Translators: %s is the exception message.
+#: inc/Engine/Common/Queue/Cleaner.php:87
+#, php-format
+msgid "It was not possible to determine a valid cut-off time: %s."
+msgstr ""
+
+#: inc/Engine/HealthCheck/HealthCheck.php:134
+msgid "Scheduled Cache Purge"
+msgstr ""
+
+#: inc/Engine/HealthCheck/HealthCheck.php:135
+msgid "Scheduled Database Optimization"
+msgstr ""
+
+#: inc/Engine/HealthCheck/HealthCheck.php:136
+msgid "Database Optimization Process"
+msgstr ""
+
+#: inc/Engine/HealthCheck/HealthCheck.php:137
+msgctxt "noun"
+msgid "Preload"
+msgstr ""
+
+#: inc/Engine/HealthCheck/HealthCheck.php:138
+msgid "Critical Path CSS Generation Process"
+msgstr ""
+
+#: inc/Engine/Media/Lazyload/AdminSubscriber.php:62
+msgid "LazyLoad for images"
+msgstr ""
+
+#: inc/Engine/Media/Lazyload/AdminSubscriber.php:63
+msgid "LazyLoad for iframes/videos"
+msgstr ""
+
+#: inc/Engine/Media/Lazyload/CSS/Admin/Subscriber.php:49
+msgid "LazyLoad CSS backgrounds"
+msgstr ""
+
+#: inc/Engine/Media/Lazyload/Subscriber.php:262
+msgid "Play YouTube video"
+msgstr ""
+
+#: inc/Engine/Optimization/DelayJS/Admin/SiteList.php:244
+msgid "Analytics & Trackers"
+msgstr ""
+
+#: inc/Engine/Optimization/DelayJS/Admin/SiteList.php:249
+msgid "Ad Networks"
+msgstr ""
+
+#: inc/Engine/Optimization/DelayJS/Admin/SiteList.php:254
+msgid "Payment Processors"
+msgstr ""
+
+#: inc/Engine/Optimization/DelayJS/Admin/SiteList.php:259
+msgid "Other Services"
+msgstr ""
+
+#: inc/Engine/Optimization/DelayJS/Admin/SiteList.php:267
+msgid "Themes"
+msgstr ""
+
+#: inc/Engine/Optimization/DelayJS/Admin/SiteList.php:272
+msgid "Plugins"
+msgstr ""
+
+#: inc/Engine/Optimization/DynamicLists/DynamicLists.php:101
+msgid "You need an active license to get the latest version of the lists from our server."
+msgstr ""
+
+#: inc/Engine/Optimization/DynamicLists/DynamicLists.php:109
+msgid "Default Lists"
+msgstr ""
+
+#: inc/Engine/Optimization/DynamicLists/DynamicLists.php:110
+msgid "Delay JavaScript Execution Exclusion Lists"
+msgstr ""
+
+#: inc/Engine/Optimization/DynamicLists/DynamicLists.php:111
+msgid "Incompatible plugins Lists"
+msgstr ""
+
+#: inc/Engine/Optimization/DynamicLists/DynamicLists.php:121
+msgid "Could not get updated lists from server."
+msgstr ""
+
+#: inc/Engine/Optimization/DynamicLists/DynamicLists.php:130
+msgid "Lists are up to date."
+msgstr ""
+
+#: inc/Engine/Optimization/DynamicLists/DynamicLists.php:139
+msgid "Could not update lists."
+msgstr ""
+
+#: inc/Engine/Optimization/DynamicLists/DynamicLists.php:149
+msgid "Lists are successfully updated."
+msgstr ""
+
+#: inc/Engine/Optimization/Minify/AdminSubscriber.php:65
+msgid "Minify/combine JavaScript"
+msgstr ""
+
+#: inc/Engine/Optimization/Minify/CSS/AdminSubscriber.php:144
+msgid "Minify CSS"
+msgstr ""
+
+#: inc/Engine/Preload/Abilities/CheckCacheHealth.php:52
+msgid "Get LionBoost cache health"
+msgstr ""
+
+#: inc/Engine/Preload/Abilities/CheckCacheHealth.php:53
+msgctxt "Ability description"
+msgid ""
+"Returns sitewide Preload queue counts (pending, in-progress, completed, failed) and an estimated time remaining until preloading finishes.\n"
+"The estimate is always a projection (is_estimate is always true), based on the configured maximum batch size and cron interval, not a live measurement. Use this to answer \"is my cache warm\" or \"how long until preload finishes\".\n"
+"If tracking_enabled is false, tell the user Preload tracking is disabled rather than presenting a stale or empty estimate as current."
+msgstr ""
+
+#: inc/Engine/Preload/Abilities/CheckCacheHealth.php:160
+msgid "Estimate unavailable: Preload tracking is disabled. Enable \"Preload Cache\" in Settings > LionBoost > Cache > Preload to get a completion estimate."
+msgstr ""
+
+#: inc/Engine/Preload/Abilities/CheckCacheHealth.php:170
+msgid "No pending URLs to preload."
+msgstr ""
+
+#. translators: 1: number of pending URLs, 2: configured maximum batch size, 3: cron interval in seconds
+#: inc/Engine/Preload/Abilities/CheckCacheHealth.php:184
+#, php-format
+msgid "Estimate = ceil(%1$d pending URLs / %2$d max URLs per cron tick) x %3$d seconds per tick. %2$d is the configured maximum batch size (lionboost_preload_cache_pending_jobs_cron_rows_count filter), not a live measurement of actual throughput."
+msgstr ""
+
+#: inc/Engine/Preload/Abilities/CheckCacheHealth.php:192
+msgid "Doubled because a separate desktop and mobile cache file is generated sequentially for each URL (do_caching_mobile_files is enabled)."
+msgstr ""
+
+#. translators: %s: human-readable duration, e.g. "12 minutes"
+#: inc/Engine/Preload/Abilities/CheckCacheHealth.php:198
+#, php-format
+msgid "~%s"
+msgstr ""
+
+#: inc/Engine/Preload/Abilities/CheckCacheStatus.php:54
+msgid "Get LionBoost cache status"
+msgstr ""
+
+#: inc/Engine/Preload/Abilities/CheckCacheStatus.php:55
+msgctxt "Ability description"
+msgid ""
+"Returns the Preload queue status for one URL, post, or term: tracked, status (pending, in-progress, completed, or failed), modified, and last_accessed.\n"
+"Provide exactly one of url, post_id, or term_id together with taxonomy. This reports Preload queue tracking, not a raw filesystem check.\n"
+"If tracked is false, tell the user the URL is not currently tracked by Preload (tracking may be disabled, or the URL was excluded or not crawled yet) rather than implying the page is not cached."
+msgstr ""
+
+#: inc/Engine/Preload/Abilities/CheckCacheStatus.php:161
+msgid "Could not resolve a URL for the given identifier."
+msgstr ""
+
+#: inc/Engine/Preload/Abilities/CheckCacheStatus.php:176
+msgid "This URL is not currently tracked by Preload. It may be excluded from preloading, or it has not been crawled yet."
+msgstr ""
+
+#: inc/Engine/Preload/Abilities/CheckCacheStatus.php:177
+msgid "Preload tracking is disabled. Enable \"Preload Cache\" in Settings > LionBoost > Cache > Preload to track cache status."
+msgstr ""
+
+#: inc/Engine/Preload/Abilities/CheckCacheStatus.php:209
+msgid "The taxonomy parameter is required when term_id is provided."
+msgstr ""
+
+#: inc/Engine/Preload/Abilities/CheckCacheStatus.php:215
+msgid "Provide exactly one of url, post_id, or term_id+taxonomy."
+msgstr ""
+
+#. translators: %1$s = plugin name.
+#: inc/Engine/Preload/Admin/Settings.php:76
+#, php-format
+msgid "%1$s: The preload service is now active. After the initial preload it will continue to cache all your pages whenever they are purged. No further action is needed."
+msgstr ""
+
+#: inc/Engine/Preload/Cron/Subscriber.php:138
+msgid "LionBoost Preload pending jobs"
+msgstr ""
+
+#: inc/Engine/Preload/Cron/Subscriber.php:166
+msgid "LionBoost Preload revert stuck failed jobs"
+msgstr ""
+
+#: inc/functions/admin.php:16
+msgid "The provided license data are not valid."
+msgstr ""
+
+#. Translators: %1$s = opening link tag, %2$s = closing link tag.
+#: inc/functions/admin.php:19
+#, php-format
+msgid "To resolve, please %1$scontact support%2$s."
+msgstr ""
+
+#: inc/functions/admin.php:29
+msgid "There seems to be an issue validating your license. Please see the error message below."
+msgid_plural "There seems to be an issue validating your license. You can see the error messages below."
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/functions/admin.php:369
+msgid "Server type:"
+msgstr ""
+
+#: inc/functions/admin.php:378
+msgid "PHP version number:"
+msgstr ""
+
+#: inc/functions/admin.php:387
+msgid "WordPress version number:"
+msgstr ""
+
+#: inc/functions/admin.php:396
+msgid "WordPress multisite:"
+msgstr ""
+
+#: inc/functions/admin.php:405
+msgid "Current theme:"
+msgstr ""
+
+#: inc/functions/admin.php:414
+msgid "Current site language:"
+msgstr ""
+
+#: inc/functions/admin.php:423
+msgid "Active plugins:"
+msgstr ""
+
+#: inc/functions/admin.php:426
+msgid "Plugin names of all active plugins"
+msgstr ""
+
+#: inc/functions/admin.php:432
+msgid "Anonymized LionBoost settings:"
+msgstr ""
+
+#: inc/functions/admin.php:435
+msgid "Which LionBoost settings are active"
+msgstr ""
+
+#: inc/functions/admin.php:441
+msgid "Anonymized LionBoost statistics:"
+msgstr ""
+
+#: inc/functions/admin.php:444
+msgid "How LionBoost features function and perform."
+msgstr ""
+
+#: inc/functions/admin.php:450
+msgid "LionBoost license type"
+msgstr ""
+
+#: inc/functions/admin.php:584
+msgid "Revoked"
+msgstr ""
+
+#. Translators: %1$s = opening em tag, %2$s = closing em tag, %3$s = opening link tag, %4$s closing link tag.
+#: inc/functions/options.php:495
+#: inc/functions/options.php:541
+msgid "License validation failed. Our server could not resolve the request from your website."
+msgstr ""
+
+#: inc/functions/options.php:495
+#, php-format
+msgid "Try clicking %1$sValidate License%2$s below. If the error persists, follow %3$sthis guide%4$s."
+msgstr ""
+
+#. Translators: %1$s = opening link tag, %2$s = closing link tag.
+#: inc/functions/options.php:511
+msgid "License validation failed. You may be using a nulled version of the plugin. Please do the following:"
+msgstr ""
+
+#: inc/functions/options.php:511
+#: inc/functions/options.php:560
+#, php-format
+msgid "Login to your LionBoost %1$saccount%2$s"
+msgstr ""
+
+#: inc/functions/options.php:511
+#: inc/functions/options.php:560
+msgid "Download the zip file"
+msgstr ""
+
+#: inc/functions/options.php:511
+#: inc/functions/options.php:560
+msgid "Reinstall"
+msgstr ""
+
+#: inc/functions/options.php:511
+#, php-format
+msgid "If you do not have a LionBoost account, please %1$spurchase a license%2$s."
+msgstr ""
+
+#. Translators: %1$s = opening link tag, %2$s = closing link tag.
+#: inc/functions/options.php:519
+msgid "License validation failed. This user account does not exist in our database."
+msgstr ""
+
+#: inc/functions/options.php:519
+msgid "To resolve, please contact support."
+msgstr ""
+
+#. Translators: %1$s = opening link tag, %2$s = closing link tag.
+#: inc/functions/options.php:527
+msgid "License validation failed. This user account is blocked."
+msgstr ""
+
+#: inc/functions/options.php:527
+#: inc/functions/options.php:535
+#, php-format
+msgid "Please see %1$sthis guide%2$s for more info."
+msgstr ""
+
+#. Translators: %1$s = opening link tag, %2$s = closing link tag.
+#: inc/functions/options.php:535
+msgid "License validation failed. This website is revoked."
+msgstr ""
+
+#: inc/functions/options.php:541
+#, php-format
+msgid "Try clicking %1$sSave Changes%2$s below. If the error persists, follow %3$sthis guide%4$s."
+msgstr ""
+
+#. Translators: %1$s = opening link tag, %2$s = closing link tag.
+#: inc/functions/options.php:554
+msgid "Your license is not valid."
+msgstr ""
+
+#: inc/functions/options.php:554
+#, php-format
+msgid "Make sure you have an active %1$sLionBoost license%2$s."
+msgstr ""
+
+#. Translators: %1$s = opening link tag, %2$s = closing link tag, %3$s = opening link tag.
+#: inc/functions/options.php:556
+msgid "You have added as many sites as your current license allows."
+msgstr ""
+
+#: inc/functions/options.php:556
+#, php-format
+msgid "Upgrade your %1$saccount%2$s or %3$stransfer your license%2$s to this domain."
+msgstr ""
+
+#. Translators: %1$s = opening link tag, %2$s = closing link tag.
+#: inc/functions/options.php:558
+msgid "This website is not allowed."
+msgstr ""
+
+#: inc/functions/options.php:558
+#, php-format
+msgid "Please %1$scontact support%2$s."
+msgstr ""
+
+#. Translators: %1$s = opening link tag, %2$s = closing link tag.
+#: inc/functions/options.php:560
+msgid "This license key is not recognized."
+msgstr ""
+
+#: inc/functions/options.php:560
+#, php-format
+msgid "If the issue persists, please %1$scontact support%2$s."
+msgstr ""
+
+#. Translators: %s = error message returned.
+#: inc/functions/options.php:566
+#, php-format
+msgid "License validation failed: %s"
+msgstr ""
+
+#: inc/Logger/Logger.php:233
+#: inc/Logger/Logger.php:263
+msgid "The log file does not exist."
+msgstr ""
+
+#: inc/Logger/Logger.php:239
+#: inc/Logger/Logger.php:269
+msgid "The log file could not be read."
+msgstr ""
+
+#: inc/Logger/Logger.php:256
+msgid "The logs are not saved into a file."
+msgstr ""
+
+#. Translators: %s = Hosting name.
+#: inc/ThirdParty/Hostings/Cloudways.php:82
+#, php-format
+msgid "Varnish auto-purge will be automatically enabled once Varnish is enabled on your %s server."
+msgstr ""
+
+#. translators: %1$s = opening link tag, %2$s = closing link tag.
+#: inc/ThirdParty/Hostings/Kinsta.php:159
+#, php-format
+msgid "Your installation seems to be missing core Kinsta files managing Cache clearing, which will prevent your Kinsta installation and LionBoost from working correctly. Please get in touch with Kinsta support through your %1$sMyKinsta%2$s account to resolve this issue."
+msgstr ""
+
+#. translators: %1$s = plugin name.
+#: inc/ThirdParty/Plugins/CDN/Cloudflare.php:130
+#, php-format
+msgid "%1$s: Cloudflare's HTTP/2 Server Push is incompatible with the features of Remove Unused CSS and Combine CSS files. We strongly recommend disabling it."
+msgstr ""
+
+#: inc/ThirdParty/Plugins/CDN/Cloudflare.php:173
+msgid "Your site is using the official Cloudflare plugin. We have enabled Cloudflare auto-purge for compatibility. If you have APO activated, it is also compatible."
+msgstr ""
+
+#: inc/ThirdParty/Plugins/CDN/Cloudflare.php:174
+msgid "Cloudflare cache will be purged each time LionBoost clears its cache to ensure content is always up-to-date."
+msgstr ""
+
+#. Translators: %1$s = strong opening tag, %2$s = strong closing tag.
+#: inc/ThirdParty/Plugins/CDN/Cloudflare.php:218
+#, php-format
+msgid "%1$sLionBoost:%2$s You are using \"Dynamic Cookies Cache\". Cloudflare APO is not yet compatible with that feature."
+msgstr ""
+
+#. Translators:%1$s = opening <a> tag, %2$s = closing </a> tag.
+#: inc/ThirdParty/Plugins/CDN/Cloudflare.php:224
+#, php-format
+msgid "You should either disable Cloudflare APO or check with the theme/plugin requiring the use of “Dynamic Cookies Cache” developers for an alternative way to be page-cache friendly. %1$sMore info%2$s"
+msgstr ""
+
+#. Translators: %1$s = strong opening tag, %2$s = strong closing tag, %3$s = opening <a> tag, %4$s = closing </a> tag, %5$s = opening <a> tag.
+#: inc/ThirdParty/Plugins/CDN/Cloudflare.php:275
+#, php-format
+msgid "%1$sLionBoost:%2$s You are using \"Separate cache files for mobile devices\". You need to activate \"Cache by Device Type\" %3$ssetting%5$s on Cloudflare APO to serve the right version of the cache. %4$sMore info%5$s"
+msgstr ""
+
+#. Translators: %1$s = strong opening tag, %2$s = strong closing tag.
+#: inc/ThirdParty/Plugins/CDN/Cloudflare.php:296
+#, php-format
+msgid "%1$sLionBoost:%2$s You have \"Cache by Device Type\" enabled on Cloudflare APO. If you judge it necessary for the website to have a different cache on mobile and desktop, we suggest you enable our “Separate Cache Files for Mobiles Devices” to ensure the generated cache is accurate."
+msgstr ""
+
+#. translators: %1$s is LionBoost plugin name, %2$s is opening <a> tag, %3$s is closing </a> tag.
+#: inc/ThirdParty/Plugins/ModPagespeed.php:102
+#, php-format
+msgid "<strong>%1$s</strong>: Mod PageSpeed is not compatible with this plugin and may cause unexpected results. %2$sMore Info%3$s"
+msgstr ""
+
+#. Translators: %1$s is an opening <strong> tag; %2$s is a closing </strong> tag
+#: inc/ThirdParty/Plugins/Optimization/Autoptimize.php:85
+#, php-format
+msgid "%1$sLionBoost: %2$sWe have detected that Autoptimize's JavaScript Aggregation feature is enabled. LionBoost's Delay JavaScript Execution will not be applied to the file it creates. We suggest disabling %1$sJavaScript Aggregation%2$s to take full advantage of Delay JavaScript Execution."
+msgstr ""
+
+#. Translators: %1$s is an opening <strong> tag; %2$s is a closing </strong> tag
+#: inc/ThirdParty/Plugins/Optimization/Autoptimize.php:140
+#, php-format
+msgid "%1$sLionBoost: %2$sWe have detected that Autoptimize's Aggregate Inline CSS feature is enabled. LionBoost's Load CSS Asynchronously will not work correctly. We suggest disabling %1$sAggregate Inline CSS%2$s to take full advantage of Load CSS Asynchronously Execution."
+msgstr ""
+
+#. translators: %1$s = opening <a> tag, %2$s = closing </a> tag.
+#: inc/ThirdParty/Plugins/Optimization/Ezoic.php:45
+#, php-format
+msgid "This plugin blocks LionBoost's caching and optimizations. Deactivate it and use %1$sEzoic's nameserver integration%2$s instead."
+msgstr ""
+
+#. Translators: %s = Plugin name.
+#: inc/ThirdParty/Plugins/Optimization/Hummingbird.php:78
+#, php-format
+msgctxt "Hummingbird notice"
+msgid "Please deactivate the following %s option which conflicts with LionBoost features:"
+msgid_plural "Please deactivate the following %s options which conflict with LionBoost features:"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Translators: %1$s = Plugin name, %2$s = <em>, %3$s = </em>.
+#: inc/ThirdParty/Plugins/Optimization/Hummingbird.php:156
+#, php-format
+msgctxt "Hummingbird notice"
+msgid "%1$s %2$sdisable emoji%3$s conflicts with LionBoosts %2$sdisable emoji%3$s"
+msgstr ""
+
+#. Translators: %1$s = Plugin name, %2$s = <em>, %3$s = </em>.
+#: inc/ThirdParty/Plugins/Optimization/Hummingbird.php:192
+#, php-format
+msgctxt "Hummingbird notice"
+msgid "%1$s %2$sGZIP compression%3$s conflicts with LionBoost %2$sGZIP compression%3$s"
+msgstr ""
+
+#. Translators: %1$s = Plugin name, %2$s = <em>, %3$s = </em>.
+#: inc/ThirdParty/Plugins/Optimization/Hummingbird.php:228
+#, php-format
+msgctxt "Hummingbird notice"
+msgid "%1$s %2$sbrowser caching%3$s conflicts with LionBoost %2$sbrowser caching%3$s"
+msgstr ""
+
+#. Translators: %1$s = Plugin name, %2$s = <em>, %3$s = </em>.
+#: inc/ThirdParty/Plugins/Optimization/Hummingbird.php:260
+#, php-format
+msgctxt "Hummingbird notice"
+msgid "%1$s %2$spage caching%3$s conflicts with LionBoost %2$spage caching%3$s"
+msgstr ""
+
+#. Translators: %1$s = Plugin name, %2$s = <em>, %3$s = </em>.
+#: inc/ThirdParty/Plugins/Optimization/Hummingbird.php:294
+#, php-format
+msgctxt "Hummingbird notice"
+msgid "%1$s %2$sasset optimization%3$s conflicts with LionBoost %2$sfile optimization%3$s"
+msgstr ""
+
+#. translators: %1$s = plugin name.
+#: inc/ThirdParty/Plugins/Optimization/WPMeteor.php:42
+#, php-format
+msgid "Delay JS is currently activated in %1$s. If you want to use LionBoost’s delay JS, disable %1$s"
+msgstr ""
+
+#: inc/ThirdParty/Plugins/Smush.php:110
+#: inc/ThirdParty/Plugins/Smush.php:128
+msgid "Smush"
+msgstr ""
+
+#: inc/ThirdParty/Themes/Avada.php:107
+msgid "Avada"
+msgstr ""
+
+#: inc/ThirdParty/Themes/Divi.php:293
+msgid "Your Divi template was updated. Clear the Used CSS if the layout, design or CSS styles were changed."
+msgstr ""
+
+#. translators: %1$s = opening link tag, %2$s = closing link tag.
+#: views/settings/enable-google-fonts.php:19
+#: views/settings/mobile-cache.php:20
+#, php-format
+msgid "This is a one-time action and this button will be removed afterwards. %1$sMore info%2$s"
+msgstr ""
+
+#: views/deactivation-intent/form.php:21
+msgid "Facing an issue?"
+msgstr ""
+
+#: views/deactivation-intent/form.php:24
+msgid "It is not always necessary to deactivate LionBoost when facing any issues. Most of them can be fixed by deactivating only some options."
+msgstr ""
+
+#. translators: %1$s = opening strong tag, %2$s = closing strong tag.
+#: views/deactivation-intent/form.php:29
+#, php-format
+msgid "Our advice? Instead of deactivating LionBoost, use our %1$sSafe Mode%2$s to quickly disable LazyLoad, File Optimization, and CDN options. Then check to see if your issue is resolved."
+msgstr ""
+
+#: views/deactivation-intent/form.php:35
+msgid "Do you want to use our Safe Mode to troubleshoot LionBoost?"
+msgstr ""
+
+#. translators: %1$s = opening strong tag, %2$s = closing strong tag.
+#: views/deactivation-intent/form.php:55
+#, php-format
+msgid "Yes, apply \"%1$sSafe Mode%2$s\""
+msgstr ""
+
+#. translators: %1$s = opening strong tag, %2$s = closing strong tag.
+#: views/deactivation-intent/form.php:68
+#, php-format
+msgid "and export LionBoost settings %1$s(Recommended as current settings will be deleted)%2$s"
+msgstr ""
+
+#: views/deactivation-intent/form.php:76
+msgid "No, deactivate and snooze this message for"
+msgstr ""
+
+#: views/deactivation-intent/form.php:78
+msgid "1 day"
+msgstr ""
+
+#: views/deactivation-intent/form.php:79
+msgid "7 days"
+msgstr ""
+
+#: views/deactivation-intent/form.php:80
+msgid "30 days"
+msgstr ""
+
+#: views/deactivation-intent/form.php:81
+msgid "Forever"
+msgstr ""
+
+#: views/deactivation-intent/form.php:87
+msgid "Cancel"
+msgstr ""
+
+#: views/deactivation-intent/form.php:88
+msgid "Confirm"
+msgstr ""
+
+#: views/settings/enable-google-fonts.php:13
+msgid "Enable Google Font Optimization"
+msgstr ""
+
+#: views/settings/enable-google-fonts.php:14
+msgid "Improves font performance and combines multiple font requests to reduce the number of HTTP requests."
+msgstr ""
+
+#. translators: %1$s = opening link tag, %2$s = closing link tag.
+#: views/settings/enable-google-fonts.php:29
+#, php-format
+msgid "Google Fonts Optimization is now enabled for your site. %1$sMore info%2$s"
+msgstr ""
+
+#: views/settings/enable-google-fonts.php:38
+msgid "Optimize Google Fonts"
+msgstr ""
+
+#: views/settings/fields/cache-lifespan.php:26
+msgid "Clear cache after"
+msgstr ""
+
+#: views/settings/fields/categorized_multiselect.php:54
+msgid "3rd parties"
+msgstr ""
+
+#: views/settings/fields/categorized_multiselect.php:82
+#: views/settings/fields/categorized_multiselect.php:142
+msgid "Select all"
+msgstr ""
+
+#: views/settings/fields/categorized_multiselect.php:114
+msgid "WordPress"
+msgstr ""
+
+#: views/settings/fields/cnames.php:42
+#: views/settings/fields/cnames.php:77
+msgid "For All Files"
+msgstr ""
+
+#: views/settings/fields/cnames.php:43
+#: views/settings/fields/cnames.php:78
+msgid "For CSS"
+msgstr ""
+
+#: views/settings/fields/cnames.php:55
+#: views/settings/fields/cnames.php:90
+msgid "For Images"
+msgstr ""
+
+#: views/settings/fields/cnames.php:57
+#: views/settings/fields/cnames.php:92
+msgid "For JavaScript"
+msgstr ""
+
+#: views/settings/fields/cnames.php:58
+#: views/settings/fields/cnames.php:93
+msgid "For CSS & JavaScript"
+msgstr ""
+
+#: views/settings/fields/cnames.php:73
+msgid "Enter a page URL: cdn.example.com"
+msgstr ""
+
+#: views/settings/fields/import-form.php:29
+msgid "Import settings"
+msgstr ""
+
+#: views/settings/fields/one-click-addon.php:44
+#: views/settings/fields/one-click-addon.php:46
+#: views/settings/fields/lionboost-addon.php:43
+msgid "Add-on status"
+msgstr ""
+
+#: views/settings/fields/lionboost-addon.php:72
+msgid "Modify options"
+msgstr ""
+
+#: views/settings/page-sections/cloudflare.php:36
+#: views/settings/page-sections/sucuri.php:37
+#: views/settings/partials/sidebar/addon-card.php:74
+msgid "Learn more"
+msgstr ""
+
+#: views/settings/mobile-cache.php:11
+msgid "Mobile Cache"
+msgstr ""
+
+#: views/settings/mobile-cache.php:14
+msgid "Speed your site for mobile visitors."
+msgstr ""
+
+#: views/settings/mobile-cache.php:28
+msgid "Mobile Cache is now enabled for your site."
+msgstr ""
+
+#: views/settings/mobile-cache.php:34
+msgid "Enable Mobile Cache"
+msgstr ""
+
+#: views/settings/navigation-item.php:38
+#: views/settings/navigation-item.php:47
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: views/settings/page-sections/cloudflare.php:27
+msgid "Cloudflare Cache"
+msgstr ""
+
+#. translators: %s is a "Learn more" link.
+#: views/settings/page-sections/cloudflare.php:35
+#: views/settings/page-sections/sucuri.php:36
+#, php-format
+msgid "Purges cached resources for your website. %s"
+msgstr ""
+
+#: views/settings/page-sections/cloudflare.php:36
+msgid "https://support.cloudflare.com/hc/en-us/articles/200169246"
+msgstr ""
+
+#: views/settings/page-sections/cloudflare.php:45
+msgid "Clear all Cloudflare cache files"
+msgstr ""
+
+#: views/settings/page-sections/dashboard.php:20
+msgid "Congratulations!"
+msgstr ""
+
+#: views/settings/page-sections/dashboard.php:21
+msgid "LionBoost is now activated and already working for you."
+msgstr ""
+
+#: views/settings/page-sections/dashboard.php:23
+msgid "Your website should be loading faster now!"
+msgstr ""
+
+#: views/settings/page-sections/dashboard.php:24
+msgid "To guarantee fast websites, LionBoost automatically applies 80% of web performance best practices."
+msgstr ""
+
+#: views/settings/page-sections/dashboard.php:26
+msgid "We also enable options that provide immediate benefits to your website."
+msgstr ""
+
+#. translators: %1$s = opening <strong> tag, %2$s = closing </strong> tag.
+#: views/settings/page-sections/dashboard.php:49
+#, php-format
+msgid "Check the %1$sLionBoost Insights%2$s tab to track your top pages, quickly spot issues, and get in-depth insights to further optimize your website speed."
+msgstr ""
+
+#: views/settings/page-sections/database.php:25
+msgid "Backup your database before you run a cleanup!"
+msgstr ""
+
+#: views/settings/page-sections/database.php:26
+msgid "Once a database optimization has been performed, there is no way to undo it."
+msgstr ""
+
+#: views/settings/page-sections/database.php:28
+msgid "Save Changes and Optimize"
+msgstr ""
+
+#: views/settings/page-sections/page-cdn.php:32
+msgid "Content Delivery speeds up loading time and improves Time to First Byte (TTFB) by serving your website’s files faster."
+msgstr ""
+
+#: views/settings/page-sections/sucuri.php:46
+msgid "Clear all Sucuri cache files"
+msgstr ""
+
+#. translators: %1$s = formatted file size, %2$s = formatted number of entries (don't use %2$d).
+#: views/settings/page-sections/tools.php:26
+#, php-format
+msgid "Files size: %1$s. Number of entries: %2$s."
+msgstr ""
+
+#. translators: %1$s = opening <a> tag, %2$s = closing </a> tag.
+#: views/settings/page-sections/tools.php:29
+#, php-format
+msgid "%1$sDownload the file%2$s."
+msgstr ""
+
+#. translators: %1$s = opening <a> tag, %2$s = closing </a> tag.
+#: views/settings/page-sections/tools.php:32
+#, php-format
+msgid "%1$sDelete the file%2$s."
+msgstr ""
+
+#: views/settings/page-sections/tools.php:43
+msgid "MCP Server"
+msgstr ""
+
+#: views/settings/page-sections/tools.php:44
+msgid "Connect your AI tool to LionBoost"
+msgstr ""
+
+#: views/settings/page-sections/tools.php:52
+msgid "How to set up MCP"
+msgstr ""
+
+#: views/settings/page-sections/tools.php:68
+msgid "Export settings"
+msgstr ""
+
+#: views/settings/page-sections/tools.php:69
+msgid "Download a backup file of your settings"
+msgstr ""
+
+#: views/settings/page-sections/tools.php:77
+msgid "Download settings"
+msgstr ""
+
+#: views/settings/page-sections/tools.php:91
+msgid "Rollback"
+msgstr ""
+
+#. translators: %s = LionBoost version number.
+#: views/settings/page-sections/tools.php:95
+#, php-format
+msgid "Has version %s caused an issue on your website?"
+msgstr ""
+
+#. translators: %s = <br>.
+#: views/settings/page-sections/tools.php:100
+#, php-format
+msgid "You can rollback to the previous major version here.%sThen send us a support request."
+msgstr ""
+
+#. translators: %s = LionBoost previous version.
+#: views/settings/page-sections/tools.php:111
+#, php-format
+msgid "Reinstall version %s"
+msgstr ""
+
+#: views/settings/page-sections/tools.php:137
+msgid "Debug mode"
+msgstr ""
+
+#: views/settings/page-sections/tools.php:142
+msgid "Create a debug log file."
+msgstr ""
+
+#: views/settings/page.php:20
+msgid "LionBoost Settings"
+msgstr ""
+
+#. translators: %s = Plugin version number.
+#: views/settings/page.php:34
+#, php-format
+msgid "version %s"
+msgstr ""
+
+#: views/settings/page.php:109
+#: views/settings/sections/optin.php:16
+#: views/settings/sections/optin.php:26
+msgid "LionBoost Analytics"
+msgstr ""
+
+#. translators: %1$s = <strong>, %2$s = </strong>.
+#: views/settings/page.php:116
+#, php-format
+msgid "Below is a detailed view of all data LionBoost will collect %1$sif granted permission.%2$s"
+msgstr ""
+
+#: views/settings/page.php:122
+msgid "LionBoost will never transmit any domain names or email addresses (except for license validation), IP addresses, or third-party API keys."
+msgstr ""
+
+#: views/settings/page.php:124
+msgid "Activate LionBoost analytics"
+msgstr ""
+
+#. translators: 1: settings tab name, 2: settings section name.
+#: views/settings/partials/need-help.php:26
+#, php-format
+msgid "I need help with '%1$s' > '%2$s'"
+msgstr ""
+
+#: views/settings/partials/need-help.php:44
+msgid "Need Help?"
+msgstr ""
+
+#: views/settings/partials/sidebar/addon-card.php:74
+msgid "Show less"
+msgstr ""
+
+#. translators: %1$s = opening <a> tag, %2$s = closing </a> tag.
+#: views/settings/sections/optin.php:32
+#, php-format
+msgid "I agree to share anonymous data with the development team to help improve LionBoost. %1$sWhat info will we collect?%2$s"
+msgstr ""

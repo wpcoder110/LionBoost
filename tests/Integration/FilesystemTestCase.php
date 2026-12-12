@@ -1,0 +1,93 @@
+<?php
+
+namespace LionBoost\Tests\Integration;
+
+use LionBoost\Tests\Integration\DBTrait;
+use LionBoost\Tests\Integration\IsolateHookTrait;
+use LionBoost\Tests\SettingsTrait;
+use LionBoost\Tests\StubTrait;
+use LionBoost\Tests\VirtualFilesystemTrait;
+use WPMedia\PHPUnit\Integration\VirtualFilesystemTestCase;
+use WPMedia\PHPUnit\Integration\HttpRequestTrait;
+
+abstract class FilesystemTestCase extends VirtualFilesystemTestCase {
+	use HttpRequestTrait;
+	use DBTrait;
+	use SettingsTrait;
+	use StubTrait;
+	use VirtualFilesystemTrait;
+	use IsolateHookTrait;
+
+	protected static $use_settings_trait = false;
+	protected static $skip_setting_up_settings = false;
+	protected static $transients         = [];
+
+	public static function set_up_before_class() {
+		parent::set_up_before_class();
+
+		if ( static::$use_settings_trait ) {
+			self::getOriginalSettings();
+		}
+
+		if ( ! empty( self::$transients ) ) {
+			foreach ( array_keys( self::$transients ) as $transient ) {
+				static::$transients[ $transient ] = get_transient( $transient );
+			}
+		}
+
+		self::uninstallAll();
+
+		// Clean out the cached dirs before we run these tests.
+		_lionboost_get_cache_dirs( '', '', true );
+	}
+
+	public static function tear_down_after_class() {
+		if ( static::$use_settings_trait ) {
+			self::resetOriginalSettings();
+		}
+
+		foreach ( static::$transients as $transient => $value ) {
+			if ( ! empty( $value ) ) {
+				set_transient( $transient, $value );
+			} else {
+				delete_transient( $transient );
+			}
+		}
+
+		// Clean out the cached dirs before we leave this test class.
+		_lionboost_get_cache_dirs( '', '', true );
+
+		parent::tear_down_after_class();
+	}
+
+	public function set_up() {
+		parent::set_up();
+
+		// Any HTTP request a test doesn't mock fails it.
+		$this->setup_http();
+
+		$this->initDefaultStructure();
+		$this->init();
+		if ( static::$use_settings_trait && ! static::$skip_setting_up_settings ) {
+			$this->setUpSettings();
+		}
+
+		$this->stubLionBoostGetConstant();
+		$this->redefineLionBoostDirectFilesystem();
+	}
+
+	public function tear_down() {
+		if ( static::$use_settings_trait ) {
+			$this->tearDownSettings();
+		}
+
+		$this->resetStubProperties();
+
+		unset( $GLOBALS['debug_fs'] );
+
+		parent::tear_down();
+
+		// Last, so an unmocked-request failure can't skip the cleanup above.
+		$this->tear_down_http();
+	}
+}

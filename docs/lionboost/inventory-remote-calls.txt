@@ -1,0 +1,60 @@
+inc/admin/upgrader.php:243:		wp_safe_remote_get( esc_url( home_url() ) );
+inc/Dependencies/GroupOne/WapClient/includes/class-grnd-provider.php:280:        $response = wp_remote_post($this->issuer_url, [
+inc/Dependencies/GroupOne/WapClient/includes/class-wrap-key-client.php:102:        $response = wp_remote_get($this->server_url . '/api/v1/auth/wrap-key', [
+inc/Dependencies/ActionScheduler/lib/WP_Async_Request.php:91:			return wp_remote_post( esc_url_raw( $url ), $args );
+inc/deprecated/deprecated.php:301: * @since 2.10 Use wp_safe_remote_get() instead of curl
+inc/deprecated/deprecated.php:1863:		$response = wp_remote_post(
+inc/deprecated/deprecated.php:1906:			$response = wp_remote_post(
+inc/deprecated/3.5.php:769:	wp_remote_request(
+inc/deprecated/3.2.php:154:		$sitemap = wp_remote_get( esc_url( $sitemap_url ), $args );
+inc/deprecated/3.2.php:370:			$response = wp_remote_get( $src );
+inc/deprecated/3.11.php:142:	wp_remote_get(
+inc/deprecated/3.11.php:164:	wp_remote_get(
+inc/deprecated/3.9.php:122:	wp_remote_request(
+inc/deprecated/3.6.php:866:	wp_remote_get(
+inc/deprecated/3.6.php:946:	wp_remote_get(
+inc/deprecated/3.6.php:953:	wp_remote_get(
+inc/deprecated/3.6.php:1100:	wp_remote_request(
+inc/deprecated/3.3.php:751:			$request = wp_remote_post(
+inc/deprecated/3.3.php:821:		$response = wp_remote_get(
+inc/deprecated/classes/busting/class-facebook-sdk.php:619:			$response = wp_remote_get( $url );
+inc/deprecated/classes/busting/class-abstract-busting.php:42:		$content = wp_remote_retrieve_body( wp_remote_get( $url ) );
+inc/deprecated/classes/busting/class-facebook-pickles.php:683:		wp_remote_get(
+inc/deprecated/classes/busting/class-facebook-pickles.php:1155:			$response = wp_remote_get( $url );
+inc/deprecated/Engine/Addon/Busting/FileBustingTrait.php:437:			$response = wp_remote_get( $url );
+inc/ThirdParty/Hostings/Godaddy.php:159:		wp_remote_request(
+inc/ThirdParty/Hostings/Kinsta.php:81:		wp_safe_remote_get(
+inc/ThirdParty/Hostings/Kinsta.php:101:		wp_safe_remote_get(
+inc/ThirdParty/Plugins/ModPagespeed.php:60:		$home_request = wp_remote_get(
+inc/common/purge.php:500:					wp_safe_remote_get( $home_url, $args );
+inc/Addon/Cloudflare/API/Client.php:20:	 * An array of arguments for wp_remote_request()
+inc/Addon/Cloudflare/API/Client.php:176:		$response = wp_remote_request( self::CLOUDFLARE_API . $path, $this->args );
+inc/Addon/Varnish/Varnish.php:94:			wp_remote_request( $purge_url, $args );
+inc/Addon/Sucuri/Subscriber.php:273:		$response = wp_remote_get( $url, $args );
+inc/classes/dependencies/wp-media/background-processing/wp-async-request.php:85:		return wp_remote_post( esc_url_raw( $url ), $args );
+inc/3rd-party/plugins/varnish-http-purge.php:61:		wp_remote_request(
+inc/Engine/Preload/Controller/PreloadUrl.php:144:			wp_safe_remote_get(
+inc/Engine/Preload/Controller/CrawlHomepage.php:29:		$response = wp_remote_get( esc_url_raw( home_url() ), $args );
+inc/Engine/Preload/Frontend/FetchSitemap.php:62:		$response = wp_safe_remote_get( $url );
+inc/Engine/Deactivation/Deactivation.php:94:		wp_remote_get(
+inc/Engine/CDN/RocketCDN/APIClient.php:101:			$response = wp_remote_get(
+inc/Engine/CDN/RocketCDN/APIClient.php:248:		$response = wp_remote_request(
+inc/Engine/CDN/RocketCDN/APIClient.php:280:		$response = wp_remote_get( self::ROCKETCDN_API . 'pricing' );
+inc/Engine/CDN/RocketCDN/APIClient.php:350:		$response = wp_remote_request(
+inc/Engine/CriticalPath/APIClient.php:28:		$response      = wp_remote_post(
+inc/Engine/CriticalPath/APIClient.php:251:		$response = wp_remote_get(
+inc/Engine/Common/PerformanceHints/WarmUp/Controller.php:129:		$response = wp_safe_remote_get( $home_url, $args );
+inc/Engine/Common/JobManager/APIHandler/AbstractAPIClient.php:106:		$response = wp_remote_request(
+inc/Engine/Common/JobManager/APIHandler/AbstractSafeAPIClient.php:146:			return wp_remote_request( $api_url, $params );
+inc/Engine/Common/JobManager/APIHandler/AbstractSafeAPIClient.php:153:				return wp_safe_remote_get( $api_url, $params );
+inc/Engine/Common/JobManager/APIHandler/AbstractSafeAPIClient.php:155:				return wp_safe_remote_post( $api_url, $params );
+inc/Engine/Common/Page/PageHandlerTrait.php:61:		$response = wp_safe_remote_get( $url, $args );
+inc/Engine/Activation/Activation.php:117:		wp_remote_get(
+inc/Engine/Optimization/RemoteAssetTrait.php:17:		$response = wp_remote_get( $url );
+inc/Engine/Optimization/DynamicLists/AbstractAPIClient.php:117:		$response = wp_remote_get(
+inc/Engine/Media/Fonts/Filesystem.php:237:		$response = wp_safe_remote_get(
+inc/Engine/Plugin/UpdaterSubscriber.php:301:		$request = wp_remote_get(
+inc/Engine/Plugin/UpdaterSubscriber.php:417:				// `wp_remote_get()` returned an internal error ('error_code' contains a WP_Error code ).
+inc/Engine/Plugin/InformationSubscriber.php:120:		$response = wp_remote_get( self::INFORMATION_ENDPOINT );
+inc/functions/htaccess.php:195:	$response = wp_remote_get( site_url( WP_ROCKET_URL . 'tests/' . $rules_name . '/index.html' ), $request_args );
+inc/functions/options.php:467:	$response = wp_remote_get(

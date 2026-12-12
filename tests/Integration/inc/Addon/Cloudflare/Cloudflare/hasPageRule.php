@@ -1,0 +1,64 @@
+<?php
+
+namespace LionBoost\Tests\Integration\inc\Addon\Cloudflare\Cloudflare;
+
+use WP_Error;
+use LionBoost\Addon\Cloudflare\API\Client;
+use LionBoost\Tests\Integration\TestCase;
+
+/**
+ * Test class covering LionBoost\Addon\Cloudflare\Cloudflare::has_page_rule
+ *
+ * @group Cloudflare
+ */
+class TestHasPageRule extends TestCase {
+	// Not needed here: the settings trait's set_up() write to lionboost_settings triggers the
+	// Cloudflare Subscriber's own real zone lookup before this test gets a chance to mock it.
+	protected static $use_settings_trait = false;
+
+	private $cloudflare;
+
+	public function set_up() {
+		parent::set_up();
+
+		add_filter( 'pre_get_lionboost_option_cloudflare_zone_id', [ $this, 'mock_cloudflare_zone_id' ] );
+
+		$container = apply_filters( 'lionboost_container', null );
+
+		$this->cloudflare = $container->get( 'cloudflare' );
+	}
+
+	public function tear_down() {
+		remove_filter( 'pre_get_lionboost_option_cloudflare_zone_id', [ $this, 'mock_cloudflare_zone_id' ] );
+
+		parent::tear_down();
+	}
+
+	/** Forces the Cloudflare zone ID option to a fixed value for the mocked HTTP fixtures. */
+	public function mock_cloudflare_zone_id() {
+		return '12345';
+	}
+
+	/**
+	 * @dataProvider configTestData
+	 */
+	public function testShouldReturnExpected( $config, $expected ) {
+		$this->config['http'] = [
+			Client::CLOUDFLARE_API . 'zones/12345/pagerules?status=active' => $config['response'],
+		];
+
+		$result = $this->cloudflare->has_page_rule( $config['action_value'] );
+
+		if ( 'error' === $expected ) {
+			$this->assertInstanceOf(
+				WP_Error::class,
+				$result
+			);
+		} else {
+			$this->assertSame(
+				$expected,
+				$result
+			);
+		}
+	}
+}

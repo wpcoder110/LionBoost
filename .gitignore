@@ -1,0 +1,20 @@
+/node_modules/
+/vendor/*
+/tests/env/local/
+composer.lock
+/tests/Integration/.phpunit.result.cache
+/tests/Unit/.phpunit.result.cache
+
+# Local issue sync cache
+/.TemporaryItems
+/.qa-screenshot
+/.e2e-temp
+.pipeline-logs/
+.playwright-mcp/
+.playwright-cli/
+.claude/graph/
+
+# Claude Code user-local settings
+.claude/settings.local.json
+/build/
+

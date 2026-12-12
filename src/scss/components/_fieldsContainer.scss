@@ -1,0 +1,90 @@
+// main: ../main.scss
+
+/*-----------------------------------------------*\
+
+    Group of fields (fieldset)
+
+\*-----------------------------------------------*/
+
+.lb-fieldsContainer{
+    margin-top: $space;
+
+    &-description{
+        color: $cGreyDark2;
+
+        a:hover,
+        a:focus{
+            color: $cBlue;
+        }
+    }
+
+    &-fieldset{
+        margin-top: $space*2;
+        background: $cGreyLight3;
+        padding: $space*2;
+        border: 1px solid $cGreyLight1;
+        border-radius: 2px;
+
+        &--split{
+            display: flex;
+
+            .lb-field+.lb-field{
+                border: none;
+            }
+
+            .lb-field{
+                flex: 0 0 50%;
+                padding: 0;
+
+                &:first-child{
+                    padding-right: 15px;
+                }
+
+                &:last-child{
+                    padding-left: 15px;
+                }
+            }
+        }
+    }
+
+    &-helper{
+        margin-top: $space*2;
+        color: $cRedDark1;
+        font-weight: 500;
+
+        &:before{
+            position: relative;
+            top: 3px;
+            @include font-size(18,18);
+            margin-right: calc($space/2);
+        }
+    }
+	&.lionboost-insights-settings-container{
+		.lb-field {
+			border: none;
+            padding: 0;
+		}
+		.lb-fieldsContainer-fieldset{
+			display: flex;
+            padding: 15px;
+			.lb-field--checkbox{
+				flex: 0 0 50%;
+				display: flex;
+				flex-direction: column;
+			}
+			.lb-field--select{
+				flex: 0 0 50%;
+				display: flex;
+				justify-content: flex-end;
+				select{
+					border-radius: 4px;
+					text-align: center;
+				}
+			}
+		}
+	}
+}
+
+.lb-fieldsContainer.lb-isHidden{
+    display: none;
+}

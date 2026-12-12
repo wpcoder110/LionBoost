@@ -1,0 +1,21 @@
+# Development files left out of "git archive" and release zips.
+/.babelrc export-ignore
+/.editorconfig export-ignore
+/.gitattributes export-ignore
+/.github/** export-ignore
+/.gitignore export-ignore
+/.npmrc export-ignore
+/.nvmrc export-ignore
+/bin/** export-ignore
+/composer.lock export-ignore
+/CONTRIBUTING.md export-ignore
+/docs/** export-ignore
+/gulpfile.js export-ignore
+/package.json export-ignore
+/package-lock.json export-ignore
+/phpcs.xml export-ignore
+/phpstan-baseline.neon export-ignore
+/phpstan.neon.dist export-ignore
+/src/** export-ignore
+/tests/** export-ignore
+/.wordpress-org/** export-ignore

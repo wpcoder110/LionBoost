@@ -1,0 +1,47 @@
+<?php
+
+namespace LionBoost\Tests\Integration\inc\ThirdParty\Plugins\Optimization\WPMeteor;
+
+use LionBoost\Tests\Integration\TestCase;
+
+/**
+ * Test class covering \LionBoost\ThirdParty\Plugins\Optimization\WPMeteor::maybe_disable_delay_js_field
+ *
+ * @group WPMeteor
+ * @group ThirdParty
+ */
+class Test_MaybeDisableDelayJsField extends TestCase {
+	private $plugin_active;
+
+	public function tear_down() {
+		remove_filter( 'pre_option_active_plugins', [ $this, 'active_plugin' ] );
+
+		parent::tear_down();
+	}
+
+	/**
+	 * @dataProvider configTestData
+	 */
+	public function testShouldReturnExpected( $config, $field, $expected ) {
+		$this->plugin_active = $config['plugin_active'];
+
+		add_filter( 'pre_option_active_plugins', [ $this, 'active_plugin' ] );
+
+		$this->assertSame(
+			$expected,
+			apply_filters( 'lionboost_delay_js_settings_field', $field )
+		);
+	}
+
+	public function active_plugin( $plugins ) {
+		if ( ! $this->plugin_active ) {
+			return $plugins;
+		}
+
+		$plugins = [];
+
+		$plugins[] = 'wp-meteor/wp-meteor.php';
+
+		return $plugins;
+	}
+}

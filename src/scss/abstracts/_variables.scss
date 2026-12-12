@@ -1,0 +1,142 @@
+// main: ../main.scss
+
+$space: 8px;
+$sidebarWidth: 290px;
+// Inner pages sidebar on wide screens: two cards of 322px between 20px paddings. Its 362px footprint is the
+// one of the Dashboard sidebar (346px) plus the 16px gap, so both main cards get the same width.
+$sidebarWideWidth: 322px + $space*5;
+// Width every page reserves for its sidebar column (card + gap), whether or not the sidebar has content to show,
+// so the main column keeps the same width. Used by the inner pages content and the Dashboard main column.
+$sidebarFootprint: $sidebarWideWidth;
+// The content column keeps at least about 660px: viewport - 192 (WP menu and page) - 274 (nav) - 362 >= 660.
+$sidebarWideBreakpoint: 1500px;
+$lb-radio-track-height: 22px;
+
+//* -- Breakpoints -- */
+
+$breakpoints: (
+  'xs': (max-width: 783px),
+  'sm': (max-width: 1083px),
+  'md': (max-width: 1239px)
+);
+
+
+//* -- Colors -- */
+
+// LionBoost palette: neutral zinc greys with the RedLionsTech red as the brand accent.
+// The old variable names are kept so every component picks up the new palette.
+
+// Brand
+$lbRed: #DC2626;
+$lbRedHover: #B91C1C;
+$lbRedSubtle: #FEF2F2;
+$lbRedRing: rgba(220, 38, 38, .22);
+$lbInk: #09090B;
+$lbText: #18181B;
+$lbMuted: #71717A;
+$lbSubtleText: #52525B;
+$lbBorder: #E4E4E7;
+$lbBorderStrong: #D4D4D8;
+$lbCanvas: #F4F4F5;
+$lbSurface: #FFFFFF;
+$lbSurfaceMuted: #FAFAFA;
+$lbRadius: 12px;
+$lbRadiusSm: 8px;
+$lbShadow: 0 1px 2px rgba(9, 9, 11, .05);
+$lbShadowLg: 0 10px 30px -12px rgba(9, 9, 11, .18);
+$lbFont: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+// Main colors
+$cBlack: $lbInk;
+$cTextPrimary: $lbInk;
+$cSurfacePrimary: $lbText;
+$cTextSecondary: $lbSubtleText;
+$cWhite: #fff;
+$cBlue: #2563EB;
+$cGreen: #22C55E;
+$cGrey: $lbBorder;
+$cOrange: $lbRed;
+$cPurple: $lbText;
+$cRed: $lbRed;
+$jaffa: #EF4444;
+$brightSun: #F59E0B;
+$brightSunLight: #FFFBEB;
+$cActionPrimary: $lbText;
+$cRibbon: $lbRed;
+$cAddonCard: $lbRedSubtle;
+$bunting: $lbText;
+
+// Blues (information)
+$cBlueLight1: #3B82F6;
+$cBlueLight2: #60A5FA;
+$cBlueLight3: #93C5FD;
+$cBlueLight4: #DBEAFE;
+$cBlueLight5: #EFF6FF;
+$cBlueDark1: #1D4ED8;
+$cBlueDark2: #1E40AF;
+
+// Greens (success)
+$cGreenLight1: #4ADE80;
+$cGreenLight2: #86EFAC;
+$cGreenLight3: #BBF7D0;
+$cGreenLight4: #F0FDF4;
+$cGreenDark1: #16A34A;
+$cGreenDark2: #15803D;
+
+// Highlight of a field targeted by a recommendation
+$cPrimarySubtle: #FEE2E2;
+
+// Greys
+$cGreyLighter1: $lbBorder;
+$cGreyLighter2: $lbBorderStrong;
+$cGreyLighter3: $lbMuted;
+$cGreyLight1: $lbCanvas;
+$cGreyLight2: $lbCanvas;
+$cGreyLight3: $lbSurfaceMuted;
+$cGreyLight4: #A1A1AA;
+$cGreyDark1: #3F3F46;
+$cGreyDark2: $lbSubtleText;
+$cGreyDark3: $lbMuted;
+$cGreyDark4: $lbInk;
+
+// Navigation menu text
+$cNavTextSecondary: $lbSubtleText;
+$cGreyDark5: $lbCanvas;
+
+// Brand reds (the old "orange" accent)
+$cOrangeLight1: #F87171;
+$cOrangeLight2: #FCA5A5;
+$cOrangeLight3: #FECACA;
+$cOrangeLight4: #FEE2E2;
+$cOrangeDark1: #991B1B;
+
+// Ink shades (the old purples)
+$cPurpleLight1: #27272A;
+$cPurpleLight2: #3F3F46;
+$cPurpleLight3: #71717A;
+$cPurpleLight4: #D4D4D8;
+$cPurpleDark1: $lbInk;
+
+// Reds (errors)
+$cRedLight1: #EF4444;
+$cRedLight2: #F87171;
+$cRedLight3: #FECACA;
+$cRedLight4: #FEF2F2;
+$cRedDark1: #B91C1C;
+
+// Dashboard
+$cInk: $lbInk;
+$cSlate: $lbSubtleText;
+$cBrandSubtle: $lbRedSubtle;
+$cFgError: #DC2626;
+$cFgWarning: #D97706;
+$cFgSuccess: #16A34A;
+$cSuccessSubtle: #F0FDF4;
+
+// Status colors
+$errorDark: #B91C1C;
+$errorLighter: #FEF2F2;
+$warningDark: #B45309;
+$warningLighter: #FFFBEB;
+$successDark: #15803D;
+$successLighter: #F0FDF4;
