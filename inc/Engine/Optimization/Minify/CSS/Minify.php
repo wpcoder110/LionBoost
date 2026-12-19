@@ -33,6 +33,10 @@ class Minify extends AbstractCSSOptimization implements ProcessorInterface {
 		}
 
 		foreach ( $styles as $style ) {
+			if ( defined( 'LIONBOOST_WPORG_BUILD' ) && ! lionboost_local_resource( $style['url'] ) ) {
+				continue;
+			}
+
 			if ( $this->is_minify_excluded_file( $style ) ) {
 				Logger::debug(
 					'Style is excluded.',

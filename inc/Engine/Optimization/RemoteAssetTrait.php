@@ -14,7 +14,15 @@ trait RemoteAssetTrait {
 	 * @return string
 	 */
 	protected function get_remote_asset_content( string $url, bool $reject_html = true ): string {
-		$response = lionboost_safe_http_get( $url );
+		// Directory builds may optimize local resources only, even when integrations are enabled.
+		if ( defined( 'LIONBOOST_WPORG_BUILD' ) ) {
+			if ( ! lionboost_local_url( $url ) ) {
+				return '';
+			}
+			$response = lionboost_safe_http_get( $url, [ 'redirection' => 0 ] );
+		} else {
+			$response = lionboost_safe_http_get( $url );
+		}
 
 		// Also covers WP_Error, for which the response code is an empty string.
 		if ( 200 !== wp_remote_retrieve_response_code( $response ) ) {

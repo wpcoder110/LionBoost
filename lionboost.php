@@ -78,19 +78,6 @@ require LIONBOOST_INC_PATH . 'compat.php';
 require LIONBOOST_INC_PATH . 'classes/class-lionboost-requirements-check.php';
 require LIONBOOST_INC_PATH . 'classes/class-lionboost-conflict-check.php';
 
-/**
- * Loads LionBoost translations
- *
- * @since 3.0
- * @author Remy Perona
- *
- * @return void
- */
-function lionboost_load_textdomain() {
-	load_plugin_textdomain( 'lionboost', false, dirname( plugin_basename( __FILE__ ) ) . '/languages/' );
-}
-add_action( 'init', 'lionboost_load_textdomain' );
-
 $lionboost_requirement_checks = new LionBoost_Requirements_Check(
 	[
 		'plugin_name'         => 'LionBoost',
