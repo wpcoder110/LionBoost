@@ -162,6 +162,10 @@ class Combine extends AbstractJSOptimization implements ProcessorInterface {
 				preg_match( '/<script\s+([^>]+[\s\'"])?src\s*=\s*[\'"]\s*?(?<url>[^\'"]+\.js(?:\?[^\'"]*)?)\s*?[\'"]([^>]+)?\/?>/Umsi', $script[0], $matches );
 
 				if ( isset( $matches['url'] ) ) {
+					if ( defined( 'LIONBOOST_WPORG_BUILD' ) && ! lionboost_local_resource( $matches['url'] ) ) {
+						return;
+					}
+
 					if ( $this->is_external_file( $matches['url'] ) ) {
 						if ( preg_match( '#(' . $excluded_externals . ')#', $matches['url'] ) ) {
 							Logger::debug(

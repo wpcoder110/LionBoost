@@ -24,7 +24,7 @@ LionBoost speeds up WordPress by serving cached HTML pages and trimming what eac
 = File optimization =
 
 * Add manual critical CSS and optionally load local stylesheets asynchronously
-* Minify CSS and JavaScript
+* Minify CSS and JavaScript. The WordPress.org build leaves third-party scripts and styles on their original servers.
 * Combine JavaScript files
 * Load JavaScript deferred
 * Delay JavaScript until the visitor interacts with the page

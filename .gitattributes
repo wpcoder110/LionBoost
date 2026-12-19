@@ -24,3 +24,4 @@
 /inc/vendors/classes/class-lionboost-mobile-detect.php export-ignore
 /inc/Engine/Optimization/ContentTrait.php export-ignore
 /inc/Dependencies/ActionScheduler/** export-ignore
+/inc/vendors/classes/class-minify-css-urirewriter.php export-ignore
