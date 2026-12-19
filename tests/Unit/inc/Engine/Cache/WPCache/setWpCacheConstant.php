@@ -22,7 +22,7 @@ class Test_SetWpCacheConstant extends FilesystemTestCase {
 	 */
 	public function testShouldAddWpCacheConstant( $config, $expected ) {
 		$wp_config = $this->filesystem->getUrl( 'wp-config.php' );
-		$this->filesystem->put_contents( $wp_config, $config['original'] );
+		$this->filesystem->put_contents( $wp_config, $config['original'], 0666 );
 
 		Functions\when( 'current_user_can' )->justReturn( true );
 		Filters\expectApplied( 'lionboost_set_wp_cache_constant' )

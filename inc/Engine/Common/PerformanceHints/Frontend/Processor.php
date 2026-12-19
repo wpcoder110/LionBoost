@@ -190,6 +190,7 @@ class Processor {
 		}
 
 		$data = [
+			'offline'          => lionboost_offline(),
 			'ajax_url'         => admin_url( 'admin-ajax.php' ),
 			'nonce'            => wp_create_nonce( 'lionboost_beacon' ),
 			'url'              => $url,

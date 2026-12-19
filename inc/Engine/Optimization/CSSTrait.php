@@ -404,7 +404,7 @@ trait CSSTrait {
 	 * @return array Array of two values ( full path, contents )
 	 */
 	private function get_internal_file_contents( $file, $base_path ) {
-		if ( $this->is_external_path( $file ) && wp_http_validate_url( $file ) ) {
+		if ( $this->is_external_path( $file ) && ( lionboost_offline() || wp_http_validate_url( $file ) ) ) {
 			return [ $file, false ];
 		}
 

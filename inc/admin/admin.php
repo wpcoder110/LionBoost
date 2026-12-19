@@ -261,55 +261,27 @@ function lionboost_handle_settings_import() {
 		lionboost_settings_import_redirect( __( 'Settings import failed: incorrect filename. Only JSON format is supported.', 'lionboost' ), 'error' );
 	}
 
-	add_filter( 'mime_types', 'lionboost_allow_json_mime_type' );
-	add_filter( 'wp_check_filetype_and_ext', 'lionboost_check_json_filetype', 10, 4 );
-
-	$mimes     = get_allowed_mime_types();
-	$mimes     = lionboost_allow_json_mime_type( $mimes );
-	$file_data = wp_check_filetype_and_ext( $_FILES['import']['tmp_name'], sanitize_file_name( $_FILES['import']['name'] ), $mimes ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash, WordPress.Security.ValidatedSanitizedInput.InputNotValidated
-
-	if ( 'application/json' !== $file_data['type'] ) {
-		lionboost_settings_import_redirect( __( 'Settings import failed: only JSON format is supported for security reasons.', 'lionboost' ), 'error' );
+	// Read old exports containing credentials directly from the temporary upload.
+	$tmp = realpath( (string) ( $_FILES['import']['tmp_name'] ?? '' ) );
+	if ( UPLOAD_ERR_OK !== filter_var( $_FILES['import']['error'] ?? -1, FILTER_VALIDATE_INT ) || ! is_string( $tmp ) || ! is_uploaded_file( $tmp ) || filesize( $tmp ) > MB_IN_BYTES ) {
+		lionboost_settings_import_redirect( __( 'Choose a JSON file up to 1 MB.', 'lionboost' ), 'error' );
 	}
-
-	$_post_action       = isset( $_POST['action'] ) ? wp_unslash( sanitize_key( $_POST['action'] ) ) : '';
-	$_POST['action']    = 'wp_handle_sideload';
-	$overrides          = [];
-	$overrides['mimes'] = $mimes;
-	$file               = wp_handle_sideload( $_FILES['import'], $overrides ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash
-
-	if ( isset( $file['error'] ) ) {
-		lionboost_settings_import_redirect( __( 'Settings import failed: ', 'lionboost' ) . $file['error'], 'error' );
+	$settings = json_decode( file_get_contents( $tmp ), true );
+	if ( ! is_array( $settings ) || empty( $settings ) || isset( $settings[0] ) ) {
+		lionboost_settings_import_redirect( __( 'Unexpected settings file content.', 'lionboost' ), 'error' );
 	}
-
-	$_POST['action'] = $_post_action;
-	$settings        = lionboost_direct_filesystem()->get_contents( $file['file'] );
-	remove_filter( 'mime_types', 'lionboost_allow_json_mime_type' );
-	remove_filter( 'wp_check_filetype_and_ext', 'lionboost_check_json_filetype', 10 );
-
-	$settings = json_decode( $settings, true );
-
-	if ( ! is_array( $settings ) ) {
-		lionboost_settings_import_redirect( __( 'Settings import failed: unexpected file content.', 'lionboost' ), 'error' );
-	}
-
-	lionboost_put_content( $file['file'], '' );
-	lionboost_direct_filesystem()->delete( $file['file'] );
 
 	if ( is_array( $settings ) ) {
 		$options_api        = new LionBoost\Admin\Options( 'lionboost_' );
 		$current_options    = $options_api->get( 'settings', [] );
 		$regenerate_configs = false;
 
-		$settings['secret_cache_key'] = $current_options['secret_cache_key'];
-		$settings['minify_css_key']   = $current_options['minify_css_key'];
-		$settings['minify_js_key']    = $current_options['minify_js_key'];
-		$settings['version']          = $current_options['version'];
+		$settings = lionboost_import_options( $settings, $current_options );
 		if ( ! empty( $settings['cache_webp'] ) && apply_filters( 'lionboost_disable_webp_cache', false ) ) {
 			$settings['cache_webp'] = 0;
 		}
 
-		if ( $settings['cache_mobile'] && ! $settings['do_caching_mobile_files'] ) {
+		if ( ! empty( $settings['cache_mobile'] ) && empty( $settings['do_caching_mobile_files'] ) ) {
 			$settings['do_caching_mobile_files'] = 1;
 			$regenerate_configs                  = true;
 		}

@@ -99,11 +99,13 @@ class ActionSchedulerCheck implements Subscriber_Interface, ActivationInterface 
 
 		global $wpdb;
 
-		$exp = "'^" . $wpdb->prefix . "actionscheduler_(logs|actions|groups|claims)$'";
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 		$found_as_tables = $wpdb->get_col(
-			// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-			$wpdb->prepare( 'SHOW TABLES FROM `' . DB_NAME . '` WHERE `Tables_in_' . DB_NAME . '` LIKE %s AND `Tables_in_' . DB_NAME . '` REGEXP ' . $exp, '%actionscheduler%' )
+			$wpdb->prepare(
+				'SHOW TABLES FROM %i WHERE %i REGEXP %s',
+				DB_NAME,
+				'Tables_in_' . DB_NAME,
+				'^' . $wpdb->prefix . 'actionscheduler_(logs|actions|groups|claims)$'
+			)
 		);
 
 		set_transient( 'lionboost_as_tables_count', count( $found_as_tables ), lionboost_get_constant( 'DAY_IN_SECONDS', 24 * 60 * 60 ) );

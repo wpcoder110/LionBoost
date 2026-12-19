@@ -26,7 +26,7 @@ class CrawlHomepage {
 			]
 		);
 
-		$response = wp_remote_get( esc_url_raw( home_url() ), $args );
+		$response = lionboost_http_get( esc_url_raw( home_url() ), $args );
 
 		if ( is_wp_error( $response ) ) {
 			return false;

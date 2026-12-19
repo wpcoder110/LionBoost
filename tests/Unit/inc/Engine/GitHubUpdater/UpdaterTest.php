@@ -124,7 +124,7 @@ class UpdaterTest extends TestCase {
 				return Updater::WPORG_CACHE === $key ? 'yes' : false;
 			}
 		);
-		Functions\expect( 'wp_remote_get' )->never();
+		Functions\expect( 'lionboost_http_get' )->never();
 
 		$transient           = new \stdClass();
 		$transient->checked  = [ 'lionboost/lionboost.php' => '0.1.0' ];

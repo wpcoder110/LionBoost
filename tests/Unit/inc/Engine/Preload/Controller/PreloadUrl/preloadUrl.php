@@ -84,14 +84,14 @@ class Test_PreloadUrl extends TestCase {
 	protected function expectDesktopRequest( $config ) {
 		if ( $config['cache_exists'] ) {
 
-			Functions\expect( 'wp_safe_remote_get' )
+			Functions\expect( 'lionboost_safe_http_get' )
 			->with( $config['url'] . '/', $config['request']['config'] )
 			->never();
 
 			return;
 		}
 
-		Functions\expect( 'wp_safe_remote_get' )
+		Functions\expect( 'lionboost_safe_http_get' )
 			->with( $config['url'] . '/', $config['request']['config'] );
 
 		$delay_value = 500000;
@@ -115,7 +115,7 @@ class Test_PreloadUrl extends TestCase {
 		$this->controller->expects()->get_mobile_user_agent_prefix()
 			->andReturn( $config['user_agent'] );
 
-		Functions\expect( 'wp_safe_remote_get' )
+		Functions\expect( 'lionboost_safe_http_get' )
 			->with( $config['url'] . '/', $config['request_mobile']['config'] );
 	}
 }

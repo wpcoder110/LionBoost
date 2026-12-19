@@ -45,6 +45,13 @@ class Test_SpecifyImageDimensions extends FilesystemTestCase {
 	 */
 	public function testShouldAddMissedDimensions( $input, $config, $expected ) {
 
+		// Use a deterministic remote image without requiring network access.
+		if ( ! empty( $config['external'] ) && ! empty( $config['lionboost_specify_image_dimensions_for_distant_filter'] ) ) {
+			Functions\when( 'LionBoost\Engine\Media\ImageDimensions\get_headers' )->justReturn( [ 'HTTP/1.1 200 OK' ] );
+			Functions\when( 'LionBoost\Engine\Media\ImageDimensions\getimagesize' )->justReturn( [ 1240, 763, IMAGETYPE_PNG, 'width="1240" height="763"' ] );
+		} else {
+			Functions\when( 'LionBoost\Engine\Media\ImageDimensions\getimagesize' )->alias( 'getimagesize' );
+		}
 		$site_url = $config['site_url'] ?? 'http://example.org/';
 		$home_url = $config['home_url'] ?? 'http://example.org/';
 

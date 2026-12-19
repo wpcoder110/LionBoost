@@ -57,7 +57,7 @@ class ModPagespeed implements Subscriber_Interface {
 			}
 		}
 
-		$home_request = wp_remote_get(
+		$home_request = lionboost_http_get(
 			home_url(),
 			[
 				'timeout'   => 3,

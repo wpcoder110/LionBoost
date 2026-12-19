@@ -23,21 +23,23 @@ mkdir -p "$DEST" "$ROOT/build"
 
 # Tracked files of the working tree, minus the export-ignore paths.
 cd "$ROOT"
-git ls-files -z --cached --others --exclude-standard | while IFS= read -r -d '' file; do
-	attr="$(git check-attr export-ignore -- "$file" | awk -F': ' '{print $3}')"
-	[ "$attr" = "set" ] && continue
-	[ -f "$file" ] || continue
-	mkdir -p "$DEST/$(dirname "$file")"
-	cp -p "$file" "$DEST/$file"
-done
+git ls-files -z --cached | git check-attr -z --stdin export-ignore |
+	while IFS= read -r -d '' file && IFS= read -r -d '' attr && IFS= read -r -d '' value; do
+		[ "$value" = "set" ] && continue
+		[ -f "$file" ] && printf '%s\0' "$file"
+	done | tar --null -T - -cf - | tar xf - -C "$DEST"
 
 # Source maps are for development only.
 find "$DEST/assets" -name '*.map' -delete
 
-# Runtime Composer packages only. inc/Dependencies is already committed.
+# Resolve runtime packages for the lowest supported PHP version.
 cp "$ROOT/composer.json" "$DEST/composer.json"
+php "$ROOT/bin/stage-dependencies.php" "$DEST"
 composer install --working-dir="$DEST" --no-dev --no-scripts --no-interaction --prefer-dist --optimize-autoloader --quiet
 rm -f "$DEST/composer.lock"
+
+test -f "$DEST/vendor/woocommerce/action-scheduler/action-scheduler.php"
+find "$DEST/vendor" -type f \( -name 'AGENTS.md' -o -name 'CLAUDE.md' \) -delete
 
 # Vendor packages ship only what runs: no VCS data, tests or docs.
 find "$DEST/vendor" -type d \( -name .git -o -name tests -o -name Tests -o -name test -o -name docs -o -name .github \) -prune -exec rm -rf {} +
@@ -54,7 +56,7 @@ if [ "$TARGET" = "wporg" ]; then
 fi
 
 # Every PHP file must parse.
-find "$DEST" -name '*.php' -not -path '*/vendor/*' -print0 | xargs -0 -n 50 -P 4 php -l > /dev/null
+find "$DEST" -name '*.php' -not -path '*/vendor/*' -print0 | xargs -0 -n 1 -P 4 php -l > /dev/null
 
 rm -f "$ROOT/build/$ZIP_NAME"
 (cd "$WORK" && zip -qr "$ROOT/build/$ZIP_NAME" lionboost)

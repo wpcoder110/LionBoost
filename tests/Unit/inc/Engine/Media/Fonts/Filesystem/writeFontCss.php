@@ -52,7 +52,7 @@ class Test_WriteFontCss extends FilesystemTestCase {
 	public function testShouldStoreOnlyValidFontsInsideFontsDirectory( $config, $expected ) {
 		$this->requests = [];
 
-		Functions\when( 'wp_safe_remote_get' )->alias(
+		Functions\when( 'lionboost_safe_http_get' )->alias(
 			function ( $url ) use ( $config ) {
 				$this->requests[] = $url;
 

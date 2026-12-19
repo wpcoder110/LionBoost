@@ -497,7 +497,7 @@ function do_admin_post_lionboost_purge_cache() { // phpcs:ignore WordPress.Namin
 						]
 					);
 
-					wp_safe_remote_get( $home_url, $args );
+					lionboost_safe_http_get( $home_url, $args );
 
 					/**
 					 * Fires after automatically preloading the homepage, which occurs after purging the cache.

@@ -29,10 +29,6 @@ class TestFetch extends TestCase {
 	 * @dataProvider configTestData
 	 */
 	public function testShouldReturnAsExpected( $config, $expected ) {
-		Functions\expect( 'wp_http_validate_url' )
-			->with( $config['path'] )
-			->andReturn( $config['is_url'] );
-
 		$this->configure_filesystem( $config );
 		$this->configure_url( $config );
 
@@ -55,7 +51,7 @@ class TestFetch extends TestCase {
 			return;
 		}
 
-		Functions\expect( 'wp_remote_get' )
+		Functions\expect( 'lionboost_safe_http_get' )
 			->with( $config['path'] )
 			->andReturn( $config['response'] );
 		Functions\expect( 'wp_remote_retrieve_response_code' )

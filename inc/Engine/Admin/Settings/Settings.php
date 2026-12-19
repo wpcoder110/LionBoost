@@ -184,6 +184,14 @@ class Settings {
 	public function sanitize_callback( $input ) {
 		global $wp_settings_errors;
 
+		$input['offline_mode'] = (int) (bool) ( $input['offline_mode'] ?? $this->options->get( 'offline_mode', 1 ) );
+		$css                   = $input['critical_css'] ?? '';
+		$input['critical_css'] = lionboost_validate_critical_css( $css );
+		if ( ! empty( $css ) && '' === $input['critical_css'] ) {
+			add_settings_error( LIONBOOST_PLUGIN_SLUG, 'invalid_critical_css', __( 'Use plain CSS up to 64 KB without markup, URLs, imports or escape sequences.', 'lionboost' ) );
+		}
+		$input['async_css'] = ! empty( $input['async_css'] ) && '' !== $input['critical_css'] ? 1 : 0;
+
 		$input['cache_logged_user'] = ! empty( $input['cache_logged_user'] ) ? 1 : 0;
 
 		$input['cache_ssl'] = ! empty( $input['cache_ssl'] ) ? 1 : 0;

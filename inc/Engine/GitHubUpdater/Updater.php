@@ -173,7 +173,7 @@ class Updater {
 			return 'yes' === $cached;
 		}
 
-		$response = wp_remote_get(
+		$response = lionboost_http_get(
 			'https://api.wordpress.org/plugins/info/1.2/?action=plugin_information&request[slug]=' . self::SLUG,
 			[ 'timeout' => 10 ]
 		);
@@ -226,7 +226,7 @@ class Updater {
 			return isset( $cached['version'] ) ? $cached : [];
 		}
 
-		$response = wp_remote_get(
+		$response = lionboost_http_get(
 			'https://api.github.com/repos/' . $this->get_repository() . '/releases/latest',
 			[
 				'timeout' => 10,

@@ -105,7 +105,9 @@ class Controller implements ControllerInterface {
 		$lcp = json_decode( $row->lcp );
 
 		// The LCP comes from the beacon, an unauthenticated request: only preload it from hosts the page loads resources from.
-		if ( ! $this->page_hosts->are_allowed( $this->get_lcp_urls( $lcp ) ) ) {
+		$urls = $this->get_lcp_urls( $lcp );
+		if ( ( lionboost_offline() && array_filter( $urls, 'lionboost_local_resource' ) !== $urls )
+			|| ! $this->page_hosts->are_allowed( $urls ) ) {
 			return $html;
 		}
 

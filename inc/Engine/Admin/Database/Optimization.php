@@ -35,7 +35,7 @@ class Optimization {
 			'database_trashed_posts'    => __( 'Trashed Posts', 'lionboost' ),
 			'database_spam_comments'    => __( 'Spam Comments', 'lionboost' ),
 			'database_trashed_comments' => __( 'Trashed Comments', 'lionboost' ),
-			'database_all_transients'   => __( 'Transients', 'lionboost' ),
+			'database_all_transients'   => __( 'Expired transients', 'lionboost' ),
 			'database_optimize_tables'  => __( 'Tables', 'lionboost' ),
 		];
 	}
@@ -87,10 +87,10 @@ class Optimization {
 				$count = $wpdb->get_var( "SELECT COUNT(comment_ID) FROM $wpdb->comments WHERE (comment_approved = 'trash' OR comment_approved = 'post-trashed')" );
 				break;
 			case 'database_all_transients':
-				$count = $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(option_id) FROM $wpdb->options WHERE option_name LIKE %s OR option_name LIKE %s", $wpdb->esc_like( '_transient_' ) . '%', $wpdb->esc_like( '_site_transient_' ) . '%' ) );
+				$count = ExpiredTransients::count();
 				break;
 			case 'database_optimize_tables':
-				$count = $wpdb->get_var( "SELECT COUNT(table_name) FROM information_schema.tables WHERE table_schema = '" . DB_NAME . "' and Engine <> 'InnoDB' and data_free > 0" );
+				$count = $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(table_name) FROM information_schema.tables WHERE table_schema = %s and Engine <> 'InnoDB' and data_free > 0", DB_NAME ) );
 				break;
 		}
 

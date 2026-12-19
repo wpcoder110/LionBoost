@@ -58,7 +58,7 @@ function lionboost_clean_varnish_http_purge() {
 			$purgeme = $schema . $p['host'] . $path . $pregex;
 		}
 
-		wp_remote_request(
+		lionboost_http_request(
 			$purgeme,
 			[
 				'method'   => 'PURGE',

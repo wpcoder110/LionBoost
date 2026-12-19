@@ -2,6 +2,13 @@
 
 All notable changes to LionBoost are listed here.
 
+## 0.2.0
+
+* Enable offline mode by default and preserve site credentials when transferring settings.
+* Support manual critical CSS and asynchronous loading of local stylesheets.
+* Preserve active and permanent transients during database cleanup.
+* Require WordPress 6.8 to match the bundled Action Scheduler library.
+
 ## 0.1.0
 
 First release, based on WP Rocket 3.24.4 (GPLv2 or later).

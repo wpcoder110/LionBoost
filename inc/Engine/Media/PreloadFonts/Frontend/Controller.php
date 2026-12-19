@@ -136,6 +136,9 @@ class Controller implements ControllerInterface {
 		// Fonts come from the beacon, an unauthenticated request: only preload those hosted where the page loads resources from.
 		$fonts = array_filter( $fonts, [ $this->page_hosts, 'is_allowed' ] );
 
+		if ( lionboost_offline() ) {
+			$fonts = array_filter( $fonts, 'lionboost_local_resource' );
+		}
 		foreach ( $fonts as $font ) {
 			$item_args = [
 				'href' => esc_url( $font ),

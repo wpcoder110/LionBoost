@@ -21,7 +21,7 @@ class Test_MaybeSetWpCache extends FilesystemTestCase {
 	 */
 	public function testShouldMaybeAddWpCacheConstant( $config, $expected ) {
 		$wp_config = $this->filesystem->getUrl( 'wp-config.php' );
-		$this->filesystem->put_contents( $wp_config, $config['original'] );
+		$this->filesystem->put_contents( $wp_config, $config['original'], 0666 );
 
 		$this->constants['DOING_AJAX'] = $config['doing_ajax'];
 		$this->constants['DOING_AUTOSAVE'] = $config['doing_autosave'];

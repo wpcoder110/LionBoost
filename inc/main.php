@@ -14,8 +14,12 @@ if ( file_exists( LIONBOOST_PATH . 'vendor/autoload.php' ) ) {
 
 require_once LIONBOOST_FUNCTIONS_PATH . 'files.php';
 
+require_once LIONBOOST_FUNCTIONS_PATH . 'network.php';
+lionboost_register_network_policy();
+
 // lionboost-github-updater:start (removed from the WordPress.org build).
 if (
+	! lionboost_offline() &&
 	class_exists( 'LionBoost\\Engine\\GitHubUpdater\\Updater' )
 	&& ! ( defined( 'LIONBOOST_DISABLE_GITHUB_UPDATER' ) && LIONBOOST_DISABLE_GITHUB_UPDATER )
 ) {
@@ -25,7 +29,9 @@ if (
 
 Cloudflare::fix_cf_flexible_ssl();
 
-require_once LIONBOOST_INC_PATH . 'Dependencies' . DIRECTORY_SEPARATOR . 'ActionScheduler' . DIRECTORY_SEPARATOR . 'action-scheduler.php';
+$lionboost_scheduler = LIONBOOST_PATH . 'vendor/woocommerce/action-scheduler/action-scheduler.php';
+require_once is_file( $lionboost_scheduler ) ? $lionboost_scheduler : LIONBOOST_INC_PATH . 'Dependencies/ActionScheduler/action-scheduler.php';
+unset( $lionboost_scheduler );
 
 /**
  * Tell WP what to do when plugin is loaded.
@@ -45,6 +51,8 @@ function lionboost_init() {
 
 	// Call defines and functions.
 	require LIONBOOST_FUNCTIONS_PATH . 'options.php';
+	require_once LIONBOOST_FUNCTIONS_PATH . 'critical-css.php';
+	add_action( 'wp_enqueue_scripts', 'lionboost_enqueue_critical_css', 1 );
 
 	// Last constants.
 	if ( ! defined( 'LIONBOOST_PLUGIN_NAME' ) ) {

@@ -91,7 +91,7 @@ class Varnish {
 				$regex
 			);
 
-			wp_remote_request( $purge_url, $args );
+			lionboost_http_request( $purge_url, $args );
 		}
 	}
 

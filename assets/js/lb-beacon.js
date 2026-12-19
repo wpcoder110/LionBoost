@@ -687,7 +687,7 @@
         };
       }
       const fetchedCssPromises = links.map(
-        (linkElement) => fetch(linkElement.href, { mode: "cors" }).then((response) => {
+        (linkElement) => fetch(linkElement.href, (window.lionboost_beacon_data && window.lionboost_beacon_data.offline ? { mode: "same-origin", redirect: "error" } : { mode: "cors" })).then((response) => {
           if (response.ok) {
             return response.text();
           }
@@ -828,7 +828,7 @@ CSS (first 200 chars): ${txt.substring(0, 200)}...`
             return;
           }
           processedUrls.add(importUrl);
-          const response = await fetch(importUrl, { mode: "cors" });
+          const response = await fetch(importUrl, (window.lionboost_beacon_data && window.lionboost_beacon_data.offline ? { mode: "same-origin", redirect: "error" } : { mode: "cors" }));
           if (!response.ok) {
             this.logger.logMessage(`Failed to fetch @import CSS: ${response.status}`);
             return;
@@ -871,7 +871,7 @@ CSS (first 200 chars): ${txt.substring(0, 200)}...`
             }
             processedUrls.add(sheet.href);
             try {
-              const response = await fetch(sheet.href, { mode: "cors" });
+              const response = await fetch(sheet.href, (window.lionboost_beacon_data && window.lionboost_beacon_data.offline ? { mode: "same-origin", redirect: "error" } : { mode: "cors" }));
               if (response.ok) {
                 const cssText = await response.text();
                 const tempSheet = new CSSStyleSheet();
@@ -893,7 +893,7 @@ CSS (first 200 chars): ${txt.substring(0, 200)}...`
                   }
                   processedUrls.add(importUrl);
                   try {
-                    const importResponse = await fetch(importUrl, { mode: "cors" });
+                    const importResponse = await fetch(importUrl, (window.lionboost_beacon_data && window.lionboost_beacon_data.offline ? { mode: "same-origin", redirect: "error" } : { mode: "cors" }));
                     if (importResponse.ok) {
                       const importCssText = await importResponse.text();
                       const tempImportSheet = new CSSStyleSheet();
@@ -936,7 +936,7 @@ CSS (first 200 chars): ${txt.substring(0, 200)}...`
           }
           processedUrls.add(importUrl);
           try {
-            const response = await fetch(importUrl, { mode: "cors" });
+            const response = await fetch(importUrl, (window.lionboost_beacon_data && window.lionboost_beacon_data.offline ? { mode: "same-origin", redirect: "error" } : { mode: "cors" }));
             if (response.ok) {
               const importCssText = await response.text();
               const tempSheet = new CSSStyleSheet();
@@ -1510,6 +1510,7 @@ CSS (first 200 chars): ${txt.substring(0, 200)}...`
       data_check.append("url", this.config.url);
       data_check.append("is_mobile", this.config.is_mobile);
       const beacon_data_response = await fetch(this.config.ajax_url, {
+        ...(this.config.offline ? { mode: "same-origin", redirect: "error" } : {}),
         method: "POST",
         credentials: "same-origin",
         body: data_check
@@ -1531,6 +1532,7 @@ CSS (first 200 chars): ${txt.substring(0, 200)}...`
       data.append("status", this._getFinalStatus());
       data.append("results", JSON.stringify(results));
       fetch(this.config.ajax_url, {
+        ...(this.config.offline ? { mode: "same-origin", redirect: "error" } : {}),
         method: "POST",
         credentials: "same-origin",
         body: data,

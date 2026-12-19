@@ -23,7 +23,7 @@ LionBoost is based on the open-source WP Rocket by WP Media. It is not affiliate
 | PathConverter | `inc/Dependencies/PathConverter` | Matthias Mullie | MIT |
 | PSR container, log, cache and simple cache interfaces | `inc/Dependencies/Psr` | PHP Framework Interop Group | MIT |
 | Rocket Lazyload common 3.0.22 | `inc/Dependencies/LionBoostLazyload` | WP Media | GPL-3.0-or-later |
-| WP Background Processing 1.3.2 | Composer `vendor/` | Delicious Brains, WP Media | GPL-2.0-or-later |
+| WP Background Processing 1.3.2 | `inc/classes/dependencies/wp-media/background-processing/` | Delicious Brains, WP Media | GPL-2.0-or-later |
 | Apply Filters Typed 1.2 | Composer `vendor/` | WP Media | GPL-3.0-or-later |
 | Simple HTML DOM 4.8.10 | Composer `vendor/` | voku and contributors | MIT |
 | Cloudflare IP rewrite 1.0.4 | Composer `vendor/` | Cloudflare | MIT |

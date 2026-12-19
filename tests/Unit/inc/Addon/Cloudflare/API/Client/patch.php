@@ -44,7 +44,7 @@ class TestPatch extends TestCase {
 				'X-Auth-Key'   => '12345',
 			] );
 
-		Functions\when( 'wp_remote_request' )
+		Functions\when( 'lionboost_http_request' )
 			->justReturn( $config['response'] );
 
 		Functions\expect( 'is_wp_error' )

@@ -78,7 +78,7 @@ class Kinsta implements Subscriber_Interface {
 		$url = get_lionboost_i18n_home_url( $lang );
 		$url = trailingslashit( $url ) . 'kinsta-clear-cache/';
 
-		wp_safe_remote_get(
+		lionboost_safe_http_get(
 			$url,
 			[
 				'blocking' => false,
@@ -98,7 +98,7 @@ class Kinsta implements Subscriber_Interface {
 	public function clean_kinsta_cache_url( $url ) {
 		$url = trailingslashit( $url ) . 'kinsta-clear-cache/';
 
-		wp_safe_remote_get(
+		lionboost_safe_http_get(
 			$url,
 			[
 				'blocking' => false,

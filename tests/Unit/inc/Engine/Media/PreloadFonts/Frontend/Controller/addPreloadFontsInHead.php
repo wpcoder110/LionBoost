@@ -21,6 +21,7 @@ class Test_AddPreloadFontsInHead extends TestCase {
 
 	protected function setUp(): void {
 		parent::setUp();
+		Functions\when( 'lionboost_offline' )->justReturn( false );
 
 		$this->wp      = $GLOBALS['wp'] ?? null;
 		$GLOBALS['wp'] = (object) [ 'request' => '' ];

@@ -30,11 +30,7 @@ defined( 'ABSPATH' ) || exit;
 	<div class="lb-fieldsContainer">
 		<div class="lb-fieldsContainer-description">
 			<?php
-			printf(
-				// translators: %s is a "Learn more" link.
-				esc_html__( 'Purges cached resources for your website. %s', 'lionboost' ),
-				'<a href="' . esc_url( __( 'https://support.cloudflare.com/hc/en-us/articles/200169246', 'lionboost' ) ) . '" target="_blank">' . esc_html__( 'Learn more', 'lionboost' ) . '</a>'
-			);
+			esc_html_e( 'Purge cached resources for this website from Cloudflare.', 'lionboost' );
 			?>
 		</div><br>
 		<?php

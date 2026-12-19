@@ -22,6 +22,24 @@ function get_lionboost_option( $option, $default = false ) { // phpcs:ignore Wor
 	return $options->get( $option, $default );
 }
 
+function lionboost_portable_settings( array $settings ): array {
+	foreach ( array_keys( $settings ) as $key ) {
+		if ( preg_match( '/^(?:do_cloudflare|cloudflare_|sucur[iy]_|consumer_|version$|previous_version$|offline_mode$)|(?:^|_)(?:key|secret|password|token|credential|credentials)(?:_|$)/i', $key ) ) {
+			unset( $settings[ $key ] );
+		}
+	}
+	return $settings;
+}
+
+function lionboost_import_options( array $incoming, array $current ): array {
+	$portable = lionboost_portable_settings( $incoming );
+	$local    = array_diff_key( $current, lionboost_portable_settings( $current ) );
+	$local   += [ 'offline_mode' => 1 ];
+	$portable['critical_css'] = lionboost_validate_critical_css( $portable['critical_css'] ?? '' );
+	$portable['async_css']    = ! empty( $portable['async_css'] ) && '' !== $portable['critical_css'] ? 1 : 0;
+	return $local + $portable;
+}
+
 /**
  * Export settings into JSON.
  *
@@ -31,7 +49,7 @@ function lionboost_export_options() {
 	$site_name = get_lionboost_parse_url( get_home_url() );
 	$site_name = $site_name['host'] . $site_name['path'];
 	$filename  = sprintf( 'lionboost-settings-%s-%s-%s.json', $site_name, date( 'Y-m-d' ), uniqid() ); // phpcs:ignore WordPress.DateTime.RestrictedFunctions.date_date
-	return [ $filename, wp_json_encode( get_option( LIONBOOST_SLUG ), JSON_PRETTY_PRINT ) ]; // do not use get_lionboost_option() here.
+	return [ $filename, wp_json_encode( lionboost_portable_settings( (array) get_option( LIONBOOST_SLUG ) ), JSON_PRETTY_PRINT ) ]; // do not use get_lionboost_option() here.
 }
 
 /**

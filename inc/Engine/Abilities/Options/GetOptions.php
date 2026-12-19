@@ -254,7 +254,7 @@ class GetOptions implements AbilitiesInterface {
 			],
 			'database_all_transients'                   => [
 				'type'        => 'integer',
-				'description' => 'Clean all transients.',
+				'description' => 'Clean expired transients.',
 				'enum'        => [ 0, 1 ],
 			],
 			'database_optimize_tables'                  => [

@@ -25,7 +25,7 @@ class Test_GetContent extends FilesystemTestCase {
 	 */
 	public function testShouldSaveLocalContent( $config, $expected ) {
 		if ( ! $config['found'] ) {
-			Functions\expect( 'wp_remote_get' )
+			Functions\expect( 'lionboost_safe_http_get' )
 				->once()
 				->with( $config['url'] )
 				->andReturn( $config['response'] );

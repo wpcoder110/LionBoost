@@ -41,7 +41,7 @@ class Test_CleanKinstaCacheUrl extends TestCase
 	 */
 	public function testShouldReturnAsExpected($config, $expected)
 	{
-		Functions\expect('wp_safe_remote_get')->with($expected['url'], $expected['config']);
+		Functions\expect('lionboost_safe_http_get')->with($expected['url'], $expected['config']);
 		$this->subscriber->clean_kinsta_cache_url($config['url']);
 	}
 }

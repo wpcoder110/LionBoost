@@ -42,7 +42,7 @@ class Test_CleanKinstaCacheHome extends TestCase
 	public function testShouldReturnAsExpected($config, $expected)
 	{
 		Functions\expect('get_lionboost_i18n_home_url')->with($config['lang'])->andReturn($config['base_url']);
-		Functions\expect('wp_safe_remote_get')->with($expected['url'], $expected['config']);
+		Functions\expect('lionboost_safe_http_get')->with($expected['url'], $expected['config']);
 		$this->subscriber->clean_kinsta_cache_home($config['root'], $config['lang']);
 	}
 }

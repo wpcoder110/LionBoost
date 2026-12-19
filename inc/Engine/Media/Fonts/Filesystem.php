@@ -234,7 +234,7 @@ class Filesystem extends AbstractFileSystem {
 	 * @return string
 	 */
 	private function get_remote_content( string $url ): string {
-		$response = wp_safe_remote_get(
+		$response = lionboost_safe_http_get(
 			$url,
 			[
 				'user-agent'  => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36',

@@ -1,14 +1,14 @@
 === LionBoost ===
-Contributors: redlionstech
+Contributors: ahmerhassan110
 Tags: cache, performance, minify, lazy load, page speed
-Requires at least: 5.8
-Tested up to: 7.1
+Requires at least: 6.8
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.0
+Stable tag: 0.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Page caching, file optimization, lazy loading and database cleanup to make WordPress sites faster. No account, no API key, no external service.
+Page caching, file optimization, lazy loading and database cleanup to make WordPress sites faster. No account or paid service required.
 
 == Description ==
 
@@ -23,6 +23,7 @@ LionBoost speeds up WordPress by serving cached HTML pages and trimming what eac
 
 = File optimization =
 
+* Add manual critical CSS and optionally load local stylesheets asynchronously
 * Minify CSS and JavaScript
 * Combine JavaScript files
 * Load JavaScript deferred
@@ -50,6 +51,10 @@ LionBoost speeds up WordPress by serving cached HTML pages and trimming what eac
 
 LionBoost is based on the open-source WP Rocket plugin by WP Media, released under the GPL. LionBoost is not affiliated with or endorsed by WP Media.
 
+= Source and development =
+
+The [source repository](https://github.com/wpcoder110/LionBoost) contains the PHP, JavaScript and SCSS sources, [build instructions](https://github.com/wpcoder110/LionBoost#development) and third-party credits. The plugin source is GPLv2 or later. Bundled GPLv3 dependencies make the combined distribution GPLv3 or later.
+
 == Installation ==
 
 1. Upload the `lionboost` folder to `/wp-content/plugins/`, or install the zip from Plugins > Add New > Upload Plugin.
@@ -59,6 +64,14 @@ LionBoost is based on the open-source WP Rocket plugin by WP Media, released und
 Deactivate any other page cache plugin first. LionBoost will not activate next to WP Rocket or another page cache plugin, because two page caches on one site conflict.
 
 == Frequently Asked Questions ==
+
+= How does offline mode work? =
+
+Offline mode starts enabled on new and upgraded sites. It allows LionBoost to request the site's own WordPress origins. It pauses third-party cache APIs, CDN rewriting, Google Fonts downloads, YouTube thumbnails and GitHub updates. WordPress, themes and other plugins keep their own network settings. Disable offline mode under Add-ons to use those integrations.
+
+= How do I use critical CSS? =
+
+Supply plain CSS for your first screen under File Optimization. Avoid markup, imports, URLs and escape sequences. The size limit is 64 KB. CSS generation is manual. Test different screen sizes before enabling asynchronous loading. Mark any link that needs to stay render-blocking with data-no-async.
 
 = Does LionBoost send any data to an outside server? =
 
@@ -72,7 +85,7 @@ LionBoost has no tracking, no licence check and no remote service of its own. A 
 
 = How does LionBoost get updates? =
 
-Through WordPress.org, like any plugin listed there. The GitHub edition of the plugin can also check the public LionBoost GitHub releases for updates. Once LionBoost is listed on WordPress.org, WordPress.org updates take priority.
+The directory edition uses standard WordPress updates. For GitHub installations, upload a new ZIP manually or disable offline mode for release checks.
 
 = Can I use LionBoost with WP Rocket? =
 
@@ -83,6 +96,12 @@ No. Both are page cache plugins and would overwrite each other's files. LionBoos
 Turn the last option you changed back off and clear the cache. Delay JavaScript and Combine JavaScript are the options most likely to need exclusions for some themes and plugins.
 
 == Changelog ==
+
+= 0.2.0 =
+* Enable offline mode by default and preserve site credentials when transferring settings.
+* Support manual critical CSS and asynchronous loading of local stylesheets.
+* Preserve active and permanent transients during database cleanup.
+* Require WordPress 6.8 to match the bundled Action Scheduler library.
 
 = 0.1.0 =
 * First release, based on WP Rocket 3.24.4.
