@@ -55,7 +55,7 @@ class Test_ShowAdminNotice extends TestCase {
 
 		if ( isset( $config['home_response_headers'] ) ) {
 			Functions\expect( 'home_url' )->andReturn( 'http://example.org' );
-			Functions\expect( 'wp_remote_get' )
+			Functions\expect( 'lionboost_http_get' )
 				->once()
 				->with( 'http://example.org', ['timeout' => 3,'sslverify'=>false] )
 				->andReturn( 'response' );

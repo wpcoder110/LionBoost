@@ -192,7 +192,7 @@ function lionboost_htaccess_rules_test( $rules_name ) {
 		]
 	);
 
-	$response = wp_remote_get( site_url( LIONBOOST_URL . 'tests/' . $rules_name . '/index.html' ), $request_args );
+	$response = lionboost_http_get( site_url( LIONBOOST_URL . 'tests/' . $rules_name . '/index.html' ), $request_args );
 
 	if ( is_wp_error( $response ) ) {
 		return $response;

@@ -109,26 +109,17 @@ class OptimizationProcess extends LionBoost_WP_Background_Process {
 				}
 				break;
 			case 'database_all_transients':
-				$query = $wpdb->get_col( $wpdb->prepare( "SELECT option_name FROM $wpdb->options WHERE option_name LIKE %s OR option_name LIKE %s", $wpdb->esc_like( '_transient_' ) . '%', $wpdb->esc_like( '_site_transient_' ) . '%' ) );
-				if ( $query ) {
-					$number = 0;
-					foreach ( $query as $transient ) {
-						if ( strpos( $transient, '_site_transient_' ) !== false ) {
-							$number += (int) delete_site_transient( str_replace( '_site_transient_', '', $transient ) );
-						} else {
-							$number += (int) delete_transient( str_replace( '_transient_', '', $transient ) );
-						}
-					}
-
+				$number = ExpiredTransients::clean();
+				if ( $number ) {
 					$this->count[ $item ] = $number;
 				}
 				break;
 			case 'database_optimize_tables':
-				$query = $wpdb->get_results( "SELECT table_name AS table_name, data_free AS data_free FROM information_schema.tables WHERE table_schema = '" . DB_NAME . "' and Engine <> 'InnoDB' and data_free > 0" );
+				$query = $wpdb->get_results( $wpdb->prepare( "SELECT table_name AS table_name, data_free AS data_free FROM information_schema.tables WHERE table_schema = %s and Engine <> 'InnoDB' and data_free > 0", DB_NAME ) );
 				if ( $query ) {
 					$number = 0;
 					foreach ( $query as $table ) {
-						$number += (int) $wpdb->query( "OPTIMIZE TABLE $table->table_name" );
+						$number += (int) $wpdb->query( $wpdb->prepare( 'OPTIMIZE TABLE %i', $table->table_name ) );
 					}
 
 					$this->count[ $item ] = $number;

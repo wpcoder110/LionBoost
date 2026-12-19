@@ -26,6 +26,11 @@ function lionboost_upgrader() {
 
 		$options = get_option( LIONBOOST_SLUG ); // do not use get_lionboost_option() here.
 
+		$options += [
+			'offline_mode' => 1,
+			'critical_css' => '',
+			'async_css'    => 0,
+		];
 		$options['version']          = LIONBOOST_VERSION;
 		$options['previous_version'] = $actual_version;
 
@@ -72,6 +77,9 @@ function lionboost_first_install() {
 		apply_filters(
 			'lionboost_first_install_options',
 			[
+				'offline_mode'                => 1,
+				'critical_css'                => '',
+				'async_css'                   => 0,
 				'secret_cache_key'            => $secret_cache_key,
 				'cache_mobile'                => 1,
 				'do_caching_mobile_files'     => 1,
@@ -155,6 +163,9 @@ function lionboost_new_upgrade( $lionboost_version, $actual_version ) {
 	if ( lionboost_is_ssl_website() && 1 !== (int) get_lionboost_option( 'cache_ssl' ) ) {
 		update_lionboost_option( 'cache_ssl', 1 );
 	}
+
+	// Refresh library paths in the page cache drop-in when upgrading.
+	lionboost_generate_advanced_cache_file();
 
 	// The cache and minified files may differ between versions: rebuild them.
 	lionboost_generate_config_file();

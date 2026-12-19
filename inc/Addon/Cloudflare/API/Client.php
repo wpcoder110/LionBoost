@@ -17,7 +17,7 @@ class Client {
 	private $auth;
 
 	/**
-	 * An array of arguments for wp_remote_request()
+	 * An array of arguments for lionboost_http_request()
 	 *
 	 * @var mixed[]
 	 */
@@ -173,7 +173,7 @@ class Client {
 			$this->args['body'] = wp_json_encode( $data );
 		}
 
-		$response = wp_remote_request( self::CLOUDFLARE_API . $path, $this->args );
+		$response = lionboost_http_request( self::CLOUDFLARE_API . $path, $this->args );
 
 		return $response;
 	}

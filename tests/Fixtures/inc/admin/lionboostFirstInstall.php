@@ -1,6 +1,9 @@
 <?php
 
 $default = [
+	'offline_mode'                => 1,
+	'critical_css'                => '',
+	'async_css'                   => 0,
 	'secret_cache_key'            => 'secret_cache_key_uniqid',
 	'cache_mobile'                => 1,
 	'do_caching_mobile_files'     => 1,

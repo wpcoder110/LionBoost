@@ -50,7 +50,7 @@ class Test_cleanHome extends TestCase {
 		Functions\expect( 'esc_url_raw' )->once()->with( $full_url )->andReturnFirstArg();
 		Functions\expect( 'esc_url_raw' )->once()->with( $full_url . '/page' )->andReturnFirstArg();
 
-		Functions\expect( 'wp_remote_request' )
+		Functions\expect( 'lionboost_http_request' )
 			->once()
 			->with(
 				$full_url,
@@ -63,7 +63,7 @@ class Test_cleanHome extends TestCase {
 				]
 			);
 
-		Functions\expect( 'wp_remote_request' )
+		Functions\expect( 'lionboost_http_request' )
 			->once()
 			->with(
 				$full_url .'/page',

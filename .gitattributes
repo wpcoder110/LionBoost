@@ -19,3 +19,8 @@
 /src/** export-ignore
 /tests/** export-ignore
 /.wordpress-org/** export-ignore
+
+/inc/classes/dependencies/.gitkeep export-ignore
+/inc/vendors/classes/class-lionboost-mobile-detect.php export-ignore
+/inc/Engine/Optimization/ContentTrait.php export-ignore
+/inc/Dependencies/ActionScheduler/** export-ignore

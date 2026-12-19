@@ -420,6 +420,23 @@ class Page extends Abstract_Render {
 					'default'           => [],
 					'sanitize_callback' => 'sanitize_textarea',
 				],
+				'critical_css' => [
+					'type'        => 'textarea',
+					'label'       => __( 'Manual critical CSS', 'lionboost' ),
+					'description' => __( 'Paste trusted CSS for the first screen without style tags, imports or URLs. Leave blank to disable.', 'lionboost' ),
+					'placeholder' => 'body { margin: 0; }',
+					'section'     => 'css',
+					'page'        => 'file_optimization',
+					'default'     => '',
+				],
+				'async_css' => [
+					'type'        => 'checkbox',
+					'label'       => __( 'Load local stylesheets asynchronously', 'lionboost' ),
+					'description' => __( 'Requires manual critical CSS. Add data-no-async to a stylesheet link to exclude it.', 'lionboost' ),
+					'section'     => 'css',
+					'page'        => 'file_optimization',
+					'default'     => 0,
+				],
 				'minify_js'                    => [
 					'type'              => 'checkbox',
 					'label'             => __( 'Minify JavaScript files', 'lionboost' ),
@@ -1218,7 +1235,7 @@ class Page extends Abstract_Render {
 				],
 				'database_all_transients'     => [
 					'type'              => 'checkbox',
-					'label'             => __( 'All transients', 'lionboost' ),
+					'label'             => __( 'Expired transients', 'lionboost' ),
 					// translators: %s is the number of revisions found in the database. It's a formatted number, don't use %d.
 					'description'       => sprintf( _n( '%s transient in your database.', '%s transients in your database.', $total['database_all_transients'], 'lionboost' ), number_format_i18n( $total['database_all_transients'] ) ),
 					'section'           => 'transients_cleanup_section',
@@ -1477,6 +1494,10 @@ class Page extends Abstract_Render {
 
 		$this->settings->add_settings_sections(
 			[
+				'network_policy' => [
+					'title' => __( 'Network access', 'lionboost' ),
+					'page'  => 'addons',
+				],
 				'one_click' => [
 					'title'       => __( 'One-click LionBoost Add-ons', 'lionboost' ),
 					'description' => __( 'One-Click Add-ons are features extending available options without configuration needed. Switch the option "on" to enable from this screen.', 'lionboost' ),
@@ -1493,6 +1514,19 @@ class Page extends Abstract_Render {
 					'description' => __( 'LionBoost Add-ons are complementary features extending available options.', 'lionboost' ),
 					'type'        => 'addons_container',
 					'page'        => 'addons',
+				],
+			]
+		);
+
+		$this->settings->add_settings_fields(
+			[
+				'offline_mode' => [
+					'type'        => 'checkbox',
+					'label'       => __( 'Offline mode', 'lionboost' ),
+					'description' => __( 'Limit LionBoost requests to this site. This pauses external cache APIs, CDN rewriting, Google Fonts downloads, YouTube previews and GitHub updates.', 'lionboost' ),
+					'section'     => 'network_policy',
+					'page'        => 'addons',
+					'default'     => 1,
 				],
 			]
 		);
@@ -1733,8 +1767,7 @@ class Page extends Abstract_Render {
 				'cloudflare_devmode'          => [
 					'type'              => 'sliding_checkbox',
 					'label'             => __( 'Development mode', 'lionboost' ),
-					// translators: %1$s = link opening tag, %2$s = link closing tag.
-					'description'       => sprintf( __( 'Temporarily activate development mode on your website. This setting will automatically turn off after 3 hours. %1$sLearn more%2$s', 'lionboost' ), '<a href="https://support.cloudflare.com/hc/en-us/articles/200168246" target="_blank">', '</a>' ),
+					'description'       => __( 'Bypass the Cloudflare cache for development. Cloudflare automatically turns this off after three hours.', 'lionboost' ),
 					'default'           => 0,
 					'section'           => 'cloudflare_settings',
 					'page'              => 'cloudflare',

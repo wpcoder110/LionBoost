@@ -270,14 +270,13 @@ class Subscriber implements Subscriber_Interface {
 			]
 		);
 
-		$response = wp_remote_get( $url, $args );
+		$response = lionboost_http_get( $url, $args );
 
 		if ( is_wp_error( $response ) ) {
 			Logger::error(
 				'Error when contacting the API.',
 				[
 					'sucuri firewall cache',
-					'url'      => $url,
 					'response' => $response->get_error_message(),
 				]
 			);
@@ -293,7 +292,6 @@ class Subscriber implements Subscriber_Interface {
 				'Could not get a response from the API.',
 				[
 					'sucuri firewall cache',
-					'url'      => $url,
 					'response' => $response,
 				]
 			);
@@ -308,7 +306,6 @@ class Subscriber implements Subscriber_Interface {
 				'Invalid response from the API.',
 				[
 					'sucuri firewall cache',
-					'url'           => $url,
 					'response_body' => $contents,
 				]
 			);
@@ -321,7 +318,6 @@ class Subscriber implements Subscriber_Interface {
 				'The action failed.',
 				[
 					'sucuri firewall cache',
-					'url'           => $url,
 					'response_data' => $data,
 				]
 			);

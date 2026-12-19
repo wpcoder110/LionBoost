@@ -141,7 +141,7 @@ class PreloadUrl {
 				$start = microtime( true );
 			}
 
-			wp_safe_remote_get(
+			lionboost_safe_http_get(
 				user_trailingslashit( $request['url'] ),
 				$headers
 			);

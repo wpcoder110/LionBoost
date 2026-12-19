@@ -156,7 +156,7 @@ class Godaddy implements Subscriber_Interface {
 		// This forces the APC cache to flush across the server.
 		update_option( 'gd_system_last_cache_flush', time() );
 
-		wp_remote_request(
+		lionboost_http_request(
 			esc_url_raw( $url ),
 			[
 				'method'   => $method,

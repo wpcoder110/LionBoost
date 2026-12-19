@@ -59,7 +59,7 @@ class FetchSitemap {
 	 * @param string $url url from the sitemap.
 	 */
 	public function parse_sitemap( string $url ) {
-		$response = wp_safe_remote_get( $url );
+		$response = lionboost_safe_http_get( $url );
 
 		if ( is_wp_error( $response ) ) {
 			$this->logger->error( "Sitemap fetch failed for {$url}: " . $response->get_error_message() );
@@ -84,7 +84,7 @@ class FetchSitemap {
 		$links = $this->sitemap_parser->get_links();
 
 		foreach ( $links as $link ) {
-			if ( ! $this->is_excluded_by_filter( $link ) ) {
+			if ( ( ! lionboost_offline() || lionboost_local_url( $link ) ) && ! $this->is_excluded_by_filter( $link ) ) {
 				$this->query->create_or_nothing(
 					[
 						'url' => $link,
@@ -96,6 +96,9 @@ class FetchSitemap {
 		$children = $this->sitemap_parser->get_children();
 
 		foreach ( $children as $child ) {
+			if ( lionboost_offline() && ! lionboost_local_url( $child ) ) {
+				continue;
+			}
 			$this->queue->add_job_preload_job_parse_sitemap_async( $child );
 		}
 	}

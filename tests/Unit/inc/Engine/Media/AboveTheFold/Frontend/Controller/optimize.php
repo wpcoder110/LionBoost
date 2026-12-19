@@ -28,6 +28,7 @@ class Test_optimize extends TestCase {
 
 	protected function setUp(): void {
 		parent::setUp();
+		Functions\when( 'lionboost_offline' )->justReturn( false );
 
 		$this->options = Mockery::mock( Options_Data::class );
 		$this->query   = $this->createPartialMock( ATFQuery::class, [ 'get_row' ] );

@@ -14,7 +14,7 @@ trait RemoteAssetTrait {
 	 * @return string
 	 */
 	protected function get_remote_asset_content( string $url, bool $reject_html = true ): string {
-		$response = wp_remote_get( $url );
+		$response = lionboost_safe_http_get( $url );
 
 		// Also covers WP_Error, for which the response code is an empty string.
 		if ( 200 !== wp_remote_retrieve_response_code( $response ) ) {

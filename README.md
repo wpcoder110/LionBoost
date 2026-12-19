@@ -18,10 +18,16 @@ See [readme.txt](readme.txt) for the full description, the outside services some
 
 Download `lionboost.zip` from the [latest release](https://github.com/wpcoder110/LionBoost/releases/latest) and upload it in Plugins > Add New > Upload Plugin. Deactivate any other page cache plugin first: LionBoost will not run next to WP Rocket or another page cache plugin.
 
+## Local operation
+
+Offline mode defaults to enabled. It limits LionBoost HTTP requests to the WordPress home and site origins, pausing external APIs and the GitHub updater. Install a newer ZIP manually or disable offline mode under Add-ons. The directory edition uses the WordPress updater.
+
+Manual critical CSS and asynchronous stylesheet delivery are optional. Test all payment embeds before enabling delayed JavaScript. Exclude scripts that should run immediately in the Delay JavaScript settings.
+
 ## Updates
 
 - **WordPress.org:** once LionBoost is listed there, WordPress updates it like any other plugin. The WordPress.org build has no other updater.
-- **GitHub:** the GitHub build checks this repository's [releases](https://github.com/wpcoder110/LionBoost/releases) and offers the attached `lionboost.zip`. If the WordPress.org listing for the `lionboost` slug is ours, WordPress.org wins. Set `LIONBOOST_DISABLE_GITHUB_UPDATER` to `true` in `wp-config.php` to turn the GitHub check off.
+- **GitHub:** when offline mode is disabled, the GitHub build checks this repository's [releases](https://github.com/wpcoder110/LionBoost/releases) and offers the attached `lionboost.zip`. If the WordPress.org listing for the `lionboost` slug is ours, WordPress.org wins. Set `LIONBOOST_DISABLE_GITHUB_UPDATER` to `true` in `wp-config.php` to turn the GitHub check off.
 
 ## Development
 
@@ -52,6 +58,8 @@ vendor/bin/phpunit -c tests/Unit/phpunit.xml.dist --testsuite unit
 
 1. Set the new version in `lionboost.php` (header and `LIONBOOST_VERSION`), `readme.txt` (Stable tag) and `CHANGELOG.md`.
 2. Publish a GitHub release tagged `vX.Y.Z`. The release workflow builds `lionboost.zip` (GitHub build) and `lionboost-wporg.zip` (WordPress.org build) and attaches both.
+
+During packaging, Composer installs the pinned Action Scheduler release. The scoped dependencies from inc/Dependencies and inc/classes/dependencies are packaged in vendor/lionboost with explicit Composer namespace and classmap mappings. Their source and licenses remain in the repository. The dependency manifest in each ZIP records the production paths.
 
 To build locally: `bin/build-release.sh github` or `bin/build-release.sh wporg` (output in `build/`).
 

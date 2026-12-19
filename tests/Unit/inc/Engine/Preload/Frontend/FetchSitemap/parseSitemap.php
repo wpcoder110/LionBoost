@@ -22,6 +22,7 @@ class Test_ParseSitemap extends TestCase {
 
 	protected function setUp(): void {
 		parent::setUp();
+		Functions\when( 'lionboost_offline' )->justReturn( false );
 		$this->sitemap_parser = Mockery::mock( SitemapParser::class );
 		$this->queue = Mockery::mock( Queue::class );
 		$this->query = $this->createMock( Cache::class );
@@ -38,7 +39,7 @@ class Test_ParseSitemap extends TestCase {
 			$config['response']->expects()->get_error_message()->andReturn( $config['error_message'] );
 		}
 
-		Functions\expect( 'wp_safe_remote_get' )
+		Functions\expect( 'lionboost_safe_http_get' )
 			->once()
 			->with( $config['url'] )
 			->andReturn( $config['response'] );

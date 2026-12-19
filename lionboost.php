@@ -3,8 +3,8 @@
  * Plugin Name: LionBoost
  * Plugin URI: https://github.com/wpcoder110/LionBoost
  * Description: Page caching, file optimization, lazy loading and database cleanup to make WordPress sites faster.
- * Version: 0.1.0
- * Requires at least: 5.8
+ * Version: 0.2.0
+ * Requires at least: 6.8
  * Requires PHP: 7.4
  * Author: RedLionsTech
  * Author URI: https://redlionstech.com
@@ -24,9 +24,9 @@
 defined( 'ABSPATH' ) || exit;
 
 // Plugin constants.
-define( 'LIONBOOST_VERSION',               '0.1.0' );
-define( 'LIONBOOST_WP_VERSION',            '5.8' );
-define( 'LIONBOOST_WP_VERSION_TESTED',     '7.1.5' );
+define( 'LIONBOOST_VERSION',               '0.2.0' );
+define( 'LIONBOOST_WP_VERSION',            '6.8' );
+define( 'LIONBOOST_WP_VERSION_TESTED',     '7.2' );
 define( 'LIONBOOST_PHP_VERSION',           '7.4' );
 define( 'LIONBOOST_SLUG',                  'lionboost_settings' );
 define( 'LIONBOOST_FILE',                  __FILE__ );

@@ -58,13 +58,12 @@ class ContentFetcher {
 	 * @return false|string
 	 */
 	protected function fetch_content( string $path ) {
-		if ( ! wp_http_validate_url( $path ) ) {
-			$file_extension = pathinfo( $path, PATHINFO_EXTENSION );
-
-			if ( strtolower( $file_extension ) !== 'php' ) {
-				return $this->filesystem->get_contents( $path );
-			}
+		if ( preg_match( '#^(?:[a-z][a-z0-9+.-]*:)?//#i', $path ) ) {
+			return $this->get_remote_asset_content( $path );
 		}
-		return $this->get_remote_asset_content( $path );
+		if ( 'php' === strtolower( pathinfo( $path, PATHINFO_EXTENSION ) ) ) {
+			return false;
+		}
+		return $this->filesystem->get_contents( $path );
 	}
 }

@@ -25,6 +25,7 @@ function load_original_files_before_mocking() {
 		'inc/functions/formatting.php',
 		'inc/functions/i18n.php',
 		'inc/functions/options.php',
+		'inc/functions/critical-css.php',
 		'inc/functions/posts.php',
 		'inc/functions/htaccess.php',
 		'inc/functions/admin.php',

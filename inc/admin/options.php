@@ -32,6 +32,11 @@ function lionboost_after_save_options( $oldvalue, $value ) {
 		lionboost_clean_minify( 'js' );
 	}
 
+	if ( (bool) ( $value['offline_mode'] ?? true ) !== (bool) ( $oldvalue['offline_mode'] ?? true ) ) {
+		lionboost_clean_minify();
+		delete_site_transient( 'update_plugins' );
+	}
+
 	// Regenerate advanced-cache.php file.
 	if (
 		! empty( $_POST ) // phpcs:ignore WordPress.Security.NonceVerification.Missing

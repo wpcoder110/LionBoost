@@ -25,7 +25,7 @@ class Test_Crawl extends TestCase
 		Filters\expectApplied('lionboost_homepage_preload_url_request_args')->with($config['args'])->andReturn($config['args']);
 		Functions\expect('home_url')->andReturn($config['home_url']);
 		Functions\expect('esc_url_raw')->with()->andReturn($config['escaped_home_url']);
-		Functions\expect('wp_remote_get')->with($config['escaped_home_url'])->andReturn($config['request']['response']);
+		Functions\expect('lionboost_http_get')->with($config['escaped_home_url'])->andReturn($config['request']['response']);
 		Functions\expect('is_wp_error')->with($config['request']['response'])->andReturn($config['request']['is_error']);
 		Functions\when('wp_parse_url')->alias(function ($url, $component = -1) {
 			return parse_url($url, $component);
