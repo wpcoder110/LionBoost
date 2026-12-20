@@ -294,7 +294,7 @@ class TranslatePress implements Subscriber_Interface, PluginCompatibilityInterfa
 
 		$converter = $translatepress->get_component( 'url_converter' );
 
-		if ( empty( $_POST['url'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		if ( empty( $_POST['url'] ) || ! is_string( $_POST['url'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
 			return;
 		}
 

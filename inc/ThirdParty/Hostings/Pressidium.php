@@ -39,7 +39,6 @@ class Pressidium extends AbstractNoCacheHost {
 	 * Changes the text on the Varnish one-click block.
 	 *
 	 * @since 3.0
-	 * @author Remy Perona
 	 *
 	 * @param array $settings Field settings data.
 	 *

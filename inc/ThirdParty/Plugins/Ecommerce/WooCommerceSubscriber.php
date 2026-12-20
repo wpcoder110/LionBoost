@@ -147,7 +147,6 @@ class WooCommerceSubscriber implements Event_Manager_Aware_Subscriber_Interface 
 	 * Add query string to exclusion when activating the plugin
 	 *
 	 * @since 2.8.6
-	 * @author Rémy Perona
 	 */
 	public function activate_woocommerce() {
 		$this->event_manager->add_callback( 'lionboost_cache_reject_uri', [ $this, 'exclude_pages' ] );
@@ -166,7 +165,6 @@ class WooCommerceSubscriber implements Event_Manager_Aware_Subscriber_Interface 
 	 * Remove query string from exclusion when deactivating the plugin
 	 *
 	 * @since 2.8.6
-	 * @author Rémy Perona
 	 */
 	public function deactivate_woocommerce() {
 		$this->event_manager->remove_callback( 'lionboost_cache_reject_uri', [ $this, 'exclude_pages' ] );
@@ -202,7 +200,6 @@ class WooCommerceSubscriber implements Event_Manager_Aware_Subscriber_Interface 
 	 * Clean product cache on variation update
 	 *
 	 * @since 2.9
-	 * @author Remy Perona
 	 *
 	 * @param int $variation_id ID of the variation.
 	 * @return bool
@@ -223,7 +220,6 @@ class WooCommerceSubscriber implements Event_Manager_Aware_Subscriber_Interface 
 	 * Maybe regenerate the htaccess & config file if a WooCommerce page is published
 	 *
 	 * @since 3.1
-	 * @author Remy Perona
 	 *
 	 * @param string  $new_status New post status.
 	 * @param string  $old_status Old post status.
@@ -276,7 +272,6 @@ class WooCommerceSubscriber implements Event_Manager_Aware_Subscriber_Interface 
 	 * Excludes WooCommerce checkout page from cache
 	 *
 	 * @since 3.1
-	 * @author Remy Perona
 	 *
 	 * @param int    $page_id   ID of page to exclude.
 	 * @param string $post_type Post type of the page.
@@ -308,7 +303,6 @@ class WooCommerceSubscriber implements Event_Manager_Aware_Subscriber_Interface 
 	 * Automatically cache v query string when WC geolocation with cache compatibility option is active
 	 *
 	 * @since 2.8.6
-	 * @author Rémy Perona
 	 *
 	 * @param array $query_strings list of query strings to cache.
 	 * @return array Updated list of query strings to cache
@@ -327,7 +321,6 @@ class WooCommerceSubscriber implements Event_Manager_Aware_Subscriber_Interface 
 	 * Returns WooCommerce API endpoint
 	 *
 	 * @since 3.1
-	 * @author Remy Perona
 	 *
 	 * @return string
 	 */
@@ -362,7 +355,6 @@ class WooCommerceSubscriber implements Event_Manager_Aware_Subscriber_Interface 
 	 * Serves the empty cart cache
 	 *
 	 * @since 3.1
-	 * @author Remy Perona
 	 *
 	 * @return void
 	 */
@@ -373,10 +365,11 @@ class WooCommerceSubscriber implements Event_Manager_Aware_Subscriber_Interface 
 
 		$cart = $this->get_cache_empty_cart();
 
-		if ( false !== $cart ) {
-			@header( 'Content-Type: application/json; charset=' . get_option( 'blog_charset' ) ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
-			echo $cart; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view.
-			die();
+		if ( is_string( $cart ) ) {
+			$fragments = json_decode( $cart );
+			if ( is_object( $fragments ) && isset( $fragments->fragments, $fragments->cart_hash ) ) {
+				wp_send_json( $fragments, 200, JSON_HEX_TAG | JSON_HEX_AMP );
+			}
 		}
 	}
 
@@ -384,7 +377,6 @@ class WooCommerceSubscriber implements Event_Manager_Aware_Subscriber_Interface 
 	 * Creates the empty cart cache
 	 *
 	 * @since 3.1
-	 * @author Remy Perona
 	 *
 	 * @return void
 	 */
@@ -406,7 +398,6 @@ class WooCommerceSubscriber implements Event_Manager_Aware_Subscriber_Interface 
 	 * Gets the empty cart cache
 	 *
 	 * @since 3.1
-	 * @author Remy Perona
 	 *
 	 * @return mixed
 	 */
@@ -424,7 +415,6 @@ class WooCommerceSubscriber implements Event_Manager_Aware_Subscriber_Interface 
 	 * Saves the empty cart JSON in a transient
 	 *
 	 * @since 3.1
-	 * @author Remy Perona
 	 *
 	 * @param string $content Current buffer content.
 	 * @return string
@@ -447,7 +437,6 @@ class WooCommerceSubscriber implements Event_Manager_Aware_Subscriber_Interface 
 	 * Checks if the request is for get_refreshed_fragments and the cart is empty
 	 *
 	 * @since 3.1
-	 * @author Remy Perona
 	 *
 	 * @return boolean
 	 */
@@ -475,7 +464,6 @@ class WooCommerceSubscriber implements Event_Manager_Aware_Subscriber_Interface 
 	 * Deletes the empty cart cache
 	 *
 	 * @since 3.1
-	 * @author Remy Perona
 	 *
 	 * @return void
 	 */
@@ -495,7 +483,6 @@ class WooCommerceSubscriber implements Event_Manager_Aware_Subscriber_Interface 
 	 * Excludes WC product attributes taxonomies from CPCSS generation
 	 *
 	 * @since 3.3.5
-	 * @author Remy Perona
 	 *
 	 * @param array $excluded_taxonomies Taxonomies excluded from CPCSS generation.
 	 * @return array

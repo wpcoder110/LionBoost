@@ -64,10 +64,12 @@ class Controller implements ControllerInterface {
 			return $payload;
 		}
 
-		$url       = isset( $_POST['url'] ) ? untrailingslashit( esc_url_raw( wp_unslash( $_POST['url'] ) ) ) : '';
+		$url       = isset( $_POST['url'] ) && is_string( $_POST['url'] ) ? untrailingslashit( esc_url_raw( wp_unslash( $_POST['url'] ) ) ) : '';
 		$is_mobile = isset( $_POST['is_mobile'] ) ? filter_var( wp_unslash( $_POST['is_mobile'] ), FILTER_VALIDATE_BOOLEAN ) : false;
-		$results   = isset( $_POST['results'] ) ? json_decode( wp_unslash( $_POST['results'] ) ) : (object) [ 'lcp' => [] ]; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-		$images    = $results->lcp ?? [];
+		$results = isset( $_POST['results'] ) && is_string( $_POST['results'] )
+			? filter_var( wp_unslash( $_POST['results'] ), FILTER_CALLBACK, [ 'options' => [ \LionBoost\Engine\Common\PerformanceHints\BeaconResults::class, 'decode' ] ] )
+			: [];
+		$images    = $results['lcp'] ?? [];
 		$lcp       = 'not found';
 		$viewport  = [];
 
@@ -86,7 +88,7 @@ class Controller implements ControllerInterface {
 		$keys = [ 'bg_set', 'src' ];
 
 		foreach ( (array) $images as $image ) {
-			if ( empty( $image->type ) ) {
+			if ( ! is_object( $image ) || empty( $image->type ) || ! is_string( $image->type ) || ! preg_match( '/^[a-z0-9_-]{1,50}$/iD', $image->type ) ) {
 				continue;
 			}
 
@@ -191,7 +193,7 @@ class Controller implements ControllerInterface {
 
 						return $this->validate_source_object( $source );
 					},
-					$image->sources
+					is_array( $image->sources ?? null ) ? array_filter( $image->sources, 'is_object' ) : []
 				);
 				$object->sources = array_filter( $object->sources ); // Remove invalid sources.
 				break;
@@ -217,7 +219,7 @@ class Controller implements ControllerInterface {
 
 							$object->$key = $sanitized_array;
 
-						} else {
+						} elseif ( is_string( $image->$key ) ) {
 							$object->$key = $this->sanitize_image_url( $image->$key );
 						}
 						break;
@@ -289,7 +291,7 @@ class Controller implements ControllerInterface {
 			return $payload;
 		}
 
-		$url       = isset( $_POST['url'] ) ? untrailingslashit( esc_url_raw( wp_unslash( $_POST['url'] ) ) ) : '';
+		$url       = isset( $_POST['url'] ) && is_string( $_POST['url'] ) ? untrailingslashit( esc_url_raw( wp_unslash( $_POST['url'] ) ) ) : '';
 		$is_mobile = isset( $_POST['is_mobile'] ) ? filter_var( wp_unslash( $_POST['is_mobile'] ), FILTER_VALIDATE_BOOLEAN ) : false;
 
 		$row = $this->query->get_row( $url, $is_mobile );

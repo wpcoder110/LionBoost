@@ -27,16 +27,16 @@ defined( 'ABSPATH' ) || exit;
 		<div class="lb-flex">
 			<label for="<?php echo esc_attr( $data['id'] ); ?>"><?php echo esc_html( $data['label'] ); ?></label>
 			<div class="lb-field-description">
-				<?php echo $data['description']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view. ?>
+				<?php echo wp_kses_post( $data['description'] ); ?>
 			</div>
 		</div>
 		<?php else : ?>
 			<label for="<?php echo esc_attr( $data['id'] ); ?>"><?php echo esc_html( $data['label'] ); ?></label>
 		<?php endif; ?>
-		<input type="text" id="<?php echo esc_attr( $data['id'] ); ?>" class="" name="lionboost_settings[<?php echo esc_attr( $data['id'] ); ?>]" value="<?php echo esc_attr( $data['value'] ); ?>"<?php echo $data['input_attr']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view. ?>>
+		<input type="text" id="<?php echo esc_attr( $data['id'] ); ?>" class="" name="lionboost_settings[<?php echo esc_attr( $data['id'] ); ?>]" value="<?php echo esc_attr( $data['value'] ); ?>"<?php $this->print_attributes( $data['input_attr'] ?? [] ); ?>>
 		<?php if ( ! empty( $data['helper'] ) ) : ?>
 		<div class="lb-field-description lb-field-description-helper">
-			<?php echo $data['helper']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view. ?>
+			<?php echo wp_kses_post( $data['helper'] ); ?>
 		</div>
 		<?php endif; ?>
 	</div>

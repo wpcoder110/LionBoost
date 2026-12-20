@@ -13,7 +13,6 @@ use LionBoost\Logger\{HTMLFormatter, StreamHandler};
  *
  * @since  3.1.4
  * @since  3.2 Changed namespace from \LionBoost to \LionBoost\Logger.
- * @author Grégory Viguier
  */
 class Logger {
 	/**
@@ -491,18 +490,21 @@ class Logger {
 	 * @return array Normalized current request URL with 'path' and 'host'.
 	 */
 	private static function get_current_request_url() {
-		// Sanitize REQUEST_URI without WordPress functions.
-		$request_uri = isset( $_SERVER['REQUEST_URI'] )
-			? strip_tags( stripslashes( $_SERVER['REQUEST_URI'] ) ) // phpcs:ignore WordPress.WP.AlternativeFunctions.strip_tags_strip_tags, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash
-			: '/';
-
-		// Get host from server variables (portable, no WordPress dependency).
-		$host = '';
-		if ( isset( $_SERVER['HTTP_HOST'] ) ) {
-			$host = strtolower( stripslashes( $_SERVER['HTTP_HOST'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash
-		} elseif ( isset( $_SERVER['SERVER_NAME'] ) ) {
-			$host = strtolower( stripslashes( $_SERVER['SERVER_NAME'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash
-		}
+		// This logger also runs in advanced-cache.php before WordPress loads.
+		$server = array_intersect_key( $_SERVER, array_flip( [ 'REQUEST_URI', 'HTTP_HOST', 'SERVER_NAME' ] ) );
+		$server = array_map(
+			static function ( $value ) {
+				return is_string( $value ) ? stripslashes( $value ) : '';
+			},
+			$server
+		);
+		$request_uri = filter_var( $server['REQUEST_URI'] ?? '/', FILTER_SANITIZE_URL );
+		$host        = filter_var(
+			$server['HTTP_HOST'] ?? $server['SERVER_NAME'] ?? '',
+			FILTER_VALIDATE_REGEXP,
+			[ 'options' => [ 'regexp' => '/^(?:[a-z0-9._-]+|\[[0-9a-f:]+\])(?::[0-9]{1,5})?$/iD' ] ]
+		);
+		$host        = strtolower( (string) $host );
 
 		// Normalize the request URI.
 		$normalized = self::normalize_url( $request_uri );

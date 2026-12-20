@@ -35,7 +35,7 @@ if ( ! empty( $data['class'] ) ) {
 			}
 			?>
 			<div class="<?php echo esc_attr( $lionboost_cell_class ); ?>">
-				<?php echo $lionboost_column['content']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Content is pre-escaped by the caller. ?>
+				<?php echo wp_kses_post( $lionboost_column['content'] ); ?>
 			</div>
 		<?php endforeach; ?>
 	<?php endif; ?>

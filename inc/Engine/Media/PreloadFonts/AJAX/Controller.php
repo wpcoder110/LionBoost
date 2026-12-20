@@ -53,10 +53,12 @@ class Controller implements ControllerInterface {
 			return $payload;
 		}
 
-		$url       = isset( $_POST['url'] ) ? untrailingslashit( esc_url_raw( wp_unslash( $_POST['url'] ) ) ) : '';
+		$url       = isset( $_POST['url'] ) && is_string( $_POST['url'] ) ? untrailingslashit( esc_url_raw( wp_unslash( $_POST['url'] ) ) ) : '';
 		$is_mobile = isset( $_POST['is_mobile'] ) ? filter_var( wp_unslash( $_POST['is_mobile'] ), FILTER_VALIDATE_BOOLEAN ) : false;
-		$results   = isset( $_POST['results'] ) ? json_decode( wp_unslash( $_POST['results'] ) ) : (object) [ 'preload_fonts' => [] ]; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-		$fonts     = $results->preload_fonts ?? [];
+		$results = isset( $_POST['results'] ) && is_string( $_POST['results'] )
+			? filter_var( wp_unslash( $_POST['results'] ), FILTER_CALLBACK, [ 'options' => [ \LionBoost\Engine\Common\PerformanceHints\BeaconResults::class, 'decode' ] ] )
+			: [];
+		$fonts     = $results['preload_fonts'] ?? [];
 
 		$preload_fonts = [];
 
@@ -139,7 +141,7 @@ class Controller implements ControllerInterface {
 		}
 
 		$is_mobile = isset( $_POST['is_mobile'] ) ? filter_var( wp_unslash( $_POST['is_mobile'] ), FILTER_VALIDATE_BOOLEAN ) : false;
-		$url       = isset( $_POST['url'] ) ? untrailingslashit( esc_url_raw( wp_unslash( $_POST['url'] ) ) ) : '';
+		$url       = isset( $_POST['url'] ) && is_string( $_POST['url'] ) ? untrailingslashit( esc_url_raw( wp_unslash( $_POST['url'] ) ) ) : '';
 
 		$row = $this->query->get_row( $url, $is_mobile );
 

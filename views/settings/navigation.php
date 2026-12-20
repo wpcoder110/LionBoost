@@ -20,7 +20,7 @@ defined( 'ABSPATH' ) || exit;
 
 foreach ( $data as $lionboost_entry ) {
 	if ( 'group' !== $lionboost_entry['type'] ) {
-		echo $this->generate( 'navigation-item', $lionboost_entry ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view.
+		$this->display_template( 'navigation-item', $lionboost_entry );
 		continue;
 	}
 	?>
@@ -37,7 +37,7 @@ foreach ( $data as $lionboost_entry ) {
 			<div class="lb-menuGroup-list">
 				<?php
 				foreach ( $lionboost_entry['children'] as $lionboost_child ) {
-					echo $this->generate( 'navigation-item', $lionboost_child + [ 'is_sub' => true ] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view.
+					$this->display_template( 'navigation-item', $lionboost_child + [ 'is_sub' => true ] );
 				}
 				?>
 			</div>

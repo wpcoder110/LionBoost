@@ -32,7 +32,6 @@ if ( class_exists( 'autoptimizeConfig' ) ) :
 	 * Deactivate LionBoost CSS Minification if Autoptimize CSS minification is enabled
 	 *
 	 * @since 2.9.5
-	 * @author Remy Perona
 	 *
 	 * @param string $old_value Previous autoptimize option value.
 	 * @param string $value New autoptimize option value.
@@ -48,7 +47,6 @@ if ( class_exists( 'autoptimizeConfig' ) ) :
 	 * Deactivate LionBoost JS Minification if Autoptimize JS minification is enabled
 	 *
 	 * @since 2.9.5
-	 * @author Remy Perona
 	 *
 	 * @param string $old_value Previous autoptimize option value.
 	 * @param string $value New autoptimize option value.
@@ -65,7 +63,6 @@ if ( class_exists( 'autoptimizeConfig' ) ) :
 	 * Deactivate LionBoost async CSS if Autoptimize async CSS is enabled
 	 *
 	 * @since 2.10
-	 * @author Remy Perona
 	 *
 	 * @param string $old_value Previous autoptimize option value.
 	 * @param string $value New autoptimize option value.
@@ -83,7 +80,6 @@ endif;
  * Disable LionBoost minification options when activating Autoptimize and values are already in the database.
  *
  * @since 2.9.5
- * @author Remy Perona
  */
 function lionboost_activate_autoptimize() {
 	if ( 'on' === get_option( 'autoptimize_css' ) ) {
@@ -156,7 +152,6 @@ function lionboost_maybe_disable_lazyload() {
  * Disable LionBoost CSS minification field if Autoptimize CSS minification is enabled
  *
  * @since 2.9.5
- * @author Remy Perona
  *
  * @return bool|null True if it is active
  */
@@ -170,7 +165,6 @@ function lionboost_maybe_disable_minify_css() {
  * Disable LionBoost JS minification field if Autoptimize JS minification is enabled
  *
  * @since 2.9.5
- * @author Remy Perona
  *
  * @return bool|null True if it is active
  */
@@ -184,7 +178,6 @@ function lionboost_maybe_disable_minify_js() {
  * Disable LionBoost async CSS field if Autoptimize async CSS is enabled
  *
  * @since 2.10
- * @author Remy Perona
  *
  * @return bool|null True if it is active
  */

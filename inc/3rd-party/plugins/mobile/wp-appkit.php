@@ -10,7 +10,6 @@ endif;
  * Add WP Appkit path to cache exclusion
  *
  * @since 2.9
- * @author Remy Perona
  *
  * @param array $urls URLs to exclude from cache.
  * @return array Updated URLs array
@@ -25,7 +24,6 @@ function lionboost_add_appkit_exclude_pages( $urls ) {
  * Add WP Appkit path to cache exclusion when activating the plugin
  *
  * @since 2.9
- * @author Remy Perona
  */
 function lionboost_activate_wp_appkit() {
 	add_filter( 'lionboost_cache_reject_uri', 'lionboost_add_appkit_exclude_pages' );
@@ -42,7 +40,6 @@ add_action( 'activate_wp-appkit/wp-appkit.php', 'lionboost_activate_wp_appkit', 
  * Remove Appkit path from cache exclusion when deactivating the plugin
  *
  * @since 2.9
- * @author Remy Perona
  */
 function lionboost_deactivate_wp_appkit() {
 	remove_filter( 'lionboost_cache_reject_uri', 'lionboost_add_appkit_exclude_pages' );

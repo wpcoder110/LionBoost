@@ -42,7 +42,7 @@ class Cloudways extends NullSubscriber implements Subscriber_Interface {
 			return false;
 		}
 
-		return ( 'varnishpass' !== trim( strtolower( $_SERVER['HTTP_X_APPLICATION'] ) ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash
+		return ( 'varnishpass' !== strtolower( sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_APPLICATION'] ) ) ) );
 	}
 
 	/**

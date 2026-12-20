@@ -113,11 +113,12 @@ abstract class AbstractMinifySubscriber implements Subscriber_Interface {
 
 		$url_host = wp_parse_url( $url, PHP_URL_HOST );
 
-		if ( isset( $_SERVER['HTTP_HOST'] ) && $url_host === $_SERVER['HTTP_HOST'] ) {
+		$request_host = isset( $_SERVER['HTTP_HOST'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ) ) : '';
+		if ( ! $url_host || ! $request_host || $url_host === $request_host ) {
 			return $url;
 		}
 
-		if ( ! in_array( $_SERVER['HTTP_HOST'], get_lionboost_i18n_host(), true ) ) {
+		if ( ! in_array( $request_host, get_lionboost_i18n_host(), true ) ) {
 			return $url;
 		}
 
@@ -128,7 +129,7 @@ abstract class AbstractMinifySubscriber implements Subscriber_Interface {
 			return $url;
 		}
 
-		return preg_replace( '/' . preg_quote( $url_host, '/' ) . '/', sanitize_text_field( $_SERVER['HTTP_HOST'] ), $url, 1 ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash
+		return preg_replace( '/' . preg_quote( $url_host, '/' ) . '/', $request_host, $url, 1 );
 	}
 
 	/**

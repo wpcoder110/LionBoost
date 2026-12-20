@@ -29,6 +29,7 @@ class Test_RenderSettingsSections extends TestCase {
 
 		Functions\stubTranslationFunctions();
 		Functions\stubEscapeFunctions();
+		Functions\when( 'wp_kses_post' )->returnArg();
 		Functions\when( 'wp_parse_args' )->alias(
 			function ( $args, $defaults = [] ) {
 				return array_merge( $defaults, (array) $args );

@@ -10,7 +10,6 @@ defined( 'ABSPATH' ) || exit;
  * Class that handles few things about the logs.
  *
  * @since  3.1.4
- * @author Grégory Viguier
  */
 class Logs implements Subscriber_Interface {
 
@@ -19,7 +18,6 @@ class Logs implements Subscriber_Interface {
 	 *
 	 * @since  3.1.4
 	 * @access public
-	 * @author Grégory Viguier
 	 *
 	 * @return array
 	 */
@@ -40,14 +38,18 @@ class Logs implements Subscriber_Interface {
 	 *
 	 * @since  3.1.4
 	 * @access public
-	 * @author Grégory Viguier
 	 *
 	 * @param  array $newvalue An array of submitted options values.
 	 * @param  array $oldvalue An array of previous options values.
 	 * @return array           Updated submitted options values.
 	 */
 	public function enable_debug( $newvalue, $oldvalue ) {
-		if ( empty( $_POST ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		$settings_save = isset( $_POST['_wpnonce'] ) && is_string( $_POST['_wpnonce'] )
+			&& wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ), LIONBOOST_PLUGIN_SLUG . '-options' );
+		$ajax_toggle   = wp_doing_ajax() && isset( $_POST['option']['name'] )
+			&& 'debug_enabled' === sanitize_key( wp_unslash( $_POST['option']['name'] ) )
+			&& check_ajax_referer( 'lionboost-ajax', false, false );
+		if ( ! ( $settings_save || $ajax_toggle ) || ! current_user_can( 'lionboost_manage_options' ) ) {
 			return $newvalue;
 		}
 
@@ -71,7 +73,6 @@ class Logs implements Subscriber_Interface {
 	 *
 	 * @since  3.1.4
 	 * @access public
-	 * @author Grégory Viguier
 	 */
 	public function download_debug_file() {
 		if ( ! $this->verify_nonce( 'download_debug_file' ) ) {
@@ -98,9 +99,13 @@ class Logs implements Subscriber_Interface {
 		@header( 'Content-Type: text/x-log' );
 		@header( 'Content-Disposition: attachment; filename="' . $file_name . '"' );
 		@header( 'Content-Transfer-Encoding: binary' );
-		@header( 'Content-Length: ' . strlen( $contents ) );
+		@header( 'X-Content-Type-Options: nosniff' );
 		@header( 'Connection: close' );
-		echo $contents; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		if ( '.html' === Logger::get_log_file_extension() ) {
+			echo wp_kses_post( $contents );
+		} else {
+			echo esc_html( $contents );
+		}
 		exit();
 	}
 
@@ -109,7 +114,6 @@ class Logs implements Subscriber_Interface {
 	 *
 	 * @since  3.1.4
 	 * @access public
-	 * @author Grégory Viguier
 	 */
 	public function delete_debug_file() {
 		if ( ! $this->verify_nonce( 'delete_debug_file' ) ) {
@@ -141,13 +145,12 @@ class Logs implements Subscriber_Interface {
 	 *
 	 * @since  3.1.4
 	 * @access protected
-	 * @author Grégory Viguier
 	 *
 	 * @param  string $nonce_name The nonce name.
 	 * @return bool
 	 */
 	protected function verify_nonce( $nonce_name ) {
-		return isset( $_GET['_wpnonce'] ) && wp_verify_nonce( $_GET['_wpnonce'], $nonce_name ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash
+		return isset( $_GET['_wpnonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), $nonce_name );
 	}
 
 	/**
@@ -155,7 +158,6 @@ class Logs implements Subscriber_Interface {
 	 *
 	 * @since  3.1.4
 	 * @access protected
-	 * @author Grégory Viguier
 	 *
 	 * @return bool
 	 */
@@ -168,7 +170,6 @@ class Logs implements Subscriber_Interface {
 	 *
 	 * @since  3.1.4
 	 * @access protected
-	 * @author Grégory Viguier
 	 *
 	 * @param string $redirect URL to redirect the user to.
 	 */

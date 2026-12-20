@@ -3,7 +3,6 @@
  * Sucuri Cache section template.
  *
  * @since  3.2
- * @author Grégory Viguier
  *
  * @param array {
  *     Section arguments.

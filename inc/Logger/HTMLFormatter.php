@@ -9,7 +9,6 @@ defined( 'ABSPATH' ) || exit;
  * Class used to format log records as HTML.
  *
  * @since  3.2
- * @author Grégory Viguier
  */
 class HTMLFormatter extends MonoHtmlFormatter {
 
@@ -19,7 +18,6 @@ class HTMLFormatter extends MonoHtmlFormatter {
 	 *
 	 * @since  3.2
 	 * @access public
-	 * @author Grégory Viguier
 	 *
 	 * @param  array $record A record to format.
 	 * @return mixed         The formatted record.

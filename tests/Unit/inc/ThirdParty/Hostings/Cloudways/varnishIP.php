@@ -21,6 +21,8 @@ class Test_VarnishIP extends TestCase {
 	 * @dataProvider configTestData
 	 */
 	public function testShouldReturnCloudwaysVarnishIP( $varnish_ip, $config_server, $expected ) {
+		\Brain\Monkey\Functions\when( 'wp_unslash' )->returnArg();
+		\Brain\Monkey\Functions\when( 'sanitize_text_field' )->alias( 'trim' );
 		if ( isset( $config_server['HTTP_X_VARNISH'] ) ) {
 			$_SERVER['HTTP_X_VARNISH'] = $config_server['HTTP_X_VARNISH'];
 		}

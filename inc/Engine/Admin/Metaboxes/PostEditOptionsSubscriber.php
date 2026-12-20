@@ -109,22 +109,22 @@ class PostEditOptionsSubscriber extends Abstract_Render implements Subscriber_In
 		$fields_attributes = [];
 
 		foreach ( $fields as $field => $label ) {
-			$disabled = disabled( ! $this->options->get( $field ), true, false );
+			$disabled = ! $this->options->get( $field );
 
 			$fields_attributes[ $field ]['id']    = $field;
 			$fields_attributes[ $field ]['label'] = $label;
 			// translators: %s is the name of the option.
-			$fields_attributes[ $field ]['title']    = $disabled ? ' title="' . esc_attr( sprintf( __( 'Activate first the %s option.', 'lionboost' ), $label ) ) . '"' : '';
-			$fields_attributes[ $field ]['class']    = $disabled ? ' class="rkt-disabled"' : '';
-			$fields_attributes[ $field ]['checked']  = ! $disabled ? checked( ! get_post_meta( $post->ID, '_lionboost_exclude_' . $field, true ), true, false ) : '';
+			$fields_attributes[ $field ]['title']    = $disabled ? sprintf( __( 'Activate first the %s option.', 'lionboost' ), $label ) : '';
+			$fields_attributes[ $field ]['class']    = $disabled ? 'rkt-disabled' : '';
+			$fields_attributes[ $field ]['checked']  = ! $disabled && ! get_post_meta( $post->ID, '_lionboost_exclude_' . $field, true );
 			$fields_attributes[ $field ]['disabled'] = $disabled;
 		}
 
-		echo $this->generate(  // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		$this->display_template(
 			'post_edit_options',
 			[
-				'excluded_url' => $excluded_url,  // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-				'fields'       => $fields_attributes,  // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				'excluded_url' => $excluded_url,
+				'fields'       => $fields_attributes,
 			]
 		);
 	}

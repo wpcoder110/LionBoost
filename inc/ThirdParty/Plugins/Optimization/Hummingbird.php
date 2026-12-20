@@ -37,7 +37,6 @@ class Hummingbird implements Subscriber_Interface {
 	 * Return an array of events that this subscriber wants to listen to.
 	 *
 	 * @since  3.3.3
-	 * @author Remy Perona
 	 *
 	 * @return array
 	 */
@@ -51,7 +50,6 @@ class Hummingbird implements Subscriber_Interface {
 	 * Display a notice if conflicting options are active
 	 *
 	 * @since 3.3.3
-	 * @author Remy Perona
 	 *
 	 * @return void
 	 */
@@ -97,7 +95,6 @@ class Hummingbird implements Subscriber_Interface {
 	 * Checks if the Hummingbird Utils class exists
 	 *
 	 * @since 3.3.3
-	 * @author Remy Perona
 	 *
 	 * @return boolean
 	 */
@@ -117,7 +114,6 @@ class Hummingbird implements Subscriber_Interface {
 	 * Checks if the Hummingbird settings class exists
 	 *
 	 * @since 3.3.3
-	 * @author Remy Perona
 	 *
 	 * @return boolean
 	 */
@@ -137,7 +133,6 @@ class Hummingbird implements Subscriber_Interface {
 	 * Checks if Hummingbird and LionBoost disable emoji options are active at the same time
 	 *
 	 * @since 3.3.3
-	 * @author Remy Perona
 	 *
 	 * @return bool
 	 */
@@ -164,7 +159,6 @@ class Hummingbird implements Subscriber_Interface {
 	 * Checks if Hummingbird Gzip rules are in the htaccess file.
 	 *
 	 * @since 3.3.3
-	 * @author Remy Perona
 	 *
 	 * @return bool
 	 */
@@ -200,7 +194,6 @@ class Hummingbird implements Subscriber_Interface {
 	 * Checks if Hummingbird browser caching rules are in the htaccess file
 	 *
 	 * @since 3.3.3
-	 * @author Remy Perona
 	 *
 	 * @return bool
 	 */
@@ -236,7 +229,6 @@ class Hummingbird implements Subscriber_Interface {
 	 * Checks if Hummingbird Cache is active
 	 *
 	 * @since 3.3.3
-	 * @author Remy Perona
 	 *
 	 * @return bool
 	 */
@@ -270,7 +262,6 @@ class Hummingbird implements Subscriber_Interface {
 	 * Checks against LionBoost Minify CSS, Minify JS and Defer JS options.
 	 *
 	 * @since 3.3.3
-	 * @author Remy Perona
 	 *
 	 * @return bool
 	 */

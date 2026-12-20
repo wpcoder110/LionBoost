@@ -10,6 +10,8 @@ LionBoost is released under the GNU General Public License, version 2 or later (
 
 LionBoost is based on the open-source WP Rocket by WP Media. It is not affiliated with or endorsed by WP Media. "WP Rocket" is a trademark of its owner and is used here only to credit the original project.
 
+Original source authors credited in the inherited PHP files include Arun Basil Lal, Carl Alexander, Caspar Hübinger, Damian Logghe, Geoffrey Crofte, Grégory Viguier, Rémy Perona, Soponar Cristina, TheZoker, jorditarrida.
+
 ## PHP libraries
 
 | Component | Location | Copyright | Licence |

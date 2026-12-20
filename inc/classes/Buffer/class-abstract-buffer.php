@@ -7,7 +7,6 @@ use LionBoost\Logger\Logger;
  * Handle page cache and optimizations.
  *
  * @since  3.3
- * @author Grégory Viguier
  */
 abstract class Abstract_Buffer {
 
@@ -17,7 +16,6 @@ abstract class Abstract_Buffer {
 	 * @var    string
 	 * @since  3.3
 	 * @access protected
-	 * @author Grégory Viguier
 	 */
 	protected $process_id;
 
@@ -27,7 +25,6 @@ abstract class Abstract_Buffer {
 	 * @var    Tests
 	 * @since  3.3
 	 * @access protected
-	 * @author Grégory Viguier
 	 */
 	protected $tests;
 
@@ -36,7 +33,6 @@ abstract class Abstract_Buffer {
 	 *
 	 * @since  3.3
 	 * @access public
-	 * @author Grégory Viguier
 	 *
 	 * @param Tests $tests Tests instance.
 	 */
@@ -55,7 +51,6 @@ abstract class Abstract_Buffer {
 	 * @since  3.3
 	 * @access public
 	 * @see    $this->tests->can_init_process()
-	 * @author Grégory Viguier
 	 */
 	abstract public function maybe_init_process();
 
@@ -67,7 +62,6 @@ abstract class Abstract_Buffer {
 	 * @since  3.3
 	 * @access public
 	 * @see    $this->tests->can_process_buffer()
-	 * @author Grégory Viguier
 	 *
 	 * @param  string $buffer The buffer content.
 	 * @return string         The buffered content
@@ -83,7 +77,6 @@ abstract class Abstract_Buffer {
 	 *
 	 * @since  3.3
 	 * @access protected
-	 * @author Grégory Viguier
 	 */
 	protected function log_last_test_error() {
 		$error = $this->tests->get_last_error();
@@ -96,7 +89,6 @@ abstract class Abstract_Buffer {
 	 *
 	 * @since  3.3
 	 * @access protected
-	 * @author Grégory Viguier
 	 *
 	 * @param string $message A message to log.
 	 * @param array  $data    Related data.
@@ -138,7 +130,6 @@ abstract class Abstract_Buffer {
 	 *
 	 * @since  3.3
 	 * @access public
-	 * @author Grégory Viguier
 	 *
 	 * @return string
 	 */
@@ -155,7 +146,6 @@ abstract class Abstract_Buffer {
 	 *
 	 * @since  3.3
 	 * @access protected
-	 * @author Grégory Viguier
 	 *
 	 * @param  string $buffer The buffer content.
 	 * @return bool

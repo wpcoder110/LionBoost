@@ -5,14 +5,12 @@ namespace LionBoost\Admin;
  * Manages options using the WordPress options API.
  *
  * @since 3.0
- * @author Remy Perona
  */
 class Options extends Abstract_Options {
 	/**
 	 * The prefix used by LionBoost options.
 	 *
 	 * @since 3.0
-	 * @author Remy Perona
 	 *
 	 * @var string
 	 */
@@ -22,7 +20,6 @@ class Options extends Abstract_Options {
 	 * Constructor
 	 *
 	 * @since 3.0
-	 * @author Remy Perona
 	 *
 	 * @param string $prefix LionBoost options prefix.
 	 */
@@ -34,7 +31,6 @@ class Options extends Abstract_Options {
 	 * Gets the option name used to store the option in the WordPress database.
 	 *
 	 * @since 3.0
-	 * @author Remy Perona
 	 *
 	 * @param string $name Unprefixed name of the option.
 	 *
@@ -48,7 +44,6 @@ class Options extends Abstract_Options {
 	 * Gets the option for the given name. Returns the default value if the value does not exist.
 	 *
 	 * @since 3.0
-	 * @author Remy Perona
 	 *
 	 * @param string $name   Name of the option to get.
 	 * @param mixed  $default Default value to return if the value does not exist.
@@ -69,7 +64,6 @@ class Options extends Abstract_Options {
 	 * Sets the value of an option. Update the value if the option for the given name already exists.
 	 *
 	 * @since 3.0
-	 * @author Remy Perona
 	 * @param string $name Name of the option to set.
 	 * @param mixed  $value Value to set for the option.
 	 *
@@ -83,7 +77,6 @@ class Options extends Abstract_Options {
 	 * Deletes the option with the given name.
 	 *
 	 * @since 3.0
-	 * @author Remy Perona
 	 *
 	 * @param string $name Name of the option to delete.
 	 *

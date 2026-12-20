@@ -25,7 +25,6 @@ function lionboost_clean_exclude_file( $file ) {
  * Clean Never Cache URL(s) bad wildcards
  *
  * @since 3.4.2
- * @author Soponar Cristina
  *
  * @param  string $path URL which needs to be cleaned.
  * @return string Cleaned URL
@@ -84,8 +83,6 @@ function lionboost_sanitize_js( $file ) {
  * Sanitize and validate JS files to exclude from the minification.
  *
  * @since  3.3.7
- * @author Remy Perona
- * @author Grégory Viguier
  *
  * @param  string $file filepath to sanitize.
  * @return string
@@ -219,7 +216,6 @@ function lionboost_sanitize_textarea_field( $field, $value ) {
  * Used with array_filter to remove files without .xml extension
  *
  * @since 2.8
- * @author Remy Perona
  *
  * @param string $file filepath to sanitize.
  * @return string|boolean filename or false if not xml
@@ -407,7 +403,6 @@ function get_lionboost_parse_url( $url ) { // phpcs:ignore WordPress.NamingConve
  * Extract a component from an URL.
  *
  * @since 2.11
- * @author Remy Perona
  *
  * @param string $url URL to parse and extract component of.
  * @param string $component URL component to extract using constant as in parse_url().
@@ -421,7 +416,6 @@ function lionboost_extract_url_component( $url, $component ) {
  * Returns realpath to file (used for relative path with /../ in it or not-yet existing file)
  *
  * @since 2.11
- * @author Remy Perona
  *
  * @param string $file File to determine realpath for.
  * @return string Resolved file path
@@ -464,7 +458,6 @@ function lionboost_realpath( $file ) {
  * Converts an URL to an absolute path.
  *
  * @since 2.11.7
- * @author Remy Perona
  *
  * @param string $url   URL to convert.
  * @param array  $zones Zones to check available hosts.
@@ -493,7 +486,6 @@ function lionboost_url_to_path( $url, array $zones = [ 'all' ] ) {
 	 * Filters the URL before converting it to a path
 	 *
 	 * @since 3.5.3
-	 * @author Remy Perona
 	 *
 	 * @param string $url   URL of the asset.
 	 * @param array  $zones CDN zones corresponding to the current assets type.
@@ -510,7 +502,6 @@ function lionboost_url_to_path( $url, array $zones = [ 'all' ] ) {
 	 * Filters the absolute path to the asset file
 	 *
 	 * @since 3.3
-	 * @author Remy Perona
 	 *
 	 * @param string $file Absolute path to the file.
 	 * @param string $url  URL of the asset.

@@ -74,7 +74,7 @@ class DeactivationIntent extends Abstract_Render {
 			'form_action' => admin_url( 'admin-post.php?action=lionboost_deactivation' ),
 		];
 
-		echo $this->generate( 'form', $data ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view.
+		$this->display_template( 'form', $data );
 	}
 
 	/**

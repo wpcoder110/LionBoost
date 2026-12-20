@@ -59,7 +59,7 @@ class Settings extends Abstract_Render {
 			'beacon' => $this->beacon->get_suggest( 'google_fonts' ),
 		];
 
-		echo $this->generate( 'settings/enable-google-fonts', $data ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		$this->display_template( 'settings/enable-google-fonts', $data );
 	}
 
 	/**

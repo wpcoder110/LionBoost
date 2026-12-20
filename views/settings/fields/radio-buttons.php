@@ -25,7 +25,7 @@
 defined( 'ABSPATH' ) || exit;
 
 ?>
-<div id = '<?php echo esc_attr( $data['id'] ); ?>' class="lb-field lb-radio-buttons <?php echo esc_attr( $data['container_class'] ); ?>" data-default="<?php echo ( ! empty( $data['default'] ) ? 'lb-radio-' . esc_attr( $data['default'] ) : '' ); ?>" <?php echo $data['parent']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $data['parent'] escaped with esc_attr. ?>>
+<div id = '<?php echo esc_attr( $data['id'] ); ?>' class="lb-field lb-radio-buttons <?php echo esc_attr( $data['container_class'] ); ?>" data-default="<?php echo ( ! empty( $data['default'] ) ? 'lb-radio-' . esc_attr( $data['default'] ) : '' ); ?>" <?php $this->print_attributes( ! empty( $data['parent'] ) ? [ 'data-parent' => $data['parent'] ] : [] ); ?>>
 	<div class="lb-radio-buttons-container">
 		<?php foreach ( $data['options'] as $value => $option ) : // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound ?>
 			<button id ="lb-radio-<?php echo esc_attr( $value ); ?>" class="lb-button lb-button--gray <?php echo ( $value === $data['value'] ? 'radio-active' : '' ); ?> <?php echo ( ! empty( $option['warning'] ) ? 'has-warning' : '' ); ?>"
@@ -44,7 +44,7 @@ defined( 'ABSPATH' ) || exit;
 				</div>
 				<?php if ( isset( $option['warning']['description'] ) ) : ?>
 					<div class="lb-fieldWarning-description">
-						<?php echo $option['warning']['description']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view. ?>
+						<?php echo wp_kses_post( $option['warning']['description'] ); ?>
 					</div>
 				<?php endif; ?>
 				<button class="lb-button lb-button--small lb-button--icon lb-icon-check"><?php echo esc_html( $option['warning']['button_label'] ); ?></button>
@@ -56,7 +56,7 @@ defined( 'ABSPATH' ) || exit;
 		<div class="lb-field-description">
 			<?php if ( ! empty( $option['description'] ) ) : ?>
 				<div class="lb-field-description ">
-					<?php echo $option['description']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view. ?>
+					<?php echo wp_kses_post( $option['description'] ); ?>
 				</div>
 			<?php endif; ?>
 		</div>

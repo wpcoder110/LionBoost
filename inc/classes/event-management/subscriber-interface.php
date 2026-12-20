@@ -7,7 +7,6 @@ namespace LionBoost\Event_Management;
  * When an EventManager adds a Subscriber, it gets all the WordPress events that
  * it wants to listen to. It then adds the subscriber as a listener for each of them.
  *
- * @author Carl Alexander <contact@carlalexander.ca>
  */
 interface Subscriber_Interface {
 	/**

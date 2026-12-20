@@ -165,7 +165,6 @@ function flush_lionboost_htaccess( $remove_rules = false ) { // phpcs:ignore Wor
  * Test if a server error is triggered by our rules
  *
  * @since 2.10
- * @author Remy Perona
  *
  * @param (string) $rules_name The rules block to test.
  *
@@ -176,7 +175,6 @@ function lionboost_htaccess_rules_test( $rules_name ) {
 	/**
 	 * Filters the request arguments
 	 *
-	 * @author Remy Perona
 	 * @since 2.10
 	 *
 	 * @param array $args Array of argument for the request.
@@ -446,7 +444,6 @@ function get_lionboost_htaccess_ssl_rewritecond() { // phpcs:ignore WordPress.Na
  * Rules for webp compatible browsers.
  *
  * @since  3.4
- * @author Grégory Viguier
  *
  * @param  string $cache_dir_path Path to the cache directory, without trailing slash.
  * @return string                 Rules that will be printed.
@@ -464,7 +461,6 @@ function lionboost_get_webp_rewritecond( $cache_dir_path ) {
 	 * Filter rules for webp.
 	 *
 	 * @since  3.4
-	 * @author Grégory Viguier
 	 *
 	 * @param string $rules Rules that will be printed.
 	*/
@@ -745,7 +741,6 @@ function get_lionboost_htaccess_web_fonts_access() { // phpcs:ignore WordPress.N
  * Tell if WP rewrite rules are present in a given string.
  *
  * @since  3.2.4
- * @author Grégory Viguier
  *
  * @param  string $content Htaccess content.
  * @return bool
@@ -761,7 +756,6 @@ function lionboost_has_wp_htaccess_rules( $content ) {
 	 * Tell if WP rewrite rules are present in a given string.
 	 *
 	 * @since  3.2.4
-	 * @author Grégory Viguier
 	 *
 	 * @param bool   $has_wp_rules True when present. False otherwise.
 	 * @param string $content      .htaccess content.
@@ -773,7 +767,6 @@ function lionboost_has_wp_htaccess_rules( $content ) {
  * Check if LionBoost htaccess rules are already present in the file
  *
  * @since 3.3.5
- * @author Remy Perona
  *
  * @return bool
  */

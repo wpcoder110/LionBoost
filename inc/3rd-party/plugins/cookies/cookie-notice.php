@@ -3,7 +3,6 @@
  * Compatibility with Cookie Notice by dFactory.
  *
  * @since  2.11.6
- * @author Arun Basil Lal
  * @link   https://wordpress.org/plugins/cookie-notice/
  */
 
@@ -22,7 +21,6 @@ if ( class_exists( 'Cookie_Notice' ) ) {
  * Return the cookie name set by Cookie Notice plugin.
  *
  * @since  2.11.6
- * @author Arun Basil Lal
  *
  * @param  array $cookies List of dynamic cookies.
  * @return array          List of dynamic cookies with the Cookie Notice cookie appended.
@@ -36,7 +34,6 @@ function lionboost_get_cookie_notice_cookie( $cookies ) {
  * Add dynamic cookie and mandatory cookie when Cookie Notice plugin is activated.
  *
  * @since  2.11.6
- * @author Arun Basil Lal
  */
 function lionboost_add_cookie_notice_dynamic_cookie() {
 	// Don't add the LionBoost rewrite rules to avoid issues.
@@ -61,7 +58,6 @@ add_action( 'activate_cookie-notice/cookie-notice.php', 'lionboost_add_cookie_no
  * Remove dynamic cookie when Cookie Notice plugin is deactivated.
  *
  * @since  2.11.6
- * @author Arun Basil Lal
  */
 function lionboost_remove_cookie_notice_dynamic_cookie() {
 	if ( ! class_exists( 'CC4R_options' ) || ! CC4R_options::rewrite_enabled() ) {

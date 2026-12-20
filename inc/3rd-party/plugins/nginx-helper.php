@@ -80,7 +80,6 @@ if ( isset( $nginx_helper ) ) :
 	 * Clears NGINX cache for the homepage URL when using "Purge this URL" from the admin bar on the front end
 	 *
 	 * @since 3.3.0.1
-	 * @author Remy Perona
 	 *
 	 * @param string $root LionBoost root cache path.
 	 * @param string $lang Current language.
@@ -103,7 +102,6 @@ if ( isset( $nginx_helper ) ) :
 	 * Clears NGINX cache for a specific URL when using "Purge this URL" from the admin bar on the front end
 	 *
 	 * @since 3.3.0.1
-	 * @author Remy Perona
 	 *
 	 * @param string $url URL to purge.
 	 * @return void
@@ -115,7 +113,10 @@ if ( isset( $nginx_helper ) ) :
 			return;
 		}
 
-		if ( ! isset( $_GET['type'], $_GET['_wpnonce'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		if ( ! isset( $_GET['type'], $_GET['_wpnonce'] ) || ! is_string( $_GET['type'] ) || ! is_string( $_GET['_wpnonce'] )
+			|| ! current_user_can( 'lionboost_purge_cache' )
+			|| ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'purge_cache_' . sanitize_key( wp_unslash( $_GET['type'] ) ) )
+		) {
 			return;
 		}
 

@@ -146,7 +146,6 @@ function get_lionboost_faq_url() { // phpcs:ignore WordPress.NamingConventions.P
  * Get the Activation Link for a given plugin
  *
  * @since 2.7.3
- * @author Geoffrey Crofte
  *
  * @param string $plugin the given plugin folder/file.php (e.i. "imagify/imagify.php").
  * @return string URL to activate the plugin
@@ -162,7 +161,6 @@ function lionboost_get_plugin_activation_link( $plugin ) {
  * Note: get_plugins( $folder ) from WP Core doesn't work
  *
  * @since 2.7.3
- * @author Geoffrey Crofte
  *
  * @param string $plugin a plugin folder/file.php (e.i. "imagify/imagify.php").
  * @return bool True if installed, false otherwise
@@ -229,7 +227,6 @@ function lionboost_after_update_array_options( $old_value, $value ) {
  * Check if a mobile plugin is active
  *
  * @since 2.10
- * @author Remy Perona
  *
  * @return bool true if a mobile plugin in the list is active, false otherwise.
  **/
@@ -241,7 +238,6 @@ function lionboost_is_mobile_plugin_active() {
  * Allow upload of JSON file.
  *
  * @since 2.10.7
- * @author Remy Perona
  *
  * @param array $wp_get_mime_types Array of allowed mime types.
  * @return array Updated array of allowed mime types
@@ -256,7 +252,6 @@ function lionboost_allow_json_mime_type( $wp_get_mime_types ) {
  * Forces the correct file type for JSON file if the WP checks is incorrect
  *
  * @since 3.2.3.1
- * @author Gregory Viguier
  *
  * @param array  $wp_check_filetype_and_ext File data array containing 'ext', 'type', and
  *                                         'proper_filename' keys.
@@ -303,7 +298,6 @@ function lionboost_check_json_filetype( $wp_check_filetype_and_ext, $file, $file
  * Adds error message after settings import and redirects.
  *
  * @since 3.0
- * @author Remy Perona
  *
  * @param string $message Message to display in the error notice.
  * @param string $status  Status of the error.

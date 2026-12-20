@@ -17,7 +17,6 @@ if ( class_exists( 'WP_Plugin_SumoMe' ) ) {
 	 * Dequeue SumoMe styles
 	 *
 	 * @since 3.0.4
-	 * @author Arun Basil Lal
 	 */
 	function lionboost_dequeue_sumo_me_css() {
 
@@ -36,7 +35,6 @@ if ( class_exists( 'WP_Plugin_SumoMe' ) ) {
 	 * Dequeue SumoMe inline script
 	 *
 	 * @since 3.0.4
-	 * @author Arun Basil Lal
 	 */
 	function lionboost_dequeue_sumo_me_js() {
 

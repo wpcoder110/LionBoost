@@ -13,7 +13,6 @@ if ( class_exists( 'psp' ) ) {
 	 * Dequeue the stylesheet of Premium SEO Pack on LionBoost settings page.
 	 *
 	 * @since 2.11.6
-	 * @author Arun Basil Lal
 	 */
 	function lionboost_dequeue_premium_seo_pack_stylesheet() {
 

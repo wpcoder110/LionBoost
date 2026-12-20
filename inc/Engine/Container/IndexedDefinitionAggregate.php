@@ -86,6 +86,6 @@ class IndexedDefinitionAggregate extends DefinitionAggregate {
 			return $definition;
 		}
 
-		throw new NotFoundException( sprintf( 'Alias (%s) is not being handled as a definition.', $id ) ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped
+		throw new NotFoundException( sprintf( 'Alias (%s) is not being handled as a definition.', esc_html( $id ) ) );
 	}
 }

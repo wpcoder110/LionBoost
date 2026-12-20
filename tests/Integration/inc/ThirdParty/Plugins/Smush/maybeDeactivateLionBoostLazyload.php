@@ -52,7 +52,7 @@ class Test_MaybeDeactivateLionBoostLazyload extends SmushSubscriberTestCase {
 		$this->lionboost_settings = null;
 	}
 
-	public function testShouldNotDisableWPRocketLazyLoad() {
+	public function testShouldNotDisableLionBoostLazyLoad() {
 		// Smush not enabled, LionBoost enabled.
 		$this->setSmushSettings(
 			false,
@@ -97,7 +97,7 @@ class Test_MaybeDeactivateLionBoostLazyload extends SmushSubscriberTestCase {
 		$this->assertEmpty( $new_settings['lazyload_iframes'] );
 	}
 
-	public function testShouldDisableWPRocketLazyLoadForImagesWhenSmushLazyLoadForImagesIsEnabled() {
+	public function testShouldDisableLionBoostLazyLoadForImagesWhenSmushLazyLoadForImagesIsEnabled() {
 		$this->setSmushSettings(
 			true,
 			[
@@ -121,7 +121,7 @@ class Test_MaybeDeactivateLionBoostLazyload extends SmushSubscriberTestCase {
 		$this->assertNotEmpty( $new_settings['lazyload_iframes'] );
 	}
 
-	public function testShouldDisableWPRocketLazyLoadForIframesWhenSmushLazyLoadForIframesIsEnabled() {
+	public function testShouldDisableLionBoostLazyLoadForIframesWhenSmushLazyLoadForIframesIsEnabled() {
 		$this->setSmushSettings(
 			true,
 			[

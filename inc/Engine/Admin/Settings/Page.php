@@ -203,11 +203,11 @@ class Page extends Abstract_Render {
 		$this->render->set_hidden_settings( $this->settings->get_hidden_settings() );
 
 		$btn_submit_text = __( 'Save Changes', 'lionboost' );
-		echo $this->render->generate( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view.
+		$this->render->display_template(
 			'page',
 			[
-				'slug'            => $this->slug, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view.
-				'btn_submit_text' => $btn_submit_text, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view.
+				'slug'            => $this->slug,
+				'btn_submit_text' => $btn_submit_text,
 				'tools_page'      => [],
 			]
 		);
@@ -268,13 +268,13 @@ class Page extends Abstract_Render {
 			'lb-js-tips'                 => 1,
 		];
 
-		if ( ! isset( $_POST['option']['name'] ) || ! isset( $allowed[ $_POST['option']['name'] ] ) ) {
+		if ( ! isset( $_POST['option']['name'] ) || ! is_string( $_POST['option']['name'] ) || ! isset( $allowed[ $_POST['option']['name'] ] ) ) {
 			wp_die();
 		}
 
 		$value = (int) ! empty( $_POST['option']['value'] );
 
-		update_lionboost_option( sanitize_key( $_POST['option']['name'] ), $value );
+		update_lionboost_option( sanitize_key( wp_unslash( $_POST['option']['name'] ) ), $value );
 
 		wp_die();
 	}
@@ -1354,7 +1354,6 @@ class Page extends Abstract_Render {
 			 * Filters the fields for the CDN section.
 			 *
 			 * @since  3.5
-			 * @author Remy Perona
 			 *
 			 * @param array $cdn_settings_fields Data to be added to the CDN section.
 			 */
@@ -1583,7 +1582,6 @@ class Page extends Abstract_Render {
 				 * Filters the Varnish field settings data
 				 *
 				 * @since 3.0
-				 * @author Remy Perona
 				 *
 				 * @param array $settings Field settings data.
 				 */
@@ -1876,7 +1874,6 @@ class Page extends Abstract_Render {
 			 * Filters the hidden settings fields
 			 *
 			 * @since 3.5
-			 * @author Remy Perona
 			 *
 			 * @param array $hidden_settings_fields An array of hidden settings fields ID
 			 */
@@ -1956,7 +1953,7 @@ class Page extends Abstract_Render {
 		}
 
 		$data = $this->beacon->get_suggest( 'mobile_cache' );
-		echo $this->generate( 'settings/mobile-cache', $data ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view.
+		$this->display_template( 'settings/mobile-cache', $data );
 	}
 
 

@@ -5,7 +5,6 @@ namespace LionBoost\Buffer;
  * Handle the tests for page cache and optimizations.
  *
  * @since  3.3
- * @author Grégory Viguier
  */
 class Tests {
 	use \LionBoost\Traits\Memoize;
@@ -22,7 +21,6 @@ class Tests {
 	 *
 	 * @var    array
 	 * @since  3.3
-	 * @author Grégory Viguier
 	 */
 	private static $cookies;
 
@@ -31,7 +29,6 @@ class Tests {
 	 *
 	 * @var    array
 	 * @since  3.3
-	 * @author Grégory Viguier
 	 */
 	private static $post;
 
@@ -40,7 +37,6 @@ class Tests {
 	 *
 	 * @var    array
 	 * @since  3.3
-	 * @author Grégory Viguier
 	 */
 	private static $get;
 
@@ -49,7 +45,6 @@ class Tests {
 	 *
 	 * @var    array Tests are listed as array keys.
 	 * @since  3.3
-	 * @author Grégory Viguier
 	 */
 	private $tests = [
 		'query_string'     => 1,
@@ -74,7 +69,6 @@ class Tests {
 	 *     @type array  $data    Related data.
 	 * }
 	 * @since  3.3
-	 * @author Grégory Viguier
 	 */
 	private $last_error = [];
 
@@ -82,7 +76,6 @@ class Tests {
 	 * Constructor.
 	 *
 	 * @since  3.3
-	 * @author Grégory Viguier
 	 *
 	 * @param Config $config Config instance.
 	 * @param array  $args {
@@ -106,8 +99,9 @@ class Tests {
 			$args['cookies'] = $_COOKIE;
 		}
 
-		if ( ! isset( $args['post'] ) && ! empty( $_POST ) && is_array( $_POST ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
-			$args['post'] = $_POST; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		// Before WordPress loads, only the presence of a Customizer request matters.
+		if ( ! isset( $args['post'] ) && filter_has_var( INPUT_POST, 'wp_customize' ) ) {
+			$args['post'] = [ 'wp_customize' => true ];
 		}
 		if ( ! isset( $args['get'] ) && ! empty( $_GET ) && is_array( $_GET ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.NonceVerification.Recommended
 			$args['get'] = $_GET; // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.NonceVerification.Recommended
@@ -172,7 +166,6 @@ class Tests {
 	 * Tell if the process should be initiated.
 	 *
 	 * @since  3.3
-	 * @author Grégory Viguier
 	 *
 	 * @return bool
 	 */
@@ -200,7 +193,7 @@ class Tests {
 
 		// Don’t process with query strings parameters, but the processed content is served if the visitor comes from an RSS feed, a Facebook action or Google Adsense tracking.
 		if ( $this->has_test( 'query_string' ) && ! $this->can_process_query_string() ) {
-			$this->set_error( 'Query string URL is excluded.' . PHP_EOL . print_r( $_GET, true ) );// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_print_r, WordPress.Security.NonceVerification.Recommended
+			$this->set_error( 'Query string URL is excluded.' );
 			return false;
 		}
 
@@ -269,7 +262,6 @@ class Tests {
 	 * Tell if a test should be performed.
 	 *
 	 * @since  3.3
-	 * @author Grégory Viguier
 	 *
 	 * @param  string $test_name Identifier of the test.
 	 *                           Possible values are: 'query_string', 'ssl', 'uri', 'rejected_cookie', 'mandatory_cookie', 'user_agent', 'mobile'.
@@ -287,7 +279,6 @@ class Tests {
 	 * Set the list of tests to perform.
 	 *
 	 * @since  3.3
-	 * @author Grégory Viguier
 	 *
 	 * @param array $tests An array of test names.
 	 */
@@ -301,7 +292,6 @@ class Tests {
 	 * Tell if the buffer should be processed.
 	 *
 	 * @since  3.3
-	 * @author Grégory Viguier
 	 *
 	 * @param  string $buffer The buffer content.
 	 * @return bool
@@ -388,7 +378,6 @@ class Tests {
 	 * Tell if the current URI corresponds to a file that must not be processed.
 	 *
 	 * @since  3.3
-	 * @author Grégory Viguier
 	 *
 	 * @return bool
 	 */
@@ -421,7 +410,6 @@ class Tests {
 	 * Tell if the current URI corresponds to a file extension that must not be processed.
 	 *
 	 * @since  3.3
-	 * @author Grégory Viguier
 	 *
 	 * @return bool
 	 */
@@ -469,7 +457,6 @@ class Tests {
 	 * Test against ajax added in 2e3c0fa74246aa13b36835f132dfd55b90d4bf9e for whatever reason.
 	 *
 	 * @since  3.3
-	 * @author Grégory Viguier
 	 *
 	 * @return bool
 	 */
@@ -482,7 +469,6 @@ class Tests {
 	 * Test added in 769c7377e764a6a8decb4015a167b34043b4b462 for whatever reason.
 	 *
 	 * @since  3.3
-	 * @author Grégory Viguier
 	 *
 	 * @return bool
 	 */
@@ -494,7 +480,6 @@ class Tests {
 	 * Tell if the request method is allowed to be cached.
 	 *
 	 * @since  3.3
-	 * @author Grégory Viguier
 	 *
 	 * @return bool
 	 */
@@ -519,7 +504,6 @@ class Tests {
 	 * Don't process with query string parameters, some parameters are allowed though.
 	 *
 	 * @since  3.3
-	 * @author Grégory Viguier
 	 *
 	 * @return bool
 	 */
@@ -563,7 +547,6 @@ class Tests {
 	 * Process SSL only if set in the plugin settings.
 	 *
 	 * @since  3.3
-	 * @author Grégory Viguier
 	 *
 	 * @return bool
 	 */
@@ -575,7 +558,6 @@ class Tests {
 	 * Some URIs set in the plugin settings must not be processed.
 	 *
 	 * @since  3.3
-	 * @author Grégory Viguier
 	 *
 	 * @return bool
 	 */
@@ -600,7 +582,6 @@ class Tests {
 	 * Don't process if some cookies are present.
 	 *
 	 * @since  3.3
-	 * @author Grégory Viguier
 	 *
 	 * @return bool|array
 	 */
@@ -638,7 +619,6 @@ class Tests {
 	 * Don't process if some cookies are NOT present.
 	 *
 	 * @since  3.3
-	 * @author Grégory Viguier
 	 *
 	 * @return bool|array
 	 */
@@ -676,7 +656,6 @@ class Tests {
 	 * Don't process if the user agent is in the forbidden list.
 	 *
 	 * @since  3.3
-	 * @author Grégory Viguier
 	 *
 	 * @return bool
 	 */
@@ -704,7 +683,6 @@ class Tests {
 	 * Don't process if the user agent is in the forbidden list.
 	 *
 	 * @since  3.3
-	 * @author Grégory Viguier
 	 *
 	 * @return bool
 	 */
@@ -745,7 +723,6 @@ class Tests {
 	 * When defined, the page must not be cached.
 	 *
 	 * @since  3.3
-	 * @author Grégory Viguier
 	 *
 	 * @return bool
 	 */
@@ -770,7 +747,6 @@ class Tests {
 	 * Tell if we're in the WP’s 404 page.
 	 *
 	 * @since  3.3
-	 * @author Grégory Viguier
 	 *
 	 * @return bool
 	 */
@@ -782,7 +758,6 @@ class Tests {
 	 * Tell if we're in the WP’s search page.
 	 *
 	 * @since  3.3
-	 * @author Grégory Viguier
 	 *
 	 * @return bool
 	 */
@@ -822,7 +797,6 @@ class Tests {
 	 * Get the IP address from which the user is viewing the current page.
 	 *
 	 * @since  3.3
-	 * @author Grégory Viguier
 	 */
 	public function get_ip() {
 		if ( self::is_memoized( __FUNCTION__ ) ) {
@@ -861,7 +835,6 @@ class Tests {
 	 * Tell if the request comes from a speed test tool.
 	 *
 	 * @since  3.3
-	 * @author Grégory Viguier
 	 *
 	 * @return bool
 	 */
@@ -956,7 +929,6 @@ class Tests {
 	 * This is basically a copy of the WP function, where $_SERVER is not used directly.
 	 *
 	 * @since  3.3
-	 * @author Grégory Viguier
 	 *
 	 * @return bool True if SSL, otherwise false.
 	 */
@@ -983,7 +955,6 @@ class Tests {
 	 * Get the request URI.
 	 *
 	 * @since  3.3
-	 * @author Grégory Viguier
 	 *
 	 * @return string
 	 */
@@ -999,7 +970,6 @@ class Tests {
 	 * Get the request URI without the query strings.
 	 *
 	 * @since  3.3
-	 * @author Grégory Viguier
 	 *
 	 * @return string
 	 */
@@ -1019,7 +989,6 @@ class Tests {
 	 * Get the request URI. The query string is sorted and some parameters are removed.
 	 *
 	 * @since  3.3
-	 * @author Grégory Viguier
 	 *
 	 * @return string
 	 */
@@ -1044,7 +1013,6 @@ class Tests {
 	 * Get the request method.
 	 *
 	 * @since  3.3
-	 * @author Grégory Viguier
 	 *
 	 * @return string
 	 */
@@ -1136,7 +1104,6 @@ class Tests {
 	 * Get the query string as an array. Parameters are sorted and some are removed.
 	 *
 	 * @since  3.3
-	 * @author Grégory Viguier
 	 *
 	 * @return array
 	 */
@@ -1162,7 +1129,6 @@ class Tests {
 	 * Get the query string with sorted parameters, and some other removed.
 	 *
 	 * @since  3.3
-	 * @author Grégory Viguier
 	 *
 	 * @return string
 	 */
@@ -1189,7 +1155,6 @@ class Tests {
 	 * Get the `cookies` property.
 	 *
 	 * @since  3.3
-	 * @author Grégory Viguier
 	 *
 	 * @return array
 	 */
@@ -1201,7 +1166,6 @@ class Tests {
 	 * Get the `post` property.
 	 *
 	 * @since  3.3
-	 * @author Grégory Viguier
 	 *
 	 * @return array
 	 */
@@ -1213,7 +1177,6 @@ class Tests {
 	 * Get the `get` property.
 	 *
 	 * @since  3.3
-	 * @author Grégory Viguier
 	 *
 	 * @return array
 	 */
@@ -1229,7 +1192,6 @@ class Tests {
 	 * Set an "error".
 	 *
 	 * @since  3.3
-	 * @author Grégory Viguier
 	 *
 	 * @param string $message A message.
 	 * @param array  $data    Related data.
@@ -1245,7 +1207,6 @@ class Tests {
 	 * Get the last "error".
 	 *
 	 * @since  3.3
-	 * @author Grégory Viguier
 	 *
 	 * @return array
 	 */

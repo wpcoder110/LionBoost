@@ -21,11 +21,11 @@ $lionboost_disable_input_alt = wpm_apply_filters_typed( 'boolean', 'lionboost_di
 ?>
 <div class="lb-field <?php echo $lionboost_disable_input_alt ? 'lb-isDisabled' : ''; ?>">
 	<div class="lb-field-description-label">
-		<?php echo $data['label']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view. ?>
+		<?php echo wp_kses_post( $data['label'] ); ?>
 	</div>
 	<?php if ( ! empty( $data['description'] ) ) : ?>
 		<div class="lb-field-description">
-			<?php echo $data['description']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view. ?>
+			<?php echo wp_kses_post( $data['description'] ); ?>
 		</div>
 	<?php endif; ?>
 	<div id="lb-cnames-list">
@@ -46,7 +46,6 @@ $lionboost_disable_input_alt = wpm_apply_filters_typed( 'boolean', 'lionboost_di
 							 * Controls the inclusion of images option for the CDN dropdown
 							 *
 							 * @since 2.10.7
-							 * @author Remy Perona
 							 *
 							 * @param bool $allow true to add the option, false otherwise.
 							 */
@@ -81,7 +80,6 @@ $lionboost_disable_input_alt = wpm_apply_filters_typed( 'boolean', 'lionboost_di
 					 * Controls the inclusion of images option for the CDN dropdown
 					 *
 					 * @since 2.10.7
-					 * @author Remy Perona
 					 *
 					 * @param bool $allow true to add the option, false otherwise.
 					 */

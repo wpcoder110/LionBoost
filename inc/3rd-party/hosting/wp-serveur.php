@@ -15,7 +15,6 @@ add_filter( 'lionboost_cache_mandatory_cookies', '__return_empty_array', PHP_INT
  * Changes the text on the Varnish one-click block.
  *
  * @since  3.0
- * @author Remy Perona
  *
  * @param array $settings Field settings data.
  *

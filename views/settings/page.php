@@ -87,7 +87,7 @@ settings_errors( $data['slug'] ); ?>
 		if ( '' !== $lionboost_sidebar ) :
 			?>
 		<aside class="lb-Sidebar">
-			<?php echo $lionboost_sidebar; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view. ?>
+			<?php echo wp_kses_post( $lionboost_sidebar ); ?>
 		</aside>
 		<?php endif; ?>
 	</div>
@@ -98,7 +98,6 @@ settings_errors( $data['slug'] ); ?>
 	 * Fires after the Settings page content
 	 *
 	 * @since 3.5
-	 * @author Remy Perona
 	 */
 	do_action( 'lionboost_settings_page_footer' );
 	?>

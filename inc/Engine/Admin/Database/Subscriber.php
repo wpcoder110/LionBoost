@@ -134,17 +134,16 @@ class Subscriber implements Subscriber_Interface {
 	 * @return array
 	 */
 	public function save_optimize( $value ) {
-		if ( empty( $_POST ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
-			return $value;
-		}
-
 		if ( empty( $value ) || ! isset( $value['submit_optimize'] ) ) {
 			return $value;
 		}
 
 		unset( $value['submit_optimize'] );
 
-		if ( ! current_user_can( 'lionboost_manage_options' ) ) {
+		if ( ! current_user_can( 'lionboost_manage_options' )
+			|| ! isset( $_POST['_wpnonce'] ) || ! is_string( $_POST['_wpnonce'] )
+			|| ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ), LIONBOOST_PLUGIN_SLUG . '-options' )
+		) {
 			return $value;
 		}
 

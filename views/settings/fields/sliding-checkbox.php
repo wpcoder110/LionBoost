@@ -30,7 +30,7 @@ defined( 'ABSPATH' ) || exit;
 
 	<?php if ( ! empty( $data['description'] ) ) : ?>
 		<div class="lb-field-description">
-			<?php echo $data['description']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view. ?>
+			<?php echo wp_kses_post( $data['description'] ); ?>
 		</div>
 	<?php endif; ?>
 </div>

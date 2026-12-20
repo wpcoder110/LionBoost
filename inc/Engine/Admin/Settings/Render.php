@@ -112,7 +112,7 @@ class Render extends Abstract_Render {
 			$navigation
 		);
 
-		echo $this->generate( 'navigation', $this->group_navigation( $navigation ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- Dynamic content is properly escaped in the view.
+		$this->display_template( 'navigation', $this->group_navigation( $navigation ) );
 	}
 
 	/**
@@ -252,7 +252,7 @@ class Render extends Abstract_Render {
 			$args = wp_parse_args( $args, $default );
 			$id   = str_replace( '_', '-', $id );
 
-			echo $this->generate( 'page-sections/' . $id, $args ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view.
+			$this->display_template( 'page-sections/' . $id, $args );
 		}
 	}
 
@@ -506,7 +506,7 @@ class Render extends Abstract_Render {
 	 * @since 3.0
 	 */
 	public function render_tools_section( $data = [] ) {
-		echo $this->generate( 'page-sections/tools', $data ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view.
+		$this->display_template( 'page-sections/tools', $data );
 	}
 
 
@@ -576,12 +576,11 @@ class Render extends Abstract_Render {
 	 * Displays the fields container section template.
 	 *
 	 * @since 3.0
-	 * @author Remy Perona
 	 *
 	 * @param array $args Array of arguments to populate the template.
 	 */
 	public function fields_container( $args ) {
-		echo $this->generate( 'sections/fields-container', $args ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view.
+		$this->display_template( 'sections/fields-container', $args );
 	}
 
 	/**
@@ -592,7 +591,7 @@ class Render extends Abstract_Render {
 	 * @param array $args Array of arguments to populate the template.
 	 */
 	public function nocontainer( $args ) {
-		echo $this->generate( 'sections/nocontainer', $args ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view.
+		$this->display_template( 'sections/nocontainer', $args );
 	}
 
 	/**
@@ -603,7 +602,7 @@ class Render extends Abstract_Render {
 	 * @param array $args Array of arguments to populate the template.
 	 */
 	public function addons_container( $args ) {
-		echo $this->generate( 'sections/addons-container', $args ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view.
+		$this->display_template( 'sections/addons-container', $args );
 	}
 
 	/**
@@ -612,7 +611,7 @@ class Render extends Abstract_Render {
 	 * @param array $args Array of arguments to populate the template.
 	 */
 	public function nocontainer_with_title( $args ) {
-		echo $this->generate( 'sections/nocontainer-with-title', $args ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view.
+		$this->display_template( 'sections/nocontainer-with-title', $args );
 	}
 
 	/**
@@ -623,20 +622,19 @@ class Render extends Abstract_Render {
 	 * @param array $args Array of arguments to populate the template.
 	 */
 	public function text( $args ) {
-		echo $this->generate( 'fields/text', $args ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view.
+		$this->display_template( 'fields/text', $args );
 	}
 
 	/**
 	 * Displays the checkbox field template.
 	 *
 	 * @since 3.0
-	 * @author Remy Perona
 	 *
 	 * @param array $args Array of arguments to populate the template.
 	 * @return void
 	 */
 	public function checkbox( $args ) {
-		echo $this->generate( 'fields/checkbox', $args ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view.
+		$this->display_template( 'fields/checkbox', $args );
 	}
 
 	/**
@@ -653,7 +651,7 @@ class Render extends Abstract_Render {
 
 		$args['value'] = empty( $args['value'] ) ? '' : $args['value'];
 
-		echo $this->generate( 'fields/textarea', $args ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view.
+		$this->display_template( 'fields/textarea', $args );
 	}
 
 	/**
@@ -670,7 +668,7 @@ class Render extends Abstract_Render {
 
 		$args['value'] = empty( $args['value'] ) ? '' : $args['value'];
 
-		echo $this->generate( 'fields/textarea-with-container', $args ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view.
+		$this->display_template( 'fields/textarea-with-container', $args );
 	}
 
 	/**
@@ -681,7 +679,7 @@ class Render extends Abstract_Render {
 	 * @param array $args Array of arguments to populate the template.
 	 */
 	public function sliding_checkbox( $args ) {
-		echo $this->generate( 'fields/sliding-checkbox', $args ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view.
+		$this->display_template( 'fields/sliding-checkbox', $args );
 	}
 
 	/**
@@ -692,7 +690,7 @@ class Render extends Abstract_Render {
 	 * @param array $args Array of arguments to populate the template.
 	 */
 	public function number( $args ) {
-		echo $this->generate( 'fields/number', $args ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view.
+		$this->display_template( 'fields/number', $args );
 	}
 
 	/**
@@ -704,7 +702,7 @@ class Render extends Abstract_Render {
 		$args['items']    = empty( $args['items'] ) ? new stdClass() : $args['items'];
 		$args['selected'] = get_lionboost_option( sanitize_key( $args['id'] ), [] );
 
-		echo $this->generate( 'fields/categorized_multiselect', $args ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view.
+		$this->display_template( 'fields/categorized_multiselect', $args );
 	}
 
 	/**
@@ -715,7 +713,7 @@ class Render extends Abstract_Render {
 	 * @param array $args Array of arguments to populate the template.
 	 */
 	public function select( $args ) {
-		echo $this->generate( 'fields/select', $args ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view.
+		$this->display_template( 'fields/select', $args );
 	}
 
 	/**
@@ -726,7 +724,7 @@ class Render extends Abstract_Render {
 	 * @param array $args Array of arguments to populate the template.
 	 */
 	public function cache_lifespan( $args ) {
-		echo $this->generate( 'fields/cache-lifespan', $args ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view.
+		$this->display_template( 'fields/cache-lifespan', $args );
 	}
 
 	/**
@@ -741,7 +739,7 @@ class Render extends Abstract_Render {
 			$args['value'] = implode( "\n", $args['value'] );
 		}
 
-		echo $this->generate( 'fields/hidden', $args ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view.
+		$this->display_template( 'fields/hidden', $args );
 	}
 
 	/**
@@ -752,7 +750,7 @@ class Render extends Abstract_Render {
 	 * @param array $args Array of arguments to populate the template.
 	 */
 	public function cnames( $args ) {
-		echo $this->generate( 'fields/cnames', $args ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view.
+		$this->display_template( 'fields/cnames', $args );
 	}
 
 	/**
@@ -763,7 +761,7 @@ class Render extends Abstract_Render {
 	 * @param array $args Array of arguments to populate the template.
 	 */
 	public function one_click_addon( $args ) {
-		echo $this->generate( 'fields/one-click-addon', $args ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view.
+		$this->display_template( 'fields/one-click-addon', $args );
 	}
 
 	/**
@@ -774,7 +772,7 @@ class Render extends Abstract_Render {
 	 * @param array $args Array of arguments to populate the template.
 	 */
 	public function lionboost_addon( $args ) {
-		echo $this->generate( 'fields/lionboost-addon', $args ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view.
+		$this->display_template( 'fields/lionboost-addon', $args );
 	}
 
 	/**
@@ -800,7 +798,7 @@ class Render extends Abstract_Render {
 		$args['action']      = 'lionboost_import_settings';
 		$args['submit_text'] = __( 'Upload file and import settings', 'lionboost' );
 
-		echo $this->generate( 'fields/import-form', $args ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view.
+		$this->display_template( 'fields/import-form', $args );
 	}
 
 	/**
@@ -811,7 +809,7 @@ class Render extends Abstract_Render {
 	 * @param array $args Array of arguments to populate the template.
 	 */
 	public function radio_buttons( $args ) {
-		echo $this->generate( 'fields/radio-buttons', $args ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view.
+		$this->display_template( 'fields/radio-buttons', $args );
 	}
 
 	/**
@@ -839,7 +837,7 @@ class Render extends Abstract_Render {
 				'section'           => '',
 				'page'              => '',
 				'sanitize_callback' => 'sanitize_text_field',
-				'input_attr'        => '',
+				'input_attr'        => [],
 				'warning'           => [],
 			];
 
@@ -847,28 +845,6 @@ class Render extends Abstract_Render {
 
 			if ( empty( $args['id'] ) ) {
 				$args['id'] = $id;
-			}
-
-			if ( ! empty( $args['input_attr'] ) ) {
-				$input_attr = '';
-
-				foreach ( $args['input_attr'] as $key => $value ) {
-					if ( 'disabled' === $key ) {
-						if ( 1 === $value ) {
-							$input_attr .= ' disabled';
-						}
-
-						continue;
-					}
-
-					$input_attr .= ' ' . sanitize_key( $key ) . '="' . esc_attr( $value ) . '"';
-				}
-
-				$args['input_attr'] = $input_attr;
-			}
-
-			if ( ! empty( $args['parent'] ) ) {
-				$args['parent'] = ' data-parent="' . esc_attr( $args['parent'] ) . '"';
 			}
 
 			if ( ! empty( $args['class'] ) ) {

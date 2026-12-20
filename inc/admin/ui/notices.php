@@ -163,7 +163,6 @@ add_action( 'admin_notices', 'lionboost_plugins_to_deactivate' );
  * Display a warning if Endurance Cache is not disabled
  *
  * @since 3.3.7
- * @author Remy Perona
  *
  * @return void
  */
@@ -406,7 +405,6 @@ add_action( 'admin_notices', 'lionboost_warning_busting_cache_dir_permissions' )
  * Displays a notice after clearing the cache
  *
  * @since 2.11
- * @author Remy Perona
  */
 function lionboost_clear_cache_notice() {
 	$cleared_cache = get_transient( 'lionboost_clear_cache' );
@@ -468,7 +466,6 @@ add_action( 'admin_notices', 'lionboost_clear_cache_notice' );
  * Outputs notice HTML
  *
  * @since 2.11
- * @author Remy Perona
  *
  * @param array $args An array of arguments used to determine the notice output.
  * @return void
@@ -533,18 +530,12 @@ function lionboost_notice_html( $args ) {
 		$args = wp_parse_args( $filtered_args, $defaults );
 	}
 
-	$notice_id = '';
-
-	if ( ! empty( $args['id'] ) ) {
-		$notice_id = ' id="' . esc_attr( $args['id'] ) . '"';
-	}
-
 	?>
-	<div class="<?php echo esc_attr( $args['class_prefix'] ); ?>notice notice-<?php echo esc_attr( $args['status'] ); ?> <?php echo esc_attr( $args['dismissible'] ); ?>"<?php echo $notice_id; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+	<div class="<?php echo esc_attr( $args['class_prefix'] ); ?>notice notice-<?php echo esc_attr( $args['status'] ); ?> <?php echo esc_attr( $args['dismissible'] ); ?>"<?php echo empty( $args['id'] ) ? '' : ' id="' . esc_attr( $args['id'] ) . '"'; ?>>
 		<?php
 			$tag = 0 !== strpos( $args['message'], '<p' ) && 0 !== strpos( $args['message'], '<ul' );
 
-			echo ( $tag ? '<p>' : '' ) . $args['message'] . ( $tag ? '</p>' : '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view.
+			echo ( $tag ? '<p>' : '' ) . wp_kses_post( $args['message'] ) . ( $tag ? '</p>' : '' );
 		?>
 		<?php if ( ! empty( $args['readonly_content'] ) ) : ?>
 		<p><?php esc_html_e( 'The following code should have been written to this file:', 'lionboost' ); ?>
@@ -555,9 +546,9 @@ function lionboost_notice_html( $args ) {
 		if ( $args['action'] || $args['dismiss_button'] ) :
 			?>
 		<p>
-			<?php echo $args['action']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<?php echo wp_kses_post( $args['action'] ); ?>
 			<?php if ( $args['dismiss_button'] ) : ?>
-			<a class="lionboost-dismiss <?php echo $args['dismiss_button_class'] ?? ''; ?>" href="<?php echo wp_nonce_url( admin_url( 'admin-post.php?action=lionboost_ignore&box=' . $args['dismiss_button'] ), 'lionboost_ignore_' . $args['dismiss_button'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>"><?php echo esc_html( $args['dismiss_button_message'] ); ?></a>
+			<a class="lionboost-dismiss <?php echo esc_attr( $args['dismiss_button_class'] ?? '' ); ?>" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=lionboost_ignore&box=' . $args['dismiss_button'] ), 'lionboost_ignore_' . $args['dismiss_button'] ) ); ?>"><?php echo esc_html( $args['dismiss_button_message'] ); ?></a>
 			<?php endif; ?>
 		</p>
 		<?php endif; ?>
@@ -569,7 +560,6 @@ function lionboost_notice_html( $args ) {
  * Outputs formatted notice about issues with writing permissions
  *
  * @since  2.11
- * @author Caspar Hübinger
  *
  * @param  string $file File or folder name.
  * @return string       Message HTML

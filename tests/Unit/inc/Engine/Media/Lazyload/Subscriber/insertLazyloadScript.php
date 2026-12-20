@@ -22,6 +22,11 @@ class Test_InsertLazyloadScript extends TestCase {
 
 	public function setUp(): void {
 		parent::setUp();
+		Functions\when( 'wp_print_inline_script_tag' )->alias(
+			static function ( $script ) {
+				echo '<script>' . $script . '</script>';
+			}
+		);
 
 		$this->assets  = Mockery::mock( Assets::class );
 		$this->options = Mockery::mock( Options_Data::class );

@@ -11,7 +11,6 @@ endif;
  * Compatibility with WP Offload S3 assets addon.
  *
  * @since 2.10.7
- * @author Remy Perona
  */
 function lionboost_as3cf_assets_compatibility() {
 	global $as3cf_assets;
@@ -26,7 +25,6 @@ function lionboost_as3cf_assets_compatibility() {
  * Deactivate LionBoost CDN if WP Offload S3 assets addon copy & serve is active.
  *
  * @since 2.10.7
- * @author Remy Perona
  *
  * @param string $old_value Previous assets option value.
  * @param string $new_value New assets option value.

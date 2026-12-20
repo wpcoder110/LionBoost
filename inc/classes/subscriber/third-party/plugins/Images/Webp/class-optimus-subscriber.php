@@ -7,7 +7,6 @@ use LionBoost\Event_Management\Subscriber_Interface;
  * Subscriber for the WebP support with Optimus.
  *
  * @since  3.4
- * @author Grégory Viguier
  */
 class Optimus_Subscriber implements Webp_Interface, Subscriber_Interface {
 
@@ -16,7 +15,6 @@ class Optimus_Subscriber implements Webp_Interface, Subscriber_Interface {
 	 *
 	 * @var    string
 	 * @access private
-	 * @author Grégory Viguier
 	 */
 	private $plugin_basename;
 
@@ -25,7 +23,6 @@ class Optimus_Subscriber implements Webp_Interface, Subscriber_Interface {
 	 *
 	 * @since  3.4
 	 * @access public
-	 * @author Grégory Viguier
 	 *
 	 * @return array
 	 */
@@ -48,7 +45,6 @@ class Optimus_Subscriber implements Webp_Interface, Subscriber_Interface {
 	 *
 	 * @since  3.4
 	 * @access public
-	 * @author Grégory Viguier
 	 *
 	 * @param  array $webp_plugins An array of Webp_Interface objects.
 	 * @return array
@@ -67,7 +63,6 @@ class Optimus_Subscriber implements Webp_Interface, Subscriber_Interface {
 	 *
 	 * @since  3.4
 	 * @access public
-	 * @author Grégory Viguier
 	 *
 	 * @return string
 	 */
@@ -80,7 +75,6 @@ class Optimus_Subscriber implements Webp_Interface, Subscriber_Interface {
 	 *
 	 * @since  3.4
 	 * @access public
-	 * @author Grégory Viguier
 	 *
 	 * @return string
 	 */
@@ -93,7 +87,6 @@ class Optimus_Subscriber implements Webp_Interface, Subscriber_Interface {
 	 *
 	 * @since  3.4
 	 * @access public
-	 * @author Grégory Viguier
 	 *
 	 * @return bool
 	 */
@@ -112,7 +105,6 @@ class Optimus_Subscriber implements Webp_Interface, Subscriber_Interface {
 	 *
 	 * @since  3.4
 	 * @access public
-	 * @author Grégory Viguier
 	 *
 	 * @return bool
 	 */
@@ -125,7 +117,6 @@ class Optimus_Subscriber implements Webp_Interface, Subscriber_Interface {
 	 *
 	 * @since  3.4
 	 * @access public
-	 * @author Grégory Viguier
 	 *
 	 * @return bool
 	 */
@@ -138,7 +129,6 @@ class Optimus_Subscriber implements Webp_Interface, Subscriber_Interface {
 	 *
 	 * @since  3.4
 	 * @access public
-	 * @author Grégory Viguier
 	 *
 	 * @return bool
 	 */

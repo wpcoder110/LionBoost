@@ -66,34 +66,12 @@ class Optimization {
 	 * @return int Number of items for this type
 	 */
 	public function count_cleanup_items( $type ) {
-		global $wpdb;
-
-		$count = 0;
-
-		switch ( $type ) {
-			case 'database_revisions':
-				$count = $wpdb->get_var( "SELECT COUNT(ID) FROM $wpdb->posts WHERE post_type = 'revision'" );
-				break;
-			case 'database_auto_drafts':
-				$count = $wpdb->get_var( "SELECT COUNT(ID) FROM $wpdb->posts WHERE post_status = 'auto-draft'" );
-				break;
-			case 'database_trashed_posts':
-				$count = $wpdb->get_var( "SELECT COUNT(ID) FROM $wpdb->posts WHERE post_status = 'trash'" );
-				break;
-			case 'database_spam_comments':
-				$count = $wpdb->get_var( "SELECT COUNT(comment_ID) FROM $wpdb->comments WHERE comment_approved = 'spam'" );
-				break;
-			case 'database_trashed_comments':
-				$count = $wpdb->get_var( "SELECT COUNT(comment_ID) FROM $wpdb->comments WHERE (comment_approved = 'trash' OR comment_approved = 'post-trashed')" );
-				break;
-			case 'database_all_transients':
-				$count = ExpiredTransients::count();
-				break;
-			case 'database_optimize_tables':
-				$count = $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(table_name) FROM information_schema.tables WHERE table_schema = %s and Engine <> 'InnoDB' and data_free > 0", DB_NAME ) );
-				break;
+		if ( 'database_all_transients' === $type ) {
+			return ExpiredTransients::count();
 		}
-
-		return $count;
+		if ( 'database_optimize_tables' === $type ) {
+			return count( CleanupTargets::tables() );
+		}
+		return (int) CleanupTargets::find( $type, true );
 	}
 }

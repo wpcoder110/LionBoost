@@ -52,79 +52,38 @@ class OptimizationProcess extends LionBoost_WP_Background_Process {
 	protected function task( $item ) {
 		global $wpdb;
 
-		switch ( $item ) {
-			case 'database_revisions':
-				$query = $wpdb->get_col( "SELECT ID FROM $wpdb->posts WHERE post_type = 'revision'" );
-				if ( $query ) {
-					$number = 0;
-					foreach ( $query as $id ) {
-						$number += wp_delete_post_revision( intval( $id ) ) instanceof \WP_Post ? 1 : 0;
-					}
-
-					$this->count[ $item ] = $number;
+		$number = 0;
+		if ( 'database_all_transients' === $item ) {
+			$number = ExpiredTransients::clean();
+		} elseif ( 'database_optimize_tables' === $item ) {
+			// OPTIMIZE changes the table immediately and has no core API or cacheable result.
+			foreach ( CleanupTargets::tables( true ) as $table ) {
+				$number += (int) ( false !== $wpdb->query( $wpdb->prepare( 'OPTIMIZE TABLE %i', $table ) ) );
+			}
+			wp_cache_delete( 'optimizable_tables', 'lionboost' );
+		} elseif ( is_string( $item ) ) {
+			foreach ( CleanupTargets::find( $item ) as $id ) {
+				$id = (int) $id;
+				if ( ! CleanupTargets::matches( $item, $id ) ) {
+					continue;
 				}
-				break;
-			case 'database_auto_drafts':
-				$query = $wpdb->get_col( "SELECT ID FROM $wpdb->posts WHERE post_status = 'auto-draft'" );
-				if ( $query ) {
-					$number = 0;
-					foreach ( $query as $id ) {
-						$number += wp_delete_post( intval( $id ), true ) instanceof \WP_Post ? 1 : 0;
-					}
-
-					$this->count[ $item ] = $number;
+				switch ( $item ) {
+					case 'database_revisions':
+						$number += (int) ( wp_delete_post_revision( $id ) instanceof \WP_Post );
+						break;
+					case 'database_auto_drafts':
+					case 'database_trashed_posts':
+						$number += (int) ( wp_delete_post( $id, true ) instanceof \WP_Post );
+						break;
+					case 'database_spam_comments':
+					case 'database_trashed_comments':
+						$number += (int) wp_delete_comment( $id, true );
+						break;
 				}
-				break;
-			case 'database_trashed_posts':
-				$query = $wpdb->get_col( "SELECT ID FROM $wpdb->posts WHERE post_status = 'trash'" );
-				if ( $query ) {
-					$number = 0;
-					foreach ( $query as $id ) {
-						$number += wp_delete_post( $id, true ) instanceof \WP_Post ? 1 : 0;
-					}
-
-					$this->count[ $item ] = $number;
-				}
-				break;
-			case 'database_spam_comments':
-				$query = $wpdb->get_col( "SELECT comment_ID FROM $wpdb->comments WHERE comment_approved = 'spam'" );
-				if ( $query ) {
-					$number = 0;
-					foreach ( $query as $id ) {
-						$number += (int) wp_delete_comment( intval( $id ), true );
-					}
-
-					$this->count[ $item ] = $number;
-				}
-				break;
-			case 'database_trashed_comments':
-				$query = $wpdb->get_col( "SELECT comment_ID FROM $wpdb->comments WHERE (comment_approved = 'trash' OR comment_approved = 'post-trashed')" );
-				if ( $query ) {
-					$number = 0;
-					foreach ( $query as $id ) {
-						$number += (int) wp_delete_comment( intval( $id ), true );
-					}
-
-					$this->count[ $item ] = $number;
-				}
-				break;
-			case 'database_all_transients':
-				$number = ExpiredTransients::clean();
-				if ( $number ) {
-					$this->count[ $item ] = $number;
-				}
-				break;
-			case 'database_optimize_tables':
-				$query = $wpdb->get_results( $wpdb->prepare( "SELECT table_name AS table_name, data_free AS data_free FROM information_schema.tables WHERE table_schema = %s and Engine <> 'InnoDB' and data_free > 0", DB_NAME ) );
-				if ( $query ) {
-					$number = 0;
-					foreach ( $query as $table ) {
-						$number += (int) $wpdb->query( $wpdb->prepare( 'OPTIMIZE TABLE %i', $table->table_name ) );
-					}
-
-					$this->count[ $item ] = $number;
-				}
-				break;
+			}
+		}
+		if ( $number ) {
+			$this->count[ $item ] = $number;
 		}
 
 		return false;

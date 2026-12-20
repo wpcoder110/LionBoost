@@ -34,6 +34,7 @@ class TestDisableCacheOnNotValidUrl extends TestCase {
 	 * @dataProvider configTestData
 	 */
 	public function testShouldReturnExpected( $config, $can_cache ) {
+		\Brain\Monkey\Functions\when( 'esc_url_raw' )->returnArg();
 		Functions\expect( 'is_singular' )->once()->andReturn( ! empty( $config['is_singular'] ) );
 		Functions\when( 'get_queried_object_id' )->justReturn( $config['current_post_id'] ?? 0 );
 

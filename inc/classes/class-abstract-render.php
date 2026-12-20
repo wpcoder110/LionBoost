@@ -7,14 +7,12 @@ use LionBoost\Interfaces\Render_Interface;
  * Handle rendering of HTML content created by LionBoost.
  *
  * @since 3.0
- * @author Remy Perona
  */
 abstract class Abstract_Render implements Render_Interface {
 	/**
 	 * Path to the templates
 	 *
 	 * @since 3.0
-	 * @author Remy Perona
 	 *
 	 * @var string
 	 */
@@ -24,7 +22,6 @@ abstract class Abstract_Render implements Render_Interface {
 	 * Constructor
 	 *
 	 * @since 3.0
-	 * @author Remy Perona
 	 *
 	 * @param string $template_path Path to the templates.
 	 */
@@ -36,30 +33,50 @@ abstract class Abstract_Render implements Render_Interface {
 	 * Renders the given template if it's readable.
 	 *
 	 * @since 3.0
-	 * @author Remy Perona
 	 *
 	 * @param string $template Template slug.
 	 * @param array  $data     Data to pass to the template.
 	 */
 	public function generate( $template, $data = [] ) {
-		$template_path = $this->get_template_path( $template );
+		ob_start();
+		$this->display_template( $template, $data );
+		return trim( ob_get_clean() );
+	}
 
-		if ( ! lionboost_direct_filesystem()->is_readable( $template_path ) ) {
+	/** Include only local PHP views. Each field is escaped in its own output context. */
+	public function display_template( $template, $data = [] ) {
+		if ( ! is_string( $template ) || ! preg_match( '#^[a-zA-Z0-9_-]+(?:/[a-zA-Z0-9_-]+)*$#D', $template ) ) {
 			return;
 		}
+		$template_path = $this->get_template_path( $template );
+		if ( lionboost_direct_filesystem()->is_readable( $template_path ) ) {
+			include $template_path;
+		}
+	}
 
-		ob_start();
-
-		include $template_path;
-
-		return trim( ob_get_clean() );
+	/** Print only supported HTML attributes, with values escaped at the point of use. */
+	public function print_attributes( $attributes ) {
+		if ( ! is_array( $attributes ) ) {
+			return;
+		}
+		foreach ( $attributes as $name => $value ) {
+			if ( ! is_scalar( $value ) || false === $value || ! preg_match( '/^(?:class|title|role|name|value|type|target|rel|placeholder|autocomplete|min|max|step|maxlength|tabindex|disabled|readonly|required|multiple|hidden|(?:aria|data)-[a-z0-9_-]+)$/D', $name ) ) {
+				continue;
+			}
+			if ( in_array( $name, [ 'disabled', 'readonly', 'required', 'multiple', 'hidden' ], true ) ) {
+				if ( $value ) {
+					echo ' ' . esc_attr( $name );
+				}
+				continue;
+			}
+			printf( ' %s="%s"', esc_attr( $name ), esc_attr( $value ) );
+		}
 	}
 
 	/**
 	 * Returns the path a specific template.
 	 *
 	 * @since 3.0
-	 * @author Remy Perona
 	 *
 	 * @param string $path Relative path to the template.
 	 * @return string
@@ -72,7 +89,6 @@ abstract class Abstract_Render implements Render_Interface {
 	 * Displays the button template.
 	 *
 	 * @since 3.0
-	 * @author Remy Perona
 	 *
 	 * @param string $type   Type of button (can be button or link).
 	 * @param string $action Action to be performed.
@@ -85,7 +101,7 @@ abstract class Abstract_Render implements Render_Interface {
 			'action'     => '',
 			'url'        => '',
 			'parameter'  => '',
-			'attributes' => '',
+			'attributes' => [],
 			'tooltip'    => '',
 			'icon'       => [
 				'data'   => '',
@@ -96,23 +112,9 @@ abstract class Abstract_Render implements Render_Interface {
 		$args         = wp_parse_args( $args, $default );
 		$args['icon'] = wp_parse_args( $args['icon'], $default['icon'] );
 
-		if ( ! empty( $args['attributes'] ) ) {
-			$attributes = '';
-			foreach ( $args['attributes'] as $key => $value ) {
-				if ( true === $value ) {
-					$attributes .= ' ' . sanitize_key( $key );
-					continue;
-				}
-
-				$attributes .= ' ' . sanitize_key( $key ) . '="' . esc_attr( $value ) . '"';
-			}
-
-			$args['attributes'] = $attributes;
-		}
-
 		if ( 'link' !== $type ) {
 			$args['action'] = $action;
-			echo $this->generate( 'buttons/button', $args ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view.
+			$this->display_template( 'buttons/button', $args );
 			return;
 		}
 
@@ -158,7 +160,7 @@ abstract class Abstract_Render implements Render_Interface {
 				break;
 		}
 
-		echo $this->generate( 'buttons/link', $args ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view.
+		$this->display_template( 'buttons/link', $args );
 	}
 
 	/**
@@ -169,7 +171,7 @@ abstract class Abstract_Render implements Render_Interface {
 	 * @param string $part Partial template name.
 	 */
 	public function render_part( $part ) {
-		echo $this->generate( 'partials/' . $part ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view.
+		$this->display_template( 'partials/' . $part );
 	}
 
 	/**
@@ -184,12 +186,10 @@ abstract class Abstract_Render implements Render_Interface {
 	 * @return void|string Returns the template string if $return_template is true, otherwise echoes the template.
 	 */
 	public function render_parts_with_data( string $part, $data, $return_template = false ) {
-		$template = $this->generate( 'partials/' . $part, $data );
-
 		if ( $return_template ) {
-			return $template;
+			return $this->generate( 'partials/' . $part, $data );
 		}
 
-		echo $template; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view.
+		$this->display_template( 'partials/' . $part, $data );
 	}
 }

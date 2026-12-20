@@ -20,9 +20,9 @@ class Test_IsSmushLazyloadActive extends SmushSubscriberTestCase {
 	}
 
 	/**
-	 * @dataProvider addDataProviderThatShouldNotDisableWPRocketLazyLoad
+	 * @dataProvider addDataProviderThatShouldNotDisableLionBoostLazyLoad
 	 */
-	public function testShouldNotDisableWPRocketLazyLoad( $lazyload_enabled, array $lazyload_formats ) {
+	public function testShouldNotDisableLionBoostLazyLoad( $lazyload_enabled, array $lazyload_formats ) {
 		$subscriber = new Smush( Mockery::mock( Options::class ), Mockery::mock( Options_Data::class ) );
 
 		$this->mock_is_smush_lazyload_enabled( $lazyload_enabled, $lazyload_formats );
@@ -31,9 +31,9 @@ class Test_IsSmushLazyloadActive extends SmushSubscriberTestCase {
 	}
 
 	/**
-	 * @dataProvider addDataProviderThatShouldDisableWPRocketLazyLoad
+	 * @dataProvider addDataProviderThatShouldDisableLionBoostLazyLoad
 	 */
-	public function testShouldDisableWPRocketLazyLoadWhenAtLeastOneImageFormat( $lazyload_enabled, array $lazyload_formats ) {
+	public function testShouldDisableLionBoostLazyLoadWhenAtLeastOneImageFormat( $lazyload_enabled, array $lazyload_formats ) {
 
 		$subscriber = new Smush( Mockery::mock( Options::class ), Mockery::mock( Options_Data::class ) );
 
@@ -42,11 +42,11 @@ class Test_IsSmushLazyloadActive extends SmushSubscriberTestCase {
 		$this->assertContains( 'Smush', $subscriber->is_smush_lazyload_active( [] ) );
 	}
 
-	public function addDataProviderThatShouldNotDisableWPRocketLazyLoad() {
+	public function addDataProviderThatShouldNotDisableLionBoostLazyLoad() {
 		return $this->getTestData( __DIR__, 'isSmushLazyloadActiveNotDisable' );
 	}
 
-	public function addDataProviderThatShouldDisableWPRocketLazyLoad() {
+	public function addDataProviderThatShouldDisableLionBoostLazyLoad() {
 		return $this->getTestData( __DIR__, 'isSmushLazyloadActiveDisable' );
 	}
 }

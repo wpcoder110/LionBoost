@@ -6,7 +6,6 @@ trait Config_Updater {
 	 * Update htaccess and LionBoost config file if the option was modified.
 	 *
 	 * @since 3.1
-	 * @author Remy Perona
 	 *
 	 * @param string $old_value Option's previous value.
 	 * @param string $value     Option's new value.
@@ -23,7 +22,6 @@ trait Config_Updater {
 	 * Sets the htaccess update request
 	 *
 	 * @since 3.1
-	 * @author Remy Perona
 	 *
 	 * @return void
 	 */
@@ -35,7 +33,6 @@ trait Config_Updater {
 	 * Sets LionBoost config file update request
 	 *
 	 * @since 3.1
-	 * @author Remy Perona
 	 *
 	 * @return void
 	 */
@@ -47,7 +44,6 @@ trait Config_Updater {
 	 * Performs the files update if requested
 	 *
 	 * @since 3.1
-	 * @author Remy Perona
 	 *
 	 * @return void
 	 */

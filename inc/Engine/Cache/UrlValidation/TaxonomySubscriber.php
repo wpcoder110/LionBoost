@@ -47,7 +47,7 @@ class TaxonomySubscriber extends AbstractUrlValidation implements Subscriber_Int
 		$term_link = urldecode( untrailingslashit( $term_link ) );
 
 		if ( urldecode( untrailingslashit( $current_link ) ) !== $term_link && ! empty( $_SERVER['REQUEST_URI'] ) ) {
-			$current_link = home_url( add_query_arg( [], wp_unslash( $_SERVER['REQUEST_URI'] ) ) );// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+			$current_link = home_url( add_query_arg( [], esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) ) );
 		}
 
 		return urldecode( untrailingslashit( $current_link ) ) !== $term_link;

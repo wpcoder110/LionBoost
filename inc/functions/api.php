@@ -80,7 +80,6 @@ function get_lionboost_cdn_cnames( $zone = 'all' ) { // phpcs:ignore WordPress.N
  * Check if the current URL is for a live site (not local, not staging).
  *
  * @since 3.5
- * @author Remy Perona
  *
  * @return bool True if live, false otherwise.
  */

@@ -59,7 +59,6 @@ class WPGeotargeting implements Subscriber_Interface {
 	/**
 	 * Add cookies when we activate any goetargetingWP plugin.
 	 *
-	 * @author Damian Logghe
 	 */
 	public function activate_geotargetingwp() {
 		add_filter( 'lionboost_htaccess_mod_rewrite', [ $this, 'return_false' ], 72 );
@@ -76,7 +75,6 @@ class WPGeotargeting implements Subscriber_Interface {
 	/**
 	 * Remove cookies when we deactivate the plugin.
 	 *
-	 * @author Damian Logghe
 	 */
 	public function deactivate_geotargetingwp() {
 		// add into db a record saying we deactivated one of the family plugins.
@@ -95,7 +93,6 @@ class WPGeotargeting implements Subscriber_Interface {
 	/**
 	 * Let users modify cache level by default set to country.
 	 *
-	 * @author Damian Logghe
 	 *
 	 * @param array $cookies An array of cookies.
 	 * @return array Updated array of cookies

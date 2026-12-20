@@ -5,7 +5,6 @@ namespace LionBoost\Admin;
  * Manages the data inside an option.
  *
  * @since 3.0
- * @author Remy Perona
  */
 class Options_Data {
 	/**
@@ -28,7 +27,6 @@ class Options_Data {
 	 * Checks if the provided key exists in the option data array.
 	 *
 	 * @since 3.0
-	 * @author Remy Perona
 	 *
 	 * @param string $key key name.
 	 * @return boolean true if it exists, false otherwise
@@ -41,7 +39,6 @@ class Options_Data {
 	 * Gets the value associated with a specific key.
 	 *
 	 * @since 3.0
-	 * @author Remy Perona
 	 *
 	 * @param string $key key name.
 	 * @param mixed  $default default value to return if key doesn't exist.
@@ -79,7 +76,6 @@ class Options_Data {
 	 * Sets the value associated with a specific key.
 	 *
 	 * @since 3.0
-	 * @author Remy Perona
 	 *
 	 * @param string $key key name.
 	 * @param mixed  $value to set.
@@ -93,7 +89,6 @@ class Options_Data {
 	 * Sets multiple values.
 	 *
 	 * @since 3.0
-	 * @author Remy Perona
 	 *
 	 * @param array $options An array of key/value pairs to set.
 	 * @return void
@@ -108,7 +103,6 @@ class Options_Data {
 	 * Gets the option array.
 	 *
 	 * @since 3.0
-	 * @author Remy Perona
 	 *
 	 * @return array
 	 */

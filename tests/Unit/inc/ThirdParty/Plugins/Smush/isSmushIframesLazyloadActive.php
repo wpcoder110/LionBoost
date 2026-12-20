@@ -19,7 +19,7 @@ class Test_IsSmushIframesLazyloadActive extends SmushSubscriberTestCase {
 		Functions\stubTranslationFunctions();
 	}
 
-	public function testShouldNotDisableWPRocketLazyLoad() {
+	public function testShouldNotDisableLionBoostLazyLoad() {
 		$subscriber = new Smush( Mockery::mock( Options::class ), Mockery::mock( Options_Data::class ) );
 
 		// Disabled.
@@ -60,7 +60,7 @@ class Test_IsSmushIframesLazyloadActive extends SmushSubscriberTestCase {
 		$this->assertEmpty( $subscriber->is_smush_iframes_lazyload_active( [] ) );
 	}
 
-	public function testShouldDisableWPRocketLazyLoadWhenIframeFormat() {
+	public function testShouldDisableLionBoostLazyLoadWhenIframeFormat() {
 
 		$subscriber = new Smush( Mockery::mock( Options::class ), Mockery::mock( Options_Data::class ) );
 

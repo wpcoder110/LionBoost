@@ -8,7 +8,6 @@ use LionBoost\Logger\Logger;
  * Detect and report when <html>, wp_footer() and <body> tags are missing.
  *
  * @since  3.4.2
- * @author Soponar Cristina
  */
 class Detect_Missing_Tags_Subscriber implements Subscriber_Interface {
 
@@ -16,7 +15,6 @@ class Detect_Missing_Tags_Subscriber implements Subscriber_Interface {
 	 * Return an array of events that this subscriber wants to listen to.
 	 *
 	 * @since  3.4.2
-	 * @author Soponar Cristina
 	 *
 	 * @return array
 	 */
@@ -32,7 +30,6 @@ class Detect_Missing_Tags_Subscriber implements Subscriber_Interface {
 	 * Check if there is a missing </html> or </body> tag
 	 *
 	 * @since  3.4.2
-	 * @author Soponar Cristina
 	 *
 	 * @param string $html HTML content.
 	 */
@@ -46,7 +43,7 @@ class Detect_Missing_Tags_Subscriber implements Subscriber_Interface {
 			return;
 		}
 		// If content type is not HTML do not report missing tags.
-		if ( empty( $_SERVER['content_type'] ) || false === strpos( wp_unslash( $_SERVER['content_type'] ), 'text/html' ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		if ( empty( $_SERVER['content_type'] ) || false === strpos( sanitize_text_field( wp_unslash( $_SERVER['content_type'] ) ), 'text/html' ) ) {
 			return;
 		}
 		// If the content does not contain HTML Doctype, do not report missing tags.
@@ -122,7 +119,6 @@ class Detect_Missing_Tags_Subscriber implements Subscriber_Interface {
 	 * This notice is displayed if there is a missing required tag or function: </html>, </body> or wp_footer()
 	 *
 	 * @since  3.4.2
-	 * @author Soponar Cristina
 	 */
 	public function lionboost_notice_missing_tags() {
 		$screen = get_current_screen();
@@ -174,7 +170,6 @@ class Detect_Missing_Tags_Subscriber implements Subscriber_Interface {
 	 * Get the request URI.
 	 *
 	 * @since  3.4.2
-	 * @author Soponar Cristina
 	 *
 	 * @return string
 	 */
@@ -187,14 +182,13 @@ class Detect_Missing_Tags_Subscriber implements Subscriber_Interface {
 			return '';
 		}
 
-		return '/' . esc_html( ltrim( wp_unslash( $_SERVER['REQUEST_URI'] ), '/' ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		return '/' . esc_html( ltrim( esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ), '/' ) );
 	}
 
 	/**
 	 * Deletes the transient storing the missing tags when updating the plugin
 	 *
 	 * @since  3.4.2.2
-	 * @author Soponar Cristina
 	 */
 	public function delete_transient_after_upgrade() {
 		delete_transient( 'lionboost_notice_missing_tags' );

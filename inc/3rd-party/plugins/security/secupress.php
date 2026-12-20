@@ -8,7 +8,6 @@ add_action( 'update_option_secupress_users-login_settings', 'lionboost_after_upd
  * Add SecuPress move login pages to cache exclusion
  *
  * @since 2.9
- * @author Remy Perona
  *
  * @param array $urls URLs to exclude from cache.
  * @param bool  $show_safe_content show sensitive uris.
@@ -39,7 +38,6 @@ add_filter( 'lionboost_cache_reject_uri', 'lionboost_exclude_secupress_move_logi
  * Add SecuPress move login pages to cache exclusion when activating the plugin
  *
  * @since 2.9
- * @author Remy Perona
  */
 function lionboost_maybe_activate_secupress() {
 	if ( function_exists( 'secupress_move_login_get_slugs' ) ) {
@@ -52,7 +50,6 @@ add_action( 'secupress.plugins.activation', 'lionboost_maybe_activate_secupress'
  * Add SecuPress move login pages to cache exclusion when activating the move login module
  *
  * @since 2.9
- * @author Remy Perona
  */
 function lionboost_activate_secupress() {
 	add_filter( 'lionboost_cache_reject_uri', 'lionboost_exclude_secupress_move_login', 2, 2 );
@@ -69,7 +66,6 @@ add_action( 'secupress.plugin.move_login.activate', 'lionboost_activate_secupres
  * Remove SecuPress move login pages from cache exclusion when deactivating the plugin
  *
  * @since 2.9
- * @author Remy Perona
  */
 function lionboost_maybe_deactivate_secupress() {
 	if ( function_exists( 'secupress_move_login_get_slugs' ) ) {
@@ -82,7 +78,6 @@ add_action( 'secupress.deactivation', 'lionboost_maybe_deactivate_secupress', 10
  * Remove SecuPress move login pages from cache exclusion when deactivating the move login module
  *
  * @since 2.9
- * @author Remy Perona
  */
 function lionboost_deactivate_secupress() {
 	remove_filter( 'lionboost_cache_reject_uri', 'lionboost_exclude_secupress_move_login' );

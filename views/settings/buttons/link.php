@@ -24,13 +24,13 @@ defined( 'ABSPATH' ) || exit;
 
 $data['url'] = ! empty( $data['url'] ) ? esc_url( $data['url'] ) : 'javascript:void(0);'; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 ?>
-<a href="<?php echo $data['url']; ?>" <?php echo $data['attributes']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $data['attributes'] escaped with sanitize_key & esc_attr ?>>
+<a href="<?php echo esc_url( $data['url'] ); ?>" <?php $this->print_attributes( $data['attributes'] ?? [] ); ?>>
 	
 	<?php
 	// Icon before or after the label, depending on $data['icon']['before'].
 	$lionboost_icon = ! empty( $data['icon']['data'] ) ? $data['icon']['data'] : '';
 
-	echo $data['icon']['before'] ? $lionboost_icon . $data['label'] : $data['label'] . $lionboost_icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view.
+	echo wp_kses_post( $data['icon']['before'] ? $lionboost_icon . $data['label'] : $data['label'] . $lionboost_icon );
 
 	if ( ! empty( $data['tooltip'] ) ) :
 		?>

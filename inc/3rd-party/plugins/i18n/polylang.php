@@ -42,7 +42,6 @@ endif;
  * @param array $cookies Array with mandatory cookies.
  * @return (array) Array of mandatory cookies with the Polylang cookie appended
  *
- * @author Arun Basil Lal
  * @since 3.0.5
  */
 function lionboost_add_polylang_mandatory_cookie( $cookies ) {
@@ -115,7 +114,6 @@ function lionboost_add_polylang_dynamic_cookie( $cookies ) {
  * Add mandatory cookie only if the Polylang module 'Detect browser language' is active.
  * Purge the homepage, and the whole domain where the language enters the file name.
  *
- * @author Arun Basil Lal
  * @since 3.0.5
  */
 function lionboost_activate_polylang() {
@@ -157,7 +155,6 @@ add_action( 'activate_polylang/polylang.php', 'lionboost_activate_polylang', 11 
  *
  * Purge the whole domain where the language was part of the file name.
  *
- * @author Arun Basil Lal
  * @since 3.0.5
  */
 function lionboost_deactivate_polylang() {
@@ -189,7 +186,6 @@ add_action( 'deactivate_polylang/polylang.php', 'lionboost_deactivate_polylang',
  * @param array $old_value Array containing the Polylang settings being replaced.
  * @return array
  *
- * @author Arun Basil Lal
  * @since 3.0.5
  */
 function lionboost_detect_browser_language_status_change( $value, $old_value = [] ) {
