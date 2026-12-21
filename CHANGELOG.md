@@ -2,6 +2,11 @@
 
 All notable changes to LionBoost are listed here.
 
+## 0.2.2
+
+* Process expired transients in batches of 200 and recheck expiration before removal.
+* Skip MySQL table maintenance on SQLite and verify database status before reporting success.
+
 ## 0.2.1
 
 - Validate request headers, import paths and performance data.

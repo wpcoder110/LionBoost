@@ -4,7 +4,7 @@ Tags: cache, performance, minify, lazy load, page speed
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.2.1
+Stable tag: 0.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -96,6 +96,11 @@ Use only one page cache at a time. Two plugins can overwrite the same cache file
 Turn the last option you changed back off and clear the cache. Delay JavaScript and Combine JavaScript are the options most likely to need exclusions for some themes and plugins.
 
 == Changelog ==
+
+= 0.2.2 =
+
+* Process expired transients in batches of 200 and recheck expiration before removal.
+* Skip MySQL table maintenance on SQLite and verify database status before reporting success.
 
 = 0.2.1 =
 * Validate request data and improve output escaping for settings, notices and editor controls.

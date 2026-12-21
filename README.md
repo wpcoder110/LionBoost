@@ -80,4 +80,4 @@ Report bugs in [GitHub issues](https://github.com/wpcoder110/LionBoost/issues). 
 
 GPLv2 or later. See [LICENSE](LICENSE) and [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md).
 
-Copyright 2013-2026 WP Media. Copyright 2026 RedLionsTech.
+LionBoost is maintained by RedLionsTech. See the linked notices for original authors and copyright holders.

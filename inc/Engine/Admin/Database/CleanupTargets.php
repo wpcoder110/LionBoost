@@ -63,6 +63,10 @@ final class CleanupTargets {
 	/** WordPress has no API for engine metadata. Limit maintenance to this site's core tables. */
 	public static function tables( bool $refresh = false ): array {
 		global $wpdb;
+		if ( defined( 'DB_ENGINE' ) && 'sqlite' === DB_ENGINE ) {
+			return [];
+		}
+
 		$key    = 'optimizable_tables';
 		$cached = wp_cache_get( $key, 'lionboost' );
 		if ( ! $refresh && is_array( $cached ) ) {
@@ -70,6 +74,7 @@ final class CleanupTargets {
 		}
 
 		$allowed = $wpdb->tables( is_multisite() ? 'blog' : 'all' );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- The WordPress table list lacks storage engine and free-space information.
 		$names   = $wpdb->get_col(
 			$wpdb->prepare(
 				"SELECT TABLE_NAME FROM information_schema.tables WHERE TABLE_SCHEMA = %s AND TABLE_NAME LIKE %s AND ENGINE <> 'InnoDB' AND DATA_FREE > 0",
@@ -77,6 +82,9 @@ final class CleanupTargets {
 				$wpdb->esc_like( $wpdb->prefix ) . '%'
 			)
 		);
+		if ( $wpdb->last_error ) {
+			return [];
+		}
 		$tables = array_values( array_intersect( $allowed, $names ) );
 		wp_cache_set( $key, $tables, 'lionboost', MINUTE_IN_SECONDS );
 		return $tables;
