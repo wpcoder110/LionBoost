@@ -1,0 +1,64 @@
+name: Publish LionBoost 0.2.1
+on:
+  push:
+    branches: [release/lionboost-0.2.1]
+permissions:
+  contents: write
+jobs:
+  package:
+    if: github.repository == 'wpcoder110/LionBoost'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 510094fc39d88871e483eeee56f81839ba1ebab5
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '7.4'
+          tools: composer:v2
+          extensions: zip, fileinfo
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Build and verify both editions
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "510094fc39d88871e483eeee56f81839ba1ebab5"
+          grep -Fq 'Version: 0.2.1' lionboost.php
+          grep -Fxq 'Stable tag: 0.2.1' readme.txt
+          npm ci
+          npm run build:js
+          npm run build:css
+          bin/build-release.sh github
+          bin/build-release.sh wporg
+          for f in build/lionboost.zip build/lionboost-wporg.zip; do
+            unzip -tq "$f"
+            unzip -p "$f" lionboost/vendor/composer/autoload_real.php >/dev/null
+            unzip -p "$f" lionboost/inc/Engine/Admin/Database/CleanupTargets.php >/dev/null
+            unzip -p "$f" lionboost/inc/Engine/Common/PerformanceHints/BeaconResults.php >/dev/null
+            unzip -p "$f" lionboost/licenses/THIRD-PARTY-LICENSES.md >/dev/null
+          done
+          unzip -p build/lionboost.zip lionboost/inc/Engine/GitHubUpdater/Updater.php >/dev/null
+          unzip -p build/lionboost-wporg.zip lionboost/lionboost.php | grep 'LIONBOOST_WPORG_BUILD'
+          sha256sum build/lionboost*.zip
+      - name: Publish the tagged release with both ZIPs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: wpcoder110/LionBoost
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/wpcoder110/LionBoost/commits/main --jq .sha)" = "510094fc39d88871e483eeee56f81839ba1ebab5"
+          cat > "$RUNNER_TEMP/notes.md" <<'EOF'
+          Install **lionboost.zip** for GitHub updates. The **lionboost-wporg.zip** edition uses WordPress.org updates and omits the GitHub updater.
+
+          ### Changes
+          - Improved input validation for imports, headers and performance data.
+          - Escaped output in settings, editor controls and notices.
+          - Added safeguards for restored posts and comments during cleanup and limited table optimization to core tables for the current site.
+          - Updated LionBoost translations and cache conflict notices.
+
+          Use one page cache at a time. Back up the site before running database cleanup.
+          EOF
+          gh release create v0.2.1 build/lionboost.zip build/lionboost-wporg.zip --target 510094fc39d88871e483eeee56f81839ba1ebab5 --title 'LionBoost 0.2.1' --notes-file "$RUNNER_TEMP/notes.md" --latest
