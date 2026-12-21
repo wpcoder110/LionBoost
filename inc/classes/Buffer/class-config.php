@@ -5,7 +5,6 @@ namespace LionBoost\Buffer;
  * Configuration class for LionBoost cache
  *
  * @since 3.3
- * @author Remy Perona
  */
 class Config {
 	use \LionBoost\Traits\Memoize;
@@ -16,7 +15,6 @@ class Config {
 	 * @var    string
 	 * @since  3.3
 	 * @access private
-	 * @author Grégory Viguier
 	 */
 	private static $config_dir_path;
 
@@ -26,7 +24,6 @@ class Config {
 	 * @var    array
 	 * @since  3.3
 	 * @access private
-	 * @author Grégory Viguier
 	 */
 	private static $server;
 
@@ -59,7 +56,6 @@ class Config {
 	 *
 	 * @since  3.3
 	 * @access public
-	 * @author Grégory Viguier
 	 *
 	 * @param  string $entry_name Name of the entry.
 	 * @param  mixed  $default    Value to return if the entry is not set.
@@ -78,7 +74,6 @@ class Config {
 	 *
 	 * @since  3.3
 	 * @access public
-	 * @author Grégory Viguier
 	 *
 	 * @return array
 	 */
@@ -91,7 +86,6 @@ class Config {
 	 *
 	 * @since  3.3
 	 * @access public
-	 * @author Grégory Viguier
 	 *
 	 * @param  string $config_name Name of a specific config/option.
 	 * @return mixed
@@ -106,7 +100,6 @@ class Config {
 	 *
 	 * @since  3.3
 	 * @access public
-	 * @author Grégory Viguier
 	 *
 	 * @return array|bool An array containing the configuration. False on failure.
 	 */
@@ -160,7 +153,6 @@ class Config {
 	 *
 	 * @since  3.3
 	 * @access public
-	 * @author Grégory Viguier
 	 *
 	 * @return string
 	 */
@@ -181,7 +173,6 @@ class Config {
 	 *
 	 * @since  3.3
 	 * @access protected
-	 * @author Grégory Viguier
 	 *
 	 * @return string|bool The path to the file. False if no file is found.
 	 */
@@ -273,7 +264,6 @@ class Config {
 	 *
 	 * @since  3.3
 	 * @access protected
-	 * @author Grégory Viguier
 	 *
 	 * @return string
 	 */
@@ -293,7 +283,6 @@ class Config {
 	 *
 	 * @since  3.3
 	 * @access protected
-	 * @author Grégory Viguier
 	 *
 	 * @return string
 	 */

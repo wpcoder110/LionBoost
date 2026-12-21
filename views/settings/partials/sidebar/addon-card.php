@@ -83,15 +83,10 @@ $lionboost_card_image = wp_parse_args(
 	<?php endif; ?>
 	<?php
 	$lionboost_card_button_class = trim( 'lb-button lb-addonCard-button ' . $lionboost_card['button_class'] );
-	$lionboost_card_button_attrs = '';
-
-	foreach ( (array) $lionboost_card['button_attributes'] as $lionboost_card_attr => $lionboost_card_value ) {
-		$lionboost_card_button_attrs .= ' ' . esc_attr( (string) $lionboost_card_attr ) . '="' . esc_attr( (string) $lionboost_card_value ) . '"';
-	}
 	?>
 	<?php if ( ! empty( $lionboost_card['button_url'] ) ) : ?>
 		<a class="<?php echo esc_attr( $lionboost_card_button_class ); ?>" href="<?php echo esc_url( $lionboost_card['button_url'] ); ?>"<?php echo $lionboost_card['is_external'] ? ' target="_blank" rel="noopener noreferrer"' : ''; ?>><?php echo esc_html( $lionboost_card['button_label'] ); ?></a>
 	<?php elseif ( ! empty( $lionboost_card['button_class'] ) || ! empty( $lionboost_card['button_attributes'] ) ) : ?>
-		<button type="button" class="<?php echo esc_attr( $lionboost_card_button_class ); ?>"<?php echo $lionboost_card_button_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped when built above. ?>><?php echo esc_html( $lionboost_card['button_label'] ); ?></button>
+		<button type="button" class="<?php echo esc_attr( $lionboost_card_button_class ); ?>"<?php $this->print_attributes( $lionboost_card['button_attributes'] ); ?>><?php echo esc_html( $lionboost_card['button_label'] ); ?></button>
 	<?php endif; ?>
 </div>

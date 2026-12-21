@@ -101,8 +101,10 @@ function lionboost_pre_main_option( $newvalue, $oldvalue ) {
 	$lionboost_settings_errors = [];
 
 	// Make sure that fields that allow users to enter patterns are well formatted.
-	$is_form_submit = isset( $_POST['option_page'] ) ? sanitize_key( $_POST['option_page'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing
-	$is_form_submit = LIONBOOST_PLUGIN_SLUG === $is_form_submit;
+	$is_form_submit = isset( $_POST['option_page'], $_POST['_wpnonce'] )
+		&& is_string( $_POST['option_page'] ) && is_string( $_POST['_wpnonce'] )
+		&& LIONBOOST_PLUGIN_SLUG === sanitize_key( wp_unslash( $_POST['option_page'] ) )
+		&& wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ), LIONBOOST_PLUGIN_SLUG . '-options' );
 	$errors         = [];
 	$pattern_labels = [
 		'exclude_css'         => __( 'Excluded CSS Files', 'lionboost' ),

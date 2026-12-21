@@ -37,7 +37,6 @@ class SiteGround implements Subscriber_Interface {
 		];
 
 		// Force LionBoost caching on SG Optimizer versions before 4.0.5.
-		// @link https://github.com/wp-media/wp-rocket/issues/925.
 		if ( version_compare( $instance->get_sg_optimizer_version(), '4.0.5' ) < 0 ) {
 			$events['do_lionboost_generate_caching_files'] = [ 'return_true', 11 ];
 		}
@@ -57,7 +56,6 @@ class SiteGround implements Subscriber_Interface {
 	 * Returns the current version of the SG Optimizer plugin.
 	 *
 	 * @since 3.2.3.1
-	 * @author Remy Perona
 	 *
 	 * @return string version number.
 	 */
@@ -78,7 +76,6 @@ class SiteGround implements Subscriber_Interface {
 	 * Checks if SG Optimizer Supercache is active.
 	 *
 	 * @since 3.2.3.1
-	 * @author Remy Perona
 	 *
 	 * @return bool
 	 */

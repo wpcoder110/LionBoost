@@ -2,8 +2,6 @@
 
 LionBoost is a WordPress performance plugin by [RedLionsTech](https://redlionstech.com). It caches pages, minifies and combines CSS and JavaScript, lazy loads media and cleans the database. Everything runs on your own server: no account, no licence key, no tracking.
 
-LionBoost is based on the open-source WP Rocket plugin by WP Media (GPLv2 or later). It is not affiliated with or endorsed by WP Media.
-
 ## Features
 
 - **Caching:** page cache (desktop, mobile, logged-in users), sitemap preload, link preload on hover, automatic and scheduled purge, browser caching and GZIP rules.
@@ -16,7 +14,7 @@ See [readme.txt](readme.txt) for the full description, the outside services some
 
 ## Install
 
-Download `lionboost.zip` from the [latest release](https://github.com/wpcoder110/LionBoost/releases/latest) and upload it in Plugins > Add New > Upload Plugin. Deactivate any other page cache plugin first: LionBoost will not run next to WP Rocket or another page cache plugin.
+Download `lionboost.zip` from the [latest release](https://github.com/wpcoder110/LionBoost/releases/latest) and upload it in Plugins > Add New > Upload Plugin. Deactivate any other page cache plugin first.
 
 ## Local operation
 
@@ -64,8 +62,6 @@ During packaging, Composer installs the pinned Action Scheduler release. The sco
 To build locally: `bin/build-release.sh github` or `bin/build-release.sh wporg` (output in `build/`).
 
 ## Security
-
-LionBoost starts from WP Rocket 3.24.4, which already contains the fix for CVE-2026-125812 (remote code execution through forged beacon data, fixed in WP Rocket 3.24.2). On top of that:
 
 - Its cache folders refuse to run scripts and its `lionboost-config` folder refuses every web request. On Apache this is done with `.htaccess` files that LionBoost writes itself. On Nginx, add this to the site's `server` block, above the `location ~ \.php$` block (Nginx uses the first regex that matches):
 

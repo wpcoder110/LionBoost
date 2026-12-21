@@ -12,7 +12,6 @@ use LionBoost\ThirdParty\ReturnTypesTrait;
  * Subscriber for compatibility with Smush
  *
  * @since  3.4.2
- * @author Soponar Cristina
  */
 class Smush implements Subscriber_Interface {
 	use ReturnTypesTrait;

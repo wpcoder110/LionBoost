@@ -7,7 +7,6 @@ use LionBoost\Admin\Options_Data;
  * Base abstract class for files optimization
  *
  * @since 3.1
- * @author Remy Perona
  */
 abstract class AbstractOptimization {
 	use RegexTrait;
@@ -60,7 +59,6 @@ abstract class AbstractOptimization {
 	 * Finds nodes matching the pattern in the HTML.
 	 *
 	 * @since 3.1
-	 * @author Remy Perona
 	 *
 	 * @param string $pattern Pattern to match.
 	 * @param string $html HTML content.
@@ -80,7 +78,6 @@ abstract class AbstractOptimization {
 	 * Determines if the file is external.
 	 *
 	 * @since 2.11
-	 * @author Remy Perona
 	 *
 	 * @param string $url URL of the file.
 	 * @return bool True if external, false otherwise
@@ -102,7 +99,6 @@ abstract class AbstractOptimization {
 		 * Filters the allowed hosts for optimization
 		 *
 		 * @since  3.4
-		 * @author Remy Perona
 		 *
 		 * @param array $hosts Allowed hosts.
 		 * @param array $zones Zones to check available hosts.
@@ -184,7 +180,6 @@ abstract class AbstractOptimization {
 	 * Writes the content to a file
 	 *
 	 * @since 3.1
-	 * @author Remy Perona
 	 *
 	 * @param string $content       Content to write.
 	 * @param string $file          Path to the file to write in.
@@ -215,7 +210,6 @@ abstract class AbstractOptimization {
 	 * Gets the file path from an URL
 	 *
 	 * @since 3.1
-	 * @author Remy Perona
 	 *
 	 * @param string $url File URL.
 	 * @return bool|string
@@ -228,7 +222,6 @@ abstract class AbstractOptimization {
 	 * Gets content of a file
 	 *
 	 * @since 3.1
-	 * @author Remy Perona
 	 *
 	 * @param string $file File path.
 	 * @return string
@@ -241,7 +234,6 @@ abstract class AbstractOptimization {
 	 * Hides unwanted blocks from the HTML to be parsed for optimization
 	 *
 	 * @since 3.1.4
-	 * @author Remy Perona
 	 *
 	 * @param string $html HTML content.
 	 * @return string

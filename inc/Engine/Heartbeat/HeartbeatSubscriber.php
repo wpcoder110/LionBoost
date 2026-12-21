@@ -99,7 +99,7 @@ class HeartbeatSubscriber implements Subscriber_Interface {
 	 * @return string Either 'site' (frontend), 'admin' (backend), or 'editor'.
 	 */
 	private function get_current_context() {
-		$request_uri = ! empty( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		$request_uri = ! empty( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
 		$request_uri = explode( '?', $request_uri, 2 );
 		$request_uri = reset( $request_uri );
 
@@ -112,7 +112,7 @@ class HeartbeatSubscriber implements Subscriber_Interface {
 				if ( 'wp-remove-post-lock' === sanitize_key( wp_unslash( $_POST['action'] ) ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
 					$context = 'editor';
 				} elseif ( ! empty( $_POST['screen_id'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
-					switch ( $_POST['screen_id'] ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
+					switch ( sanitize_key( wp_unslash( $_POST['screen_id'] ) ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
 						case 'post':
 							$context = 'editor';
 							break;

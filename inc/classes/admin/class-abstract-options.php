@@ -7,14 +7,12 @@ defined( 'ABSPATH' ) || exit;
  * Manages options using the WordPress options API.
  *
  * @since 3.0
- * @author Remy Perona
  */
 abstract class Abstract_Options {
 	/**
 	 * Gets the option for the given name. Returns the default value if the value does not exist.
 	 *
 	 * @since 3.0
-	 * @author Remy Perona
 	 *
 	 * @param string $name   Name of the option to get.
 	 * @param mixed  $default Default value to return if the value does not exist.
@@ -27,7 +25,6 @@ abstract class Abstract_Options {
 	 * Sets the value of an option. Update the value if the option for the given name already exists.
 	 *
 	 * @since 3.0
-	 * @author Remy Perona
 	 * @param string $name Name of the option to set.
 	 * @param mixed  $value Value to set for the option.
 	 *
@@ -39,7 +36,6 @@ abstract class Abstract_Options {
 	 * Deletes the option with the given name.
 	 *
 	 * @since 3.0
-	 * @author Remy Perona
 	 *
 	 * @param string $name Name of the option to delete.
 	 *
@@ -51,7 +47,6 @@ abstract class Abstract_Options {
 	 * Checks if the option with the given name exists.
 	 *
 	 * @since 3.0
-	 * @author Remy Perona
 	 *
 	 * @param string $name Name of the option to check.
 	 *

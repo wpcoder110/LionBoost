@@ -150,8 +150,7 @@ add_action( 'lionboost_first_install', 'lionboost_first_install' );
 /**
  * Runs on every LionBoost update.
  *
- * LionBoost starts at 0.1.0, so none of the WP Rocket 2.x and 3.x migrations
- * apply. Add version-specific steps here as `version_compare( $actual_version, 'x.y', '<' )`
+ * Add version-specific steps here as `version_compare( $actual_version, 'x.y', '<' )`
  * blocks when a release needs one.
  *
  * @since 0.1.0

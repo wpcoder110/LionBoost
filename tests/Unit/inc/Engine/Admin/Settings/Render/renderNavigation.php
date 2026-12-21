@@ -37,7 +37,7 @@ class Test_RenderNavigation extends TestCase {
 
 		$render = Mockery::mock( Render::class, [ '', Mockery::mock( PluginFamily::class ) ] )->makePartial();
 		$render->set_settings( $config['navigation'] );
-		$render->shouldReceive( 'generate' )
+		$render->shouldReceive( 'display_template' )
 			->once()
 			->with( 'navigation', $expected )
 			->andReturn( '' );

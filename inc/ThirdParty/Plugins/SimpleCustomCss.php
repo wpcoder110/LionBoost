@@ -9,7 +9,6 @@ use LionBoost\ThirdParty\PluginCompatibilityInterface;
  * Subscriber for compatibility with Simple Custom CSS plugin.
  *
  * @since  3.6
- * @author Soponar Cristina
  */
 class SimpleCustomCss implements Subscriber_Interface, PluginCompatibilityInterface {
 	use CSSTrait;
@@ -62,7 +61,6 @@ class SimpleCustomCss implements Subscriber_Interface, PluginCompatibilityInterf
 	 * Subscribed events for AMP.
 	 *
 	 * @since  3.5.3
-	 * @author Soponar Cristina
 	 * @inheritDoc
 	 */
 	public static function get_subscribed_events() {
@@ -76,7 +74,6 @@ class SimpleCustomCss implements Subscriber_Interface, PluginCompatibilityInterf
 	 * Caches SCCSS code & remove the default enqueued URL
 	 *
 	 * @since 2.9
-	 * @author Remy Perona
 	 */
 	public function cache_sccss() {
 		if ( ! lionboost_direct_filesystem()->exists( $this->filepath ) ) {
@@ -92,7 +89,6 @@ class SimpleCustomCss implements Subscriber_Interface, PluginCompatibilityInterf
 	 * Deletes & recreates cache for SCCSS code
 	 *
 	 * @since  3.6
-	 * @author Remy Perona
 	 */
 	public function update_cache_file() {
 		lionboost_clean_domain();
@@ -103,7 +99,6 @@ class SimpleCustomCss implements Subscriber_Interface, PluginCompatibilityInterf
 	 * Creates cache file for SCCSS code if it does not exist.
 	 *
 	 * @since 2.9
-	 * @author Remy Perona
 	 *
 	 * @return bool  Returns bool if the files exists or could not be created.
 	 */

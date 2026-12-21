@@ -6,7 +6,6 @@ defined( 'ABSPATH' ) || exit;
  * Clear cache when ACF options page is updated.
  *
  * @since 2.10.7
- * @author Remy Perona
  *
  * @param string $post_id ACF options page ID is 'options'.
  */

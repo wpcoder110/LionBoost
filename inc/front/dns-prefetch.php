@@ -6,7 +6,6 @@ defined( 'ABSPATH' ) || exit;
  * Adds domain names to the list of DNS Prefetch printed by wp_resource_hints
  *
  * @since 2.8.9
- * @author Remy Perona
  *
  * @param Array  $hints URLs to print for resource hints.
  * @param String $relation_type The relation type the URL are printed for.

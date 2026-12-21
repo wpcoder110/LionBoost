@@ -22,7 +22,7 @@ class Test_InsertDeactivationIntentForm extends TestCase {
 		$this->options_api  = Mockery::mock( 'LionBoost\Admin\Options' );
 		$this->options      = Mockery::mock( 'LionBoost\Admin\Options_Data' );
 		$this->deactivation = Mockery::mock(
-			DeactivationIntent::class . '[generate]',
+			DeactivationIntent::class . '[display_template]',
 			[
 				'views/deactivation-intent',
 				$this->options_api,
@@ -42,10 +42,10 @@ class Test_InsertDeactivationIntentForm extends TestCase {
 		} );
 
 		if ( ! $expected ) {
-			$this->deactivation->shouldReceive( 'generate' )
+			$this->deactivation->shouldReceive( 'display_template' )
 				->never();
 		} else {
-			$this->deactivation->shouldReceive( 'generate' )
+			$this->deactivation->shouldReceive( 'display_template' )
 				->once()
 				->with(
 					'form',

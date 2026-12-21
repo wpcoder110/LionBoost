@@ -19,7 +19,6 @@ endif;
  * Add cookies when we activate the plugin
  *
  * @since 2.8.15
- * @author Remy Perona
  */
 function lionboost_activate_aelia_tax_display_by_country() {
 	add_filter( 'lionboost_htaccess_mod_rewrite', '__return_false', 68 );
@@ -37,7 +36,6 @@ add_action( 'activate_woocommerce-tax-display-by-country/woocommerce-tax-display
  * Remove cookies when we deactivate the plugin
  *
  * @since 2.8.15
- * @author Remy Perona
  */
 function lionboost_deactivate_aelia_tax_display_by_country() {
 	remove_filter( 'lionboost_htaccess_mod_rewrite', '__return_false', 68 );
@@ -55,7 +53,6 @@ add_action( 'deactivate_woocommerce-tax-display-by-country/woocommerce-tax-displ
  * Add the Aelia Tax Display by Country cookies to generate caching files depending on their values
  *
  * @since 2.8.15
- * @author Remy Perona
  *
  * @param array $cookies Cookies list to use for dynamic caching.
  * @return array Updated cookies list

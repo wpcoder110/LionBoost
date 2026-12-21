@@ -79,7 +79,7 @@ class Subscriber implements Subscriber_Interface {
 	 * @since 3.2
 	 */
 	public function do_admin_post_lionboost_purge_sucuri() {
-		if ( empty( $_GET['_wpnonce'] ) || ! wp_verify_nonce( $_GET['_wpnonce'], 'lionboost_purge_sucuri' ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized, WordPress.Security.ValidatedSanitizedInput.MissingUnslash
+		if ( empty( $_GET['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'lionboost_purge_sucuri' ) ) {
 			wp_nonce_ays( '' );
 		}
 

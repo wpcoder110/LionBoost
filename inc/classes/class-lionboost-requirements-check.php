@@ -5,7 +5,6 @@ defined( 'ABSPATH' ) || exit;
  * Class to check if the current WordPress and PHP versions meet our requirements
  *
  * @since 3.0
- * @author Remy Perona
  */
 class LionBoost_Requirements_Check {
 	/**
@@ -54,7 +53,6 @@ class LionBoost_Requirements_Check {
 	 * Constructor
 	 *
 	 * @since 3.0
-	 * @author Remy Perona
 	 *
 	 * @param array $args {
 	 *     Arguments to populate the class properties.
@@ -79,7 +77,6 @@ class LionBoost_Requirements_Check {
 	 * Checks if all requirements are ok, if not, display a notice
 	 *
 	 * @since 3.0
-	 * @author Remy Perona
 	 *
 	 * @return bool
 	 */
@@ -98,7 +95,6 @@ class LionBoost_Requirements_Check {
 	 * Checks if the current PHP version is equal or superior to the required PHP version
 	 *
 	 * @since 3.0
-	 * @author Remy Perona
 	 *
 	 * @return bool
 	 */
@@ -110,7 +106,6 @@ class LionBoost_Requirements_Check {
 	 * Checks if the current WordPress version is equal or superior to the required PHP version
 	 *
 	 * @since 3.0
-	 * @author Remy Perona
 	 *
 	 * @return bool
 	 */
@@ -126,7 +121,6 @@ class LionBoost_Requirements_Check {
 	 * @since 3.0 Updated minimum PHP version to 5.4 and minimum WordPress version to 4.2
 	 * @since 3.0 Moved to class
 	 * @since 2.11
-	 * @author Remy Perona
 	 */
 	public function notice() {
 		if ( ! current_user_can( 'manage_options' ) ) {

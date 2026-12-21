@@ -20,6 +20,7 @@ class Test_GetDefinition extends TestCase {
 	 * @dataProvider configTestData
 	 */
 	public function testShouldReturnExpected( $config ) {
+		\Brain\Monkey\Functions\stubEscapeFunctions();
 		$aggregate = new IndexedDefinitionAggregate();
 		$container = new Container( $aggregate );
 

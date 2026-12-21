@@ -14,9 +14,9 @@ class Test_MaybeDeactivateLionBoostLazyload extends SmushSubscriberTestCase {
 	private $subscriber;
 
 	/**
-	 * @dataProvider addDataProviderThatShouldNotDisableWPRocketLazyLoad
+	 * @dataProvider addDataProviderThatShouldNotDisableLionBoostLazyLoad
 	 */
-	public function testShouldNotDisableWPRocketLazyLoad( $lazyload_enabled, array $lazyload_formats, array $lionboostSettings ) {
+	public function testShouldNotDisableLionBoostLazyLoad( $lazyload_enabled, array $lazyload_formats, array $lionboostSettings ) {
 
 		$this->mock_is_smush_lazyload_enabled( $lazyload_enabled, $lazyload_formats );
 
@@ -26,9 +26,9 @@ class Test_MaybeDeactivateLionBoostLazyload extends SmushSubscriberTestCase {
 	}
 
 	/**
-	 * @dataProvider addDataProviderThatShouldDisableWPRocketLazyLoad
+	 * @dataProvider addDataProviderThatShouldDisableLionBoostLazyLoad
 	 */
-	public function testShouldDisableWPRocketLazyLoad( $lazyload_enabled, array $lazyload_formats, array $lionboostSettings ) {
+	public function testShouldDisableLionBoostLazyLoad( $lazyload_enabled, array $lazyload_formats, array $lionboostSettings ) {
 		$this->mock_is_smush_lazyload_enabled( $lazyload_enabled, $lazyload_formats );
 
 		call_user_func_array( [ $this, 'setAssertsAndSubscriber' ], $lionboostSettings );
@@ -77,11 +77,11 @@ class Test_MaybeDeactivateLionBoostLazyload extends SmushSubscriberTestCase {
 		$this->subscriber = new Smush( $options, $options_data );
 	}
 
-	public function addDataProviderThatShouldNotDisableWPRocketLazyLoad() {
+	public function addDataProviderThatShouldNotDisableLionBoostLazyLoad() {
 		return $this->getTestData( __DIR__, 'maybeDeactivateLionBoostLazyloadNotDisable' );
 	}
 
-	public function addDataProviderThatShouldDisableWPRocketLazyLoad() {
+	public function addDataProviderThatShouldDisableLionBoostLazyLoad() {
 		return $this->getTestData( __DIR__, 'maybeDeactivateLionBoostLazyloadDisable' );
 	}
 }

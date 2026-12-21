@@ -97,20 +97,18 @@ class ActionSchedulerCheck implements Subscriber_Interface, ActivationInterface 
 			return 4 === (int) $cached_count;
 		}
 
-		global $wpdb;
+		$store  = new ActionScheduler_StoreSchema();
+		$logger = new ActionScheduler_LoggerSchema();
+		// Older copies loaded by another plugin may only support schema registration.
+		if ( ! is_callable( [ $store, 'tables_exist' ] ) || ! is_callable( [ $logger, 'tables_exist' ] ) ) {
+			$store->register_tables();
+			$logger->register_tables();
+			return true;
+		}
 
-		$found_as_tables = $wpdb->get_col(
-			$wpdb->prepare(
-				'SHOW TABLES FROM %i WHERE %i REGEXP %s',
-				DB_NAME,
-				'Tables_in_' . DB_NAME,
-				'^' . $wpdb->prefix . 'actionscheduler_(logs|actions|groups|claims)$'
-			)
-		);
-
-		set_transient( 'lionboost_as_tables_count', count( $found_as_tables ), lionboost_get_constant( 'DAY_IN_SECONDS', 24 * 60 * 60 ) );
-
-		return 4 === count( $found_as_tables );
+		$valid = $store->tables_exist() && $logger->tables_exist();
+		set_transient( 'lionboost_as_tables_count', $valid ? 4 : 0, lionboost_get_constant( 'DAY_IN_SECONDS', 86400 ) );
+		return $valid;
 	}
 
 	/**

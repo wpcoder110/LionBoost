@@ -19,6 +19,7 @@ class ConflictCheckTest extends TestCase {
 	}
 
 	private function mockActivePlugins( array $plugins ) {
+		Functions\stubTranslationFunctions();
 		Functions\when( 'is_multisite' )->justReturn( false );
 		Functions\when( 'get_option' )->alias(
 			function ( $name, $default = false ) use ( $plugins ) {
@@ -32,17 +33,17 @@ class ConflictCheckTest extends TestCase {
 
 		$check = new LionBoost_Conflict_Check( 'lionboost/lionboost.php' );
 
-		$this->assertFalse( $check->is_wp_rocket_active() );
+		$this->assertFalse( $check->has_incompatible_cache() );
 		$this->assertSame( [], $check->get_active_conflicts() );
 	}
 
-	public function testFindsWpRocketInAnyFolder() {
+	public function testFindsIncompatibleCacheInAnyFolder() {
 		$this->mockActivePlugins( [ 'wp-rocket-pro/wp-rocket.php' ] );
 
 		$check = new LionBoost_Conflict_Check( 'lionboost/lionboost.php' );
 
-		$this->assertTrue( $check->is_wp_rocket_active() );
-		$this->assertSame( [ 'wp-rocket' => 'WP Rocket' ], $check->get_active_conflicts() );
+		$this->assertTrue( $check->has_incompatible_cache() );
+		$this->assertSame( [ 'wp-rocket' => 'another page cache plugin' ], $check->get_active_conflicts() );
 	}
 
 	public function testFindsKnownCachePlugins() {
@@ -76,7 +77,7 @@ class ConflictCheckTest extends TestCase {
 		$this->assertSame( [ 'my-cache/my-cache.php' => 'My Cache' ], $check->get_active_conflicts() );
 	}
 
-	public function testCheckPausesLoadingWhenWpRocketIsActive() {
+	public function testCheckPausesLoadingWhenIncompatibleCacheIsActive() {
 		$this->mockActivePlugins( [ 'wp-rocket/wp-rocket.php' ] );
 		Functions\expect( 'register_activation_hook' )->once();
 

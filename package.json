@@ -10,7 +10,7 @@
     "watch:js": "gulp js:watch",
     "build:css": "gulp build:sass:all",
     "build:js": "gulp build:js:all",
-    "makepot": "wp i18n make-pot . languages/lionboost.pot --exclude=node_modules,vendor,tests,src"
+    "makepot": "wp i18n make-pot . languages/lionboost.pot --domain=lionboost --slug=lionboost --exclude=build,vendor,inc/Dependencies,inc/classes/dependencies,tests,bin,node_modules,inc/vendors,inc/Engine/GitHubUpdater --skip-js --skip-block-json"
   },
   "author": "",
   "license": "ISC",

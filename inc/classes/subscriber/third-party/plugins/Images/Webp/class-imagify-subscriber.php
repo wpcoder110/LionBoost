@@ -8,7 +8,6 @@ use LionBoost\Event_Management\Subscriber_Interface;
  * Subscriber for the WebP support with Imagify.
  *
  * @since  3.4
- * @author Grégory Viguier
  */
 class Imagify_Subscriber implements Webp_Interface, Subscriber_Interface {
 	use Webp_Common;
@@ -18,7 +17,6 @@ class Imagify_Subscriber implements Webp_Interface, Subscriber_Interface {
 	 *
 	 * @var    Options_Data
 	 * @access private
-	 * @author Remy Perona
 	 */
 	private $options;
 
@@ -27,7 +25,6 @@ class Imagify_Subscriber implements Webp_Interface, Subscriber_Interface {
 	 *
 	 * @var    string
 	 * @access private
-	 * @author Grégory Viguier
 	 */
 	private $plugin_basename;
 
@@ -36,7 +33,6 @@ class Imagify_Subscriber implements Webp_Interface, Subscriber_Interface {
 	 *
 	 * @var    string
 	 * @access private
-	 * @author Grégory Viguier
 	 */
 	private $plugin_option_name_to_serve_webp;
 
@@ -45,7 +41,6 @@ class Imagify_Subscriber implements Webp_Interface, Subscriber_Interface {
 	 *
 	 * @var    bool
 	 * @access private
-	 * @author Grégory Viguier
 	 */
 	private $tmp_is_serving_webp;
 
@@ -54,7 +49,6 @@ class Imagify_Subscriber implements Webp_Interface, Subscriber_Interface {
 	 *
 	 * @since  3.4
 	 * @access public
-	 * @author Grégory Viguier
 	 *
 	 * @param Options_Data $options Options instance.
 	 */
@@ -67,7 +61,6 @@ class Imagify_Subscriber implements Webp_Interface, Subscriber_Interface {
 	 *
 	 * @since  3.4
 	 * @access public
-	 * @author Grégory Viguier
 	 *
 	 * @return array
 	 */
@@ -87,7 +80,6 @@ class Imagify_Subscriber implements Webp_Interface, Subscriber_Interface {
 	 *
 	 * @since  3.4
 	 * @access public
-	 * @author Grégory Viguier
 	 */
 	public function load_hooks() {
 		if ( ! $this->options->get( 'cache_webp' ) ) {
@@ -132,7 +124,6 @@ class Imagify_Subscriber implements Webp_Interface, Subscriber_Interface {
 	 *
 	 * @since  3.4
 	 * @access public
-	 * @author Grégory Viguier
 	 *
 	 * @param string $option     Name of the network option.
 	 * @param mixed  $value      Value of the network option.
@@ -149,7 +140,6 @@ class Imagify_Subscriber implements Webp_Interface, Subscriber_Interface {
 	 *
 	 * @since  3.4
 	 * @access public
-	 * @author Grégory Viguier
 	 *
 	 * @param string $option     Name of the network option.
 	 * @param mixed  $value      Current value of the network option.
@@ -167,7 +157,6 @@ class Imagify_Subscriber implements Webp_Interface, Subscriber_Interface {
 	 *
 	 * @since  3.4
 	 * @access public
-	 * @author Grégory Viguier
 	 *
 	 * @param string $option     Option name.
 	 * @param int    $network_id ID of the network.
@@ -183,7 +172,6 @@ class Imagify_Subscriber implements Webp_Interface, Subscriber_Interface {
 	 *
 	 * @since  3.4
 	 * @access public
-	 * @author Grégory Viguier
 	 *
 	 * @param string $option     Name of the network option.
 	 * @param int    $network_id ID of the network.
@@ -199,7 +187,6 @@ class Imagify_Subscriber implements Webp_Interface, Subscriber_Interface {
 	 *
 	 * @since  3.4
 	 * @access public
-	 * @author Grégory Viguier
 	 *
 	 * @param string $option Name of the option to add.
 	 * @param mixed  $value  Value of the option.
@@ -223,7 +210,6 @@ class Imagify_Subscriber implements Webp_Interface, Subscriber_Interface {
 	 * @param mixed $value     The new option value.
 	 * @since  3.4
 	 * @access public
-	 * @author Grégory Viguier
 	 */
 	public function sync_on_option_update( $old_value, $value ) {
 		// Determine the key for the display option in the old and new values.
@@ -259,7 +245,6 @@ class Imagify_Subscriber implements Webp_Interface, Subscriber_Interface {
 	 *
 	 * @since  3.4
 	 * @access public
-	 * @author Grégory Viguier
 	 *
 	 * @param string $option Name of the option to delete.
 	 */
@@ -274,7 +259,6 @@ class Imagify_Subscriber implements Webp_Interface, Subscriber_Interface {
 	 *
 	 * @since  3.4
 	 * @access public
-	 * @author Grégory Viguier
 	 *
 	 * @param string $option Name of the deleted option.
 	 */
@@ -293,7 +277,6 @@ class Imagify_Subscriber implements Webp_Interface, Subscriber_Interface {
 	 *
 	 * @since  3.4
 	 * @access public
-	 * @author Grégory Viguier
 	 *
 	 * @return string
 	 */
@@ -306,7 +289,6 @@ class Imagify_Subscriber implements Webp_Interface, Subscriber_Interface {
 	 *
 	 * @since  3.4
 	 * @access public
-	 * @author Grégory Viguier
 	 *
 	 * @return string
 	 */
@@ -319,7 +301,6 @@ class Imagify_Subscriber implements Webp_Interface, Subscriber_Interface {
 	 *
 	 * @since  3.4
 	 * @access public
-	 * @author Grégory Viguier
 	 *
 	 * @return bool
 	 */
@@ -337,7 +318,6 @@ class Imagify_Subscriber implements Webp_Interface, Subscriber_Interface {
 	 *
 	 * @since  3.4
 	 * @access public
-	 * @author Grégory Viguier
 	 *
 	 * @return bool
 	 */
@@ -354,7 +334,6 @@ class Imagify_Subscriber implements Webp_Interface, Subscriber_Interface {
 	 *
 	 * @since  3.4
 	 * @access public
-	 * @author Grégory Viguier
 	 *
 	 * @return bool
 	 */
@@ -371,7 +350,6 @@ class Imagify_Subscriber implements Webp_Interface, Subscriber_Interface {
 	 *
 	 * @since  3.4
 	 * @access public
-	 * @author Grégory Viguier
 	 *
 	 * @return string
 	 */
@@ -394,7 +372,6 @@ class Imagify_Subscriber implements Webp_Interface, Subscriber_Interface {
 	 *
 	 * @since  3.4
 	 * @access private
-	 * @author Grégory Viguier
 	 *
 	 * @return string
 	 */
@@ -427,7 +404,6 @@ class Imagify_Subscriber implements Webp_Interface, Subscriber_Interface {
 	 *
 	 * @since  3.4
 	 * @access private
-	 * @author Grégory Viguier
 	 *
 	 * @return bool
 	 */

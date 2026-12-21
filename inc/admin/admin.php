@@ -103,9 +103,21 @@ add_filter( 'user_row_actions', 'lionboost_user_row_actions', 10, 2 );
 function lionboost_dismiss_boxes( $args = [] ) {
 	global $pagenow;
 
-	$args = empty( $args ) ? $_GET : $args; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	if ( empty( $args ) ) {
+		if ( ! isset( $_GET['action'], $_GET['box'], $_GET['_wpnonce'] )
+			|| ! is_string( $_GET['action'] ) || ! is_string( $_GET['box'] ) || ! is_string( $_GET['_wpnonce'] )
+		) {
+			return;
+		}
+		$args = [
+			'action'   => sanitize_key( wp_unslash( $_GET['action'] ) ),
+			'box'      => sanitize_key( wp_unslash( $_GET['box'] ) ),
+			'_wpnonce' => sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ),
+			'redirect' => isset( $_GET['redirect'] ) && is_string( $_GET['redirect'] ) ? esc_url_raw( wp_unslash( $_GET['redirect'] ) ) : '',
+		];
+	}
 
-	if ( ! isset( $args['box'], $args['action'], $args['_wpnonce'] ) ) {
+	if ( empty( $args['box'] ) || empty( $args['action'] ) || empty( $args['_wpnonce'] ) ) {
 		return;
 	}
 
@@ -129,7 +141,7 @@ function lionboost_dismiss_boxes( $args = [] ) {
 			wp_send_json( [ 'error' => 0 ] );
 		} else {
 			$redirect = ! empty( $args['redirect'] )
-				? wp_validate_redirect( esc_url_raw( wp_unslash( $args['redirect'] ) ), admin_url() )
+				? wp_validate_redirect( esc_url_raw( $args['redirect'] ), admin_url() )
 				: esc_url_raw( wp_get_referer() );
 
 			wp_safe_redirect( $redirect );
@@ -198,10 +210,8 @@ function lionboost_do_options_export() {
 	@header( 'Content-Type: application/json' );
 	@header( 'Content-Disposition: attachment; filename="' . $filename . '"' );
 	@header( 'Content-Transfer-Encoding: binary' );
-	@header( 'Content-Length: ' . strlen( $options ) );
 	@header( 'Connection: close' );
-	echo $options; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-	exit();
+	wp_send_json( json_decode( $options ), 200, JSON_PRETTY_PRINT | JSON_HEX_TAG | JSON_HEX_AMP );
 }
 add_action( 'admin_post_lionboost_export', 'lionboost_do_options_export' );
 
@@ -242,7 +252,6 @@ function lionboost_maybe_generate_config_files() {
  *
  * @since 3.0 Hooked on admin_post now
  * @since 2.10.7
- * @author Remy Perona
  *
  * @return void
  */
@@ -257,12 +266,18 @@ function lionboost_handle_settings_import() {
 		lionboost_settings_import_redirect( __( 'Settings import failed: no file uploaded.', 'lionboost' ), 'error' );
 	}
 
-	if ( isset( $_FILES['import']['name'] ) && ! preg_match( '/lionboost-settings(?:-.*)?-20\d{2}-\d{2}-\d{2}-[a-f0-9]{13}\.json/', sanitize_file_name( $_FILES['import']['name'] ) ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.MissingUnslash
+	if ( ! isset( $_FILES['import']['name'] ) || ! is_string( $_FILES['import']['name'] ) || ! preg_match( '/^lionboost-settings(?:-.*)?-20\d{2}-\d{2}-\d{2}-[a-f0-9]{13}\.json$/D', sanitize_file_name( wp_unslash( $_FILES['import']['name'] ) ) ) ) {
 		lionboost_settings_import_redirect( __( 'Settings import failed: incorrect filename. Only JSON format is supported.', 'lionboost' ), 'error' );
 	}
 
 	// Read old exports containing credentials directly from the temporary upload.
-	$tmp = realpath( (string) ( $_FILES['import']['tmp_name'] ?? '' ) );
+	$tmp = filter_var(
+		$_FILES['import']['tmp_name'] ?? '',
+		FILTER_CALLBACK,
+		[ 'options' => static function ( $path ) {
+			return '' !== $path && false === strpos( $path, chr( 0 ) ) && is_uploaded_file( $path ) ? realpath( $path ) : false;
+		} ]
+	);
 	if ( UPLOAD_ERR_OK !== filter_var( $_FILES['import']['error'] ?? -1, FILTER_VALIDATE_INT ) || ! is_string( $tmp ) || ! is_uploaded_file( $tmp ) || filesize( $tmp ) > MB_IN_BYTES ) {
 		lionboost_settings_import_redirect( __( 'Choose a JSON file up to 1 MB.', 'lionboost' ), 'error' );
 	}

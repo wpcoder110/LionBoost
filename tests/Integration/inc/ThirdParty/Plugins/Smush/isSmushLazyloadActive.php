@@ -11,28 +11,28 @@ namespace LionBoost\Tests\Integration\inc\ThirdParty\Plugins\Smush;
  */
 class Test_IsSmushLazyloadActive extends SmushSubscriberTestCase {
 	/**
-	 * @dataProvider addDataProviderThatShouldNotDisableWPRocketLazyLoad
+	 * @dataProvider addDataProviderThatShouldNotDisableLionBoostLazyLoad
 	 */
-	public function testShouldNotDisableWPRocketLazyLoad( $lazyload_enabled, array $lazyload_formats ) {
+	public function testShouldNotDisableLionBoostLazyLoad( $lazyload_enabled, array $lazyload_formats ) {
 		$this->setSmushSettings( $lazyload_enabled, $lazyload_formats );
 
 		$this->assertNotContains( 'Smush', $this->subscriber->is_smush_lazyload_active( [] ) );
 	}
 
 	/**
-	 * @dataProvider addDataProviderThatShouldDisableWPRocketLazyLoad
+	 * @dataProvider addDataProviderThatShouldDisableLionBoostLazyLoad
 	 */
-	public function testShouldDisableWPRocketLazyLoadWhenAtLeastOneImageFormat( $lazyload_enabled, array $lazyload_formats ) {
+	public function testShouldDisableLionBoostLazyLoadWhenAtLeastOneImageFormat( $lazyload_enabled, array $lazyload_formats ) {
 		$this->setSmushSettings( $lazyload_enabled, $lazyload_formats );
 
 		$this->assertContains( 'Smush', $this->subscriber->is_smush_lazyload_active( [] ) );
 	}
 
-	public function addDataProviderThatShouldNotDisableWPRocketLazyLoad() {
+	public function addDataProviderThatShouldNotDisableLionBoostLazyLoad() {
 		return $this->getTestData( __DIR__, 'isSmushLazyloadActiveNotDisable' );
 	}
 
-	public function addDataProviderThatShouldDisableWPRocketLazyLoad() {
+	public function addDataProviderThatShouldDisableLionBoostLazyLoad() {
 		return $this->getTestData( __DIR__, 'isSmushLazyloadActiveDisable' );
 	}
 }

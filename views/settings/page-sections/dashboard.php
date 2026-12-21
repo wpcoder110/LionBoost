@@ -75,7 +75,7 @@ $lionboost_hero_description = esc_html__( 'To guarantee fast websites, LionBoost
 		<?php $lionboost_dashboard_sidebar = $this->get_dashboard_sidebar(); ?>
 		<?php if ( '' !== $lionboost_dashboard_sidebar ) : ?>
 		<aside class="lb-Dashboard-sidebar">
-			<?php echo $lionboost_dashboard_sidebar; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in its own view. ?>
+			<?php echo wp_kses_post( $lionboost_dashboard_sidebar ); ?>
 		</aside>
 		<?php endif; ?>
 	</div>

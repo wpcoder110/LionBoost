@@ -37,7 +37,7 @@ $lionboost_settings_page = ! empty( $data['settings_page'] ) ? $data['settings_p
 			if ( $lionboost_display ) :
 				?>
 				<div class="lb-radio lb-radio--reverse">
-					<input type="checkbox" id="<?php echo esc_attr( $data['id'] ); ?>" class="" name="lionboost_settings[<?php echo esc_attr( $data['id'] ); ?>]" value="1" <?php checked( $data['value'], 1 ); ?> <?php echo $data['input_attr'];//phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view. ?>>
+					<input type="checkbox" id="<?php echo esc_attr( $data['id'] ); ?>" class="" name="lionboost_settings[<?php echo esc_attr( $data['id'] ); ?>]" value="1" <?php checked( $data['value'], 1 ); ?> <?php $this->print_attributes( $data['input_attr'] ?? [] ); ?>>
 					<label for="<?php echo esc_attr( $data['id'] ); ?>" class="">
 						<span data-l10n-active="On" data-l10n-inactive="Off" class="lb-radio-ui"></span>
 						<?php esc_html_e( 'Add-on status', 'lionboost' ); ?>
@@ -60,12 +60,12 @@ $lionboost_settings_page = ! empty( $data['settings_page'] ) ? $data['settings_p
 				<?php endif; ?>
 				<?php if ( ! empty( $data['description'] ) ) : ?>
 					<div class="lb-field-description">
-						<?php echo $data['description']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view. ?>
+						<?php echo wp_kses_post( $data['description'] ); ?>
 					</div>
 				<?php endif; ?>
 				<?php if ( ! empty( $data['helper'] ) ) : ?>
 					<div class="lb-field-helper">
-						<?php echo $data['helper']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view. ?>
+						<?php echo wp_kses_post( $data['helper'] ); ?>
 					</div>
 				<?php endif; ?>
 				<?php if ( $lionboost_settings_page ) : ?>

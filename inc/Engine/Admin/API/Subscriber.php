@@ -56,19 +56,14 @@ class Subscriber implements Subscriber_Interface {
 	/**
 	 * Export options.
 	 *
-	 * @return void
+	 * @return \WP_REST_Response
 	 */
 	public function export_options() {
 		list( $filename, $options ) = lionboost_export_options();
-
-		nocache_headers();
-		@header( 'Content-Type: application/json' ); //phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
-		@header( 'Content-Disposition: attachment; filename="' . $filename . '"' ); //phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
-		@header( 'Content-Transfer-Encoding: binary' ); //phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
-		@header( 'Content-Length: ' . strlen( $options ) ); //phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
-		@header( 'Connection: close' ); //phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
-		echo $options; //phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-		exit();
+		$response = new \WP_REST_Response( json_decode( $options ) );
+		$response->header( 'Content-Disposition', 'attachment; filename="' . sanitize_file_name( $filename ) . '"' );
+		$response->header( 'Cache-Control', 'private, no-store' );
+		return $response;
 	}
 
 	/**

@@ -18,7 +18,6 @@ if ( class_exists( 'GDPR' ) ) {
  * Return the cookie names set by GDPR plugin
  *
  * @since 3.1.4
- * @author jorditarrida
  *
  * @param array $cookies array List of dynamic cookies.
  * @return array List of dynamic cookies with the GDPR cookie appended
@@ -33,7 +32,6 @@ function lionboost_get_gdpr_mandatory_cookies( $cookies ) {
  * Return the cookie names set by GDPR plugin
  *
  * @since 3.1.4
- * @author jorditarrida
  *
  * @param array $cookies array List of dynamic cookies.
  * @return array List of dynamic cookies with the GDPR cookie appended
@@ -50,7 +48,6 @@ function lionboost_get_gdpr_dynamic_cookies( $cookies ) {
  * Add dynamic cookie when GDPR plugin is activated
  *
  * @since 3.1.4
- * @author jorditarrida
  */
 function lionboost_add_gdpr_mandatory_cookies() {
 	add_filter( 'lionboost_htaccess_mod_rewrite', '__return_false', 60 );
@@ -70,7 +67,6 @@ add_action( 'activate_gdpr/gdpr.php', 'lionboost_add_gdpr_mandatory_cookies', 11
  * Remove dynamic cookie when GDPR plugin is deactivated.
  *
  * @since 3.1.4
- * @author jorditarrida
  */
 function lionboost_remove_gdpr_mandatory_cookies() {
 	remove_filter( 'lionboost_htaccess_mod_rewrite', '__return_false', 60 );

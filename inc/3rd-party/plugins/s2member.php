@@ -6,7 +6,6 @@ defined( 'ABSPATH' ) || exit;
  * Excludes s2 Member dynamic file from saving as static resource
  *
  * @since 2.11.4
- * @author Remy Perona
  *
  * @param array $excluded_files Array of excluded files.
  */

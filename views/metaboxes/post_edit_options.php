@@ -25,8 +25,8 @@ wp_nonce_field( 'lionboost_box_option', '_lionboostnonce', false, true );
 	foreach ( $data['fields'] as $lionboost_field ) {
 		?>
 		<input name="lionboost_post_exclude_hidden[<?php echo esc_attr( $lionboost_field['id'] ); ?>]" type="hidden" value="on">
-		<input name="lionboost_post_exclude[<?php echo esc_attr( $lionboost_field['id'] ); ?>]" id="lionboost_post_exclude_<?php echo esc_attr( $lionboost_field['id'] ); ?>" type="checkbox"<?php echo $lionboost_field['title']; ?><?php echo $lionboost_field['checked']; ?><?php echo $lionboost_field['disabled']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view. ?>>
-		<label for="lionboost_post_exclude_<?php echo esc_attr( $lionboost_field['id'] ); ?>"<?php echo $lionboost_field['title']; ?><?php echo $lionboost_field['class']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view. ?>><?php echo esc_html( $lionboost_field['label'] ); ?></label><br>
+		<input name="lionboost_post_exclude[<?php echo esc_attr( $lionboost_field['id'] ); ?>]" id="lionboost_post_exclude_<?php echo esc_attr( $lionboost_field['id'] ); ?>" type="checkbox" title="<?php echo esc_attr( $lionboost_field['title'] ); ?>"<?php checked( $lionboost_field['checked'] ); ?><?php disabled( $lionboost_field['disabled'] ); ?>>
+		<label for="lionboost_post_exclude_<?php echo esc_attr( $lionboost_field['id'] ); ?>" title="<?php echo esc_attr( $lionboost_field['title'] ); ?>" class="<?php echo esc_attr( $lionboost_field['class'] ); ?>"><?php echo esc_html( $lionboost_field['label'] ); ?></label><br>
 
 		<?php
 	}

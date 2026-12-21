@@ -76,7 +76,6 @@ class CacheDynamicResource extends AbstractOptimization implements Subscriber_In
 		 * Filters files to exclude from static dynamic resources
 		 *
 		 * @since  2.9.3
-		 * @author Remy Perona
 		 *
 		 * @param array $excluded_files An array of filepath to exclude.
 		 */

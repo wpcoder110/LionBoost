@@ -19,7 +19,6 @@ endif;
  * Add cookie when we activate the plugin
  *
  * @since 2.8.15
- * @author Remy Perona
  */
 function lionboost_activate_aelia_prices_by_country() {
 	add_filter( 'lionboost_htaccess_mod_rewrite', '__return_false', 66 );
@@ -37,7 +36,6 @@ add_action( 'activate_woocommerce-prices-by-country/woocommerce-prices-by-countr
  * Remove cookies when we deactivate the plugin
  *
  * @since 2.8.15
- * @author Remy Perona
  */
 function lionboost_deactivate_aelia_prices_by_country() {
 	remove_filter( 'lionboost_htaccess_mod_rewrite', '__return_false', 66 );
@@ -55,7 +53,6 @@ add_action( 'deactivate_woocommerce-prices-by-country/woocommerce-prices-by-coun
  * Add the Aelia Prices by Country cookie to generate caching files depending on its value
  *
  * @since 2.8.15
- * @author Remy Perona
  *
  * @param array $cookies Cookies list to use for dynamic caching.
  * @return array Updated cookies list

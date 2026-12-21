@@ -47,7 +47,7 @@ function lionboost_import_options( array $incoming, array $current ): array {
  */
 function lionboost_export_options() {
 	$site_name = get_lionboost_parse_url( get_home_url() );
-	$site_name = $site_name['host'] . $site_name['path'];
+	$site_name = sanitize_file_name( $site_name['host'] . str_replace( '/', '-', trim( $site_name['path'], '/' ) ) );
 	$filename  = sprintf( 'lionboost-settings-%s-%s-%s.json', $site_name, date( 'Y-m-d' ), uniqid() ); // phpcs:ignore WordPress.DateTime.RestrictedFunctions.date_date
 	return [ $filename, wp_json_encode( lionboost_portable_settings( (array) get_option( LIONBOOST_SLUG ) ), JSON_PRETTY_PRINT ) ]; // do not use get_lionboost_option() here.
 }
@@ -161,7 +161,6 @@ function is_lionboost_generate_caching_mobile_files() { // phpcs:ignore WordPres
  * Get the domain names to DNS prefetch from LionBoost options
  *
  * @since 2.8.9
- * @author Remy Perona
  *
  * return Array An array of domain names to DNS prefetch
  */
@@ -459,7 +458,6 @@ function lionboost_check_key() {
  * Is WP a MultiSite and a subfolder install?
  *
  * @since  3.1.1
- * @author Grégory Viguier
  *
  * @return bool
  */
@@ -487,7 +485,6 @@ function lionboost_is_subfolder_install() {
  * It can be seen like the `RewriteBase` from the .htaccess file, but without the trailing slash.
  *
  * @since  3.1.1
- * @author Grégory Viguier
  *
  * @return string
  */
@@ -514,7 +511,6 @@ function lionboost_get_home_dirname() {
  * Get the URL of the site's root. It corresponds to the main site's home page URL.
  *
  * @since  3.1.1
- * @author Grégory Viguier
  *
  * @return string
  */

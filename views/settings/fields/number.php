@@ -21,13 +21,13 @@ defined( 'ABSPATH' ) || exit;
 
 <div class="lb-field lb-field--text lb-field--number <?php echo esc_attr( $data['container_class'] ); ?>">
 	<div class="lb-text lb-text--number">
-		<label for="<?php echo esc_attr( $data['id'] ); ?>"><?php echo $data['label']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view. ?></label>
+		<label for="<?php echo esc_attr( $data['id'] ); ?>"><?php echo wp_kses_post( $data['label'] ); ?></label>
 		<input type="number" id="<?php echo esc_attr( $data['id'] ); ?>" name="lionboost_settings[<?php echo esc_attr( $data['id'] ); ?>]" value="<?php echo esc_attr( $data['value'] ); ?>">
 	</div>
 
 	<?php if ( ! empty( $data['description'] ) ) : ?>
 	<div class="lb-field-description">
-		<?php echo $data['description']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view. ?>
+		<?php echo wp_kses_post( $data['description'] ); ?>
 	</div>
 	<?php endif; ?>
 </div>

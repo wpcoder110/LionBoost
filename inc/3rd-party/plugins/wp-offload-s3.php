@@ -11,7 +11,6 @@ endif;
  * Compatibility with WP Offload S3.
  *
  * @since 2.10.7
- * @author Remy Perona
  */
 function lionboost_as3cf_compatibility() {
 	global $as3cf;

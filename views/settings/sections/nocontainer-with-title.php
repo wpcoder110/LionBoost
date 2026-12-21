@@ -27,7 +27,7 @@ $lionboost_track_context = [
 
 
 <div class="lb-optionHeader <?php echo esc_attr( $data['class'] ); ?>">
-	<h3 class="lb-title2"><?php echo $data['title']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view. ?></h3>
+	<h3 class="lb-title2"><?php echo wp_kses_post( $data['title'] ); ?></h3>
 	<?php
 	if ( ! empty( $data['help'] ) ) {
 		$this->render_parts_with_data(

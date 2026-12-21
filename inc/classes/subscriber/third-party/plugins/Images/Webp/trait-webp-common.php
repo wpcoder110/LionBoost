@@ -5,7 +5,6 @@ namespace LionBoost\Subscriber\Third_Party\Plugins\Images\Webp;
  * Trait for webp subscribers, focussed on plugins that serve webp images on frontend.
  *
  * @since  3.4
- * @author Grégory Viguier
  */
 trait Webp_Common {
 
@@ -14,7 +13,6 @@ trait Webp_Common {
 	 *
 	 * @since  3.4
 	 * @access public
-	 * @author Grégory Viguier
 	 *
 	 * @param  array $webp_plugins An array of Webp_Interface objects.
 	 * @return array
@@ -29,7 +27,6 @@ trait Webp_Common {
 	 *
 	 * @since  3.4
 	 * @access public
-	 * @author Grégory Viguier
 	 */
 	public function plugin_activation() {
 		if ( $this->is_serving_webp() ) {
@@ -42,7 +39,6 @@ trait Webp_Common {
 	 *
 	 * @since  3.4
 	 * @access public
-	 * @author Grégory Viguier
 	 */
 	public function plugin_deactivation() {
 		if ( $this->is_serving_webp() ) {
@@ -55,14 +51,12 @@ trait Webp_Common {
 	 *
 	 * @since  3.4
 	 * @access public
-	 * @author Grégory Viguier
 	 */
 	public function trigger_webp_change() {
 		/**
 		 * Trigger an action when the webp feature is enabled/disabled in a third party plugin.
 		 *
 		 * @since  3.4
-		 * @author Grégory Viguier
 		 */
 		do_action( 'lionboost_third_party_webp_change' );
 	}

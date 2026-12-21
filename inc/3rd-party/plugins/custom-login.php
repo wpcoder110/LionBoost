@@ -16,7 +16,6 @@ if ( class_exists( 'Custom_Login_Page_Template' ) ) {
  * Add custom login page to excluded urls array
  *
  * @since 2.7
- * @author Remy Perona
  *
  * @param Array $urls Array of pages to exclude.
  * @param bool  $show_safe_content show sensitive uris.
@@ -37,7 +36,6 @@ function lionboost_add_custom_login_exclude_pages( $urls, $show_safe_content = t
  * Add custom login page to excluded urls array on plugin activation
  *
  * @since 2.7
- * @author Remy Perona
  */
 function lionboost_activate_custom_login_page_template() {
 	add_filter( 'lionboost_cache_reject_uri', 'lionboost_add_custom_login_exclude_pages', 2, 2 );
@@ -54,7 +52,6 @@ add_action( 'activate_custom-login-page-template/custom-login-page-template.php'
  * Remove custom login page from excluded urls array on plugin activation
  *
  * @since 2.7
- * @author Remy Perona
  */
 function lionboost_remove_custom_login_exclude_pages() {
 	remove_filter( 'lionboost_cache_reject_uri', 'lionboost_add_custom_login_exclude_pages' );

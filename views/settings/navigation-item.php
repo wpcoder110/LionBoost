@@ -25,10 +25,9 @@ $lionboost_is_link   = ! empty( $data['url'] );
 $lionboost_href      = $lionboost_is_link ? $data['url'] : '#' . $data['id'];
 $lionboost_classes   = 'lb-menuItem' . ( $lionboost_is_sub ? ' lb-menuItem--sub' : '' ) . ( ! empty( $data['class'] ) ? ' ' . $data['class'] : '' );
 $lionboost_new_tab   = $lionboost_is_link && '_blank' === ( $data['target'] ?? '' );
-$lionboost_rel_attr  = $lionboost_new_tab ? ' rel="noopener noreferrer"' : '';
 
 ?>
-<a href="<?php echo esc_url( $lionboost_href ); ?>" id="lb-nav-<?php echo esc_attr( $data['id'] ); ?>" class="<?php echo esc_attr( $lionboost_classes ); ?>"<?php echo $lionboost_is_link && ! empty( $data['target'] ) ? ' target="' . esc_attr( $data['target'] ) . '"' : ''; ?><?php echo $lionboost_rel_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static strings. ?>>
+<a href="<?php echo esc_url( $lionboost_href ); ?>" id="lb-nav-<?php echo esc_attr( $data['id'] ); ?>" class="<?php echo esc_attr( $lionboost_classes ); ?>"<?php echo $lionboost_is_link && ! empty( $data['target'] ) ? ' target="' . esc_attr( $data['target'] ) . '"' : ''; ?><?php echo $lionboost_new_tab ? ' rel="noopener noreferrer"' : ''; ?>>
 	<?php if ( $lionboost_is_sub ) : ?>
 		<?php echo esc_html( $data['title'] ); ?>
 		<?php if ( $lionboost_new_tab ) : ?>

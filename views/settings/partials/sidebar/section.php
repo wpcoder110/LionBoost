@@ -19,5 +19,5 @@ if ( empty( $data['content'] ) ) {
 }
 ?>
 <div class="<?php echo esc_attr( trim( 'lb-Dashboard-sidebar-section ' . ( $data['class'] ?? '' ) ) ); ?>">
-	<?php echo $data['content']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in its own view. ?>
+	<?php echo wp_kses_post( $data['content'] ); ?>
 </div>

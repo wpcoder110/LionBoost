@@ -94,7 +94,7 @@ class StreamHandler extends MonoStreamHandler {
 
 		if ( ! is_resource( $file_resource ) ) {
 			$this->has_error = true;
-			throw new UnexpectedValueException( sprintf( 'The file "%s" could not be opened: ' . $this->error_message, $file_path ) ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped
+			throw new UnexpectedValueException( 'The LionBoost log protection file could not be opened.' );
 		}
 
 		$new_content = "<FilesMatch \"\\.log(\\.html)?$\">\n<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\nOrder allow,deny\nDeny from all\n</IfModule>\n</FilesMatch>\nOptions -Indexes";

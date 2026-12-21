@@ -59,7 +59,6 @@ class Optimization extends Abstract_Buffer {
 		 * Triggered before LionBoost starts the optimization process.
 		 *
 		 * @since  3.4.2
-		 * @author Soponar Cristina
 		 *
 		 * @param string $buffer HTML content.
 		 */

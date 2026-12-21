@@ -18,7 +18,6 @@ endif;
  * Update .htaccess & config files when the "Enabled" and "Autoblock" options are turned on.
  *
  * @since 2.9
- * @author Remy Perona
  *
  * @param array $old_value Previous values for the plugin options.
  * @param array $value New values for the plugin options.
@@ -32,7 +31,6 @@ function lionboost_after_update_wp_cookie_allow_options( $old_value, $value ) { 
  * Add cookies when we activate the plugin.
  *
  * @since 2.9
- * @author Remy Perona
  */
 function lionboost_activate_wp_cookie_allow() {
 	// clear the cache because plugin might be enabled already before.
@@ -44,7 +42,6 @@ add_action( 'activate_wp-cookie-allow/wp-cookie-allow.php', 'lionboost_activate_
  * Remove cookies when we deactivate the plugin
  *
  * @since 2.9
- * @author Remy Perona
  */
 function lionboost_deactivate_wp_cookie_allow() {
 	// clear the cache because the bar/box and other WeePie Cookie Allow plugin frontend HTML is not needed anymore.

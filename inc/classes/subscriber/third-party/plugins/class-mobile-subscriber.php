@@ -9,7 +9,6 @@ defined( 'ABSPATH' ) || exit;
  * Class that handles events related to plugins that add mobile themes.
  *
  * @since  3.2
- * @author Grégory Viguier
  */
 class Mobile_Subscriber implements Subscriber_Interface {
 
@@ -18,7 +17,6 @@ class Mobile_Subscriber implements Subscriber_Interface {
 	 *
 	 * @since  3.2
 	 * @access protected
-	 * @author Grégory Viguier
 	 *
 	 * @var array
 	 */
@@ -32,7 +30,6 @@ class Mobile_Subscriber implements Subscriber_Interface {
 	 *
 	 * @since  3.2
 	 * @access protected
-	 * @author Grégory Viguier
 	 *
 	 * @var array An array of arrays of booleans.
 	 *            First level of keys corresponds to the network ID. Second level of keys corresponds to the blog ID.
@@ -44,7 +41,6 @@ class Mobile_Subscriber implements Subscriber_Interface {
 	 *
 	 * @since  3.2
 	 * @access public
-	 * @author Grégory Viguier
 	 *
 	 * @return array
 	 */
@@ -121,7 +117,6 @@ class Mobile_Subscriber implements Subscriber_Interface {
 	 *
 	 * @since  3.2
 	 * @access public
-	 * @author Grégory Viguier
 	 *
 	 * @param string $option Name of the option to add.
 	 * @param mixed  $value  Value of the option.
@@ -135,7 +130,6 @@ class Mobile_Subscriber implements Subscriber_Interface {
 	 *
 	 * @since  3.2
 	 * @access public
-	 * @author Grégory Viguier
 	 *
 	 * @param mixed $old_value The old option value.
 	 * @param mixed $value     Value of the option.
@@ -150,7 +144,6 @@ class Mobile_Subscriber implements Subscriber_Interface {
 	 *
 	 * @since  3.2
 	 * @access public
-	 * @author Grégory Viguier
 	 */
 	public function delete_option_callback() {
 		static::update_mobile_cache_activation();
@@ -162,7 +155,6 @@ class Mobile_Subscriber implements Subscriber_Interface {
 	 *
 	 * @since  3.2
 	 * @access public
-	 * @author Grégory Viguier
 	 *
 	 * @param string $option     Name of the option to add.
 	 * @param mixed  $value      Value of the option.
@@ -179,7 +171,6 @@ class Mobile_Subscriber implements Subscriber_Interface {
 	 *
 	 * @since  3.2
 	 * @access public
-	 * @author Grégory Viguier
 	 *
 	 * @param string $option     Name of the option to add.
 	 * @param mixed  $value      Value of the option.
@@ -198,7 +189,6 @@ class Mobile_Subscriber implements Subscriber_Interface {
 	 *
 	 * @since  3.2
 	 * @access public
-	 * @author Grégory Viguier
 	 *
 	 * @param string $option     Name of the option to add.
 	 * @param int    $network_id ID of the network.
@@ -214,7 +204,6 @@ class Mobile_Subscriber implements Subscriber_Interface {
 	 *
 	 * @since  3.2
 	 * @access public
-	 * @author Grégory Viguier
 	 *
 	 * @param mixed $value     The new option value.
 	 * @param mixed $old_value The old option value.
@@ -235,7 +224,6 @@ class Mobile_Subscriber implements Subscriber_Interface {
 	 *
 	 * @since  3.4.2
 	 * @access public
-	 * @author Soponar Cristina
 	 *
 	 * @return void
 	 */
@@ -253,7 +241,6 @@ class Mobile_Subscriber implements Subscriber_Interface {
 	 *
 	 * @since  3.2
 	 * @access public
-	 * @author Grégory Viguier
 	 *
 	 * @param  array $values Option values.
 	 * @return array
@@ -271,7 +258,6 @@ class Mobile_Subscriber implements Subscriber_Interface {
 	 *
 	 * @since  3.2
 	 * @access public
-	 * @author Grégory Viguier
 	 *
 	 * @param  int|null $value Option value.
 	 * @return int|null
@@ -293,7 +279,6 @@ class Mobile_Subscriber implements Subscriber_Interface {
 	 *
 	 * @since  3.2
 	 * @access public
-	 * @author Grégory Viguier
 	 */
 	public static function update_mobile_cache_activation() {
 		// Reset class cache.
@@ -312,7 +297,6 @@ class Mobile_Subscriber implements Subscriber_Interface {
 	 *
 	 * @since  3.2
 	 * @access public
-	 * @author Grégory Viguier
 	 */
 	public static function reset_class_cache() {
 		// Reset class cache.
@@ -324,7 +308,6 @@ class Mobile_Subscriber implements Subscriber_Interface {
 	 *
 	 * @since  3.2
 	 * @access public
-	 * @author Grégory Viguier
 	 *
 	 * @return array
 	 */
@@ -358,7 +341,6 @@ class Mobile_Subscriber implements Subscriber_Interface {
 	 *
 	 * @since  3.2
 	 * @access public
-	 * @author Grégory Viguier
 	 *
 	 * @return bool True if a mobile plugin in the list is active, false otherwise.
 	 */

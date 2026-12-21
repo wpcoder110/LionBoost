@@ -2,12 +2,12 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Stops LionBoost from running next to WP Rocket or another page cache plugin.
+ * Stops LionBoost from running alongside another page cache plugin.
  *
  * Two page cache plugins on one site fight over advanced-cache.php, the
  * WP_CACHE constant and the .htaccess rules, which breaks caching or the site.
  * LionBoost refuses to activate while one is present, and pauses itself if
- * WP Rocket is turned on after it.
+ * the conflicting plugin is activated later.
  */
 class LionBoost_Conflict_Check {
 	/**
@@ -33,7 +33,7 @@ class LionBoost_Conflict_Check {
 	 */
 	public function get_known_conflicts() {
 		$plugins = [
-			'wp-rocket/wp-rocket.php'                     => 'WP Rocket',
+			'wp-rocket/wp-rocket.php'                     => __( 'another page cache plugin', 'lionboost' ),
 			'w3-total-cache/w3-total-cache.php'           => 'W3 Total Cache',
 			'wp-super-cache/wp-cache.php'                 => 'WP Super Cache',
 			'litespeed-cache/litespeed-cache.php'         => 'LiteSpeed Cache',
@@ -75,11 +75,11 @@ class LionBoost_Conflict_Check {
 	}
 
 	/**
-	 * Tells if WP Rocket is active, whatever folder it was installed in.
+	 * Detect a conflicting cache even if its folder was renamed.
 	 *
 	 * @return bool
 	 */
-	public function is_wp_rocket_active() {
+	public function has_incompatible_cache() {
 		if ( defined( 'WP_ROCKET_VERSION' ) ) {
 			return true;
 		}
@@ -109,8 +109,8 @@ class LionBoost_Conflict_Check {
 			}
 		}
 
-		if ( $this->is_wp_rocket_active() && ! in_array( 'WP Rocket', $conflicts, true ) ) {
-			$conflicts['wp-rocket'] = 'WP Rocket';
+		if ( $this->has_incompatible_cache() && ! isset( $conflicts['wp-rocket/wp-rocket.php'] ) ) {
+			$conflicts['wp-rocket'] = __( 'another page cache plugin', 'lionboost' );
 		}
 
 		return $conflicts;
@@ -152,7 +152,7 @@ class LionBoost_Conflict_Check {
 	public function check() {
 		register_activation_hook( $this->plugin_file, [ $this, 'on_activation' ] );
 
-		if ( ! $this->is_wp_rocket_active() ) {
+		if ( ! $this->has_incompatible_cache() ) {
 			return true;
 		}
 
@@ -203,7 +203,7 @@ class LionBoost_Conflict_Check {
 	}
 
 	/**
-	 * Admin notice shown while LionBoost is paused because WP Rocket is active.
+	 * Admin notice shown while LionBoost is paused because another cache is active.
 	 *
 	 * @return void
 	 */
@@ -215,7 +215,7 @@ class LionBoost_Conflict_Check {
 		printf(
 			'<div class="notice notice-error"><p><strong>%1$s</strong> %2$s</p></div>',
 			esc_html__( 'LionBoost is paused.', 'lionboost' ),
-			esc_html__( 'WP Rocket is active, and the two cannot run on the same site. Deactivate one of them.', 'lionboost' )
+			esc_html__( 'Another page cache plugin is active. Deactivate it to resume LionBoost.', 'lionboost' )
 		);
 	}
 }

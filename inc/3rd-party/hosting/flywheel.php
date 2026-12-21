@@ -6,7 +6,6 @@ defined( 'ABSPATH' ) || exit;
  * Changes the text on the Varnish one-click block.
  *
  * @since  3.0
- * @author Remy Perona
  *
  * @param array $settings Field settings data.
  *
@@ -53,7 +52,6 @@ add_filter( 'lionboost_varnish_ip', 'lionboost_varnish_ip_on_flywheel' );
  * Remove LionBoost functions on WP core action hooks to prevent triggering a double cache clear.
  *
  * @since  3.3.1
- * @author Remy Perona
  *
  * @return void
  */

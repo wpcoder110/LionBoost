@@ -53,10 +53,12 @@ class Controller implements ControllerInterface {
 			return $payload;
 		}
 
-		$url            = isset( $_POST['url'] ) ? untrailingslashit( esc_url_raw( wp_unslash( $_POST['url'] ) ) ) : '';
+		$url            = isset( $_POST['url'] ) && is_string( $_POST['url'] ) ? untrailingslashit( esc_url_raw( wp_unslash( $_POST['url'] ) ) ) : '';
 		$is_mobile      = isset( $_POST['is_mobile'] ) ? filter_var( wp_unslash( $_POST['is_mobile'] ), FILTER_VALIDATE_BOOLEAN ) : false;
-		$results        = isset( $_POST['results'] ) ? json_decode( wp_unslash( $_POST['results'] ) ) : (object) [ 'lrc' => [] ]; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-		$hashes         = $results->lrc ?? [];
+		$results = isset( $_POST['results'] ) && is_string( $_POST['results'] )
+			? filter_var( wp_unslash( $_POST['results'] ), FILTER_CALLBACK, [ 'options' => [ \LionBoost\Engine\Common\PerformanceHints\BeaconResults::class, 'decode' ] ] )
+			: [];
+		$hashes         = $results['lrc'] ?? [];
 		$below_the_fold = [];
 
 		/**
@@ -140,7 +142,7 @@ class Controller implements ControllerInterface {
 			return $payload;
 		}
 
-		$url       = isset( $_POST['url'] ) ? untrailingslashit( esc_url_raw( wp_unslash( $_POST['url'] ) ) ) : '';
+		$url       = isset( $_POST['url'] ) && is_string( $_POST['url'] ) ? untrailingslashit( esc_url_raw( wp_unslash( $_POST['url'] ) ) ) : '';
 		$is_mobile = isset( $_POST['is_mobile'] ) ? filter_var( wp_unslash( $_POST['is_mobile'] ), FILTER_VALIDATE_BOOLEAN ) : false;
 
 		$row = $this->query->get_row( $url, $is_mobile );

@@ -3,7 +3,6 @@
  * Compatibility with UK Cookie Consent.
  *
  * @since  3.2
- * @author TheZoker
  * @link   https://wordpress.org/plugins/uk-cookie-consent/
  */
 
@@ -19,7 +18,6 @@ if ( class_exists( 'CTCC_Public' ) ) {
  * Return the cookie name set by UK Cookie Consent plugin.
  *
  * @since  3.2
- * @author TheZoker
  *
  * @param  array $cookies List of dynamic cookies.
  * @return array          List of dynamic cookies with the UK Cookie Consent cookie appended.
@@ -33,7 +31,6 @@ function lionboost_get_cookie_uk_consent_cookie( $cookies ) {
  * Add dynamic cookie and mandatory cookie when UK Cookie Consent plugin is activated.
  *
  * @since  3.2
- * @author TheZoker
  */
 function lionboost_add_uk_cookie_consent_dynamic_cookie() {
 	add_filter( 'lionboost_htaccess_mod_rewrite', '__return_false', 62 );
@@ -55,7 +52,6 @@ add_action( 'activate_uk-cookie-consent/uk-cookie-consent.php', 'lionboost_add_u
  * Remove dynamic cookie when Cookie Consent plugin is deactivated.
  *
  * @since  3.2
- * @author TheZoker
  */
 function lionboost_remove_uk_cookie_consent_dynamic_cookie() {
 	remove_filter( 'lionboost_htaccess_mod_rewrite', '__return_false', 62 );

@@ -22,13 +22,13 @@ defined( 'ABSPATH' ) || exit;
 
 <div class="lb-fieldsContainer <?php echo esc_attr( $data['class'] ); ?>">
 	<fieldset class="lb-fieldsContainer-fieldset">
-		<div class="lb-field lb-field--textarea"<?php echo $data['parent']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $data['parent'] escaped with esc_attr. ?>>
+		<div class="lb-field lb-field--textarea"<?php $this->print_attributes( ! empty( $data['parent'] ) ? [ 'data-parent' => $data['parent'] ] : [] ); ?>>
 			<?php if ( ! empty( $data['label'] ) ) : ?>
-				<label for="<?php echo esc_attr( $data['id'] ); ?>" class="lb-field-description-label"><?php echo $data['label']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $data['label'] escaped with esc_attr. ?></label>
+				<label for="<?php echo esc_attr( $data['id'] ); ?>" class="lb-field-description-label"><?php echo wp_kses_post( $data['label'] ); ?></label>
 			<?php endif; ?>
 			<?php if ( ! empty( $data['description'] ) ) : ?>
 				<div class="lb-field-description">
-					<?php echo $data['description']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view. ?>
+					<?php echo wp_kses_post( $data['description'] ); ?>
 				</div>
 			<?php endif; ?>
 			<div class="lb-textarea">
@@ -36,7 +36,7 @@ defined( 'ABSPATH' ) || exit;
 			</div>
 			<?php if ( ! empty( $data['helper'] ) ) : ?>
 				<div class="lb-field-description lb-field-description-helper">
-					<?php echo $data['helper']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view. ?>
+					<?php echo wp_kses_post( $data['helper'] ); ?>
 				</div>
 			<?php endif; ?>
 		</div>

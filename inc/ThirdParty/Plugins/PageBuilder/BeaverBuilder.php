@@ -32,7 +32,6 @@ class BeaverBuilder implements Subscriber_Interface, PluginCompatibilityInterfac
 	 * Previously lionboost_beaver_builder_clean_domain()
 	 *
 	 * @since 3.6
-	 * @author Remy Perona
 	 */
 	public function purge_cache() {
 		lionboost_clean_minify();

@@ -30,14 +30,13 @@ defined( 'ABSPATH' ) || exit;
 				 * Filters the display of the input
 				 *
 				 * @since 3.0
-				 * @author Remy Perona
 				 *
 				 * @param bool $display True to display, false otherwise.
 				 */
 				if ( apply_filters( 'lionboost_display_input_' . $data['id'], true ) ) :
 					?>
 					<div class="lb-radio lb-radio--reverse">
-						<input type="checkbox" id="<?php echo esc_attr( $data['id'] ); ?>" class="" name="lionboost_settings[<?php echo esc_attr( $data['id'] ); ?>]" value="1" <?php checked( $data['value'], 1 ); ?> <?php echo $data['input_attr'];//phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view. ?>>
+						<input type="checkbox" id="<?php echo esc_attr( $data['id'] ); ?>" class="" name="lionboost_settings[<?php echo esc_attr( $data['id'] ); ?>]" value="1" <?php checked( $data['value'], 1 ); ?> <?php $this->print_attributes( $data['input_attr'] ?? [] ); ?>>
 						<label for="<?php echo esc_attr( $data['id'] ); ?>" class="">
 							<span data-l10n-active="On" data-l10n-inactive="Off" class="lb-radio-ui"></span>
 							<?php if ( empty( $data['hide_status_label'] ) ) : ?>
@@ -64,7 +63,7 @@ defined( 'ABSPATH' ) || exit;
 					<?php endif; ?>
 					<?php if ( ! empty( $data['description'] ) ) : ?>
 						<div class="lb-field-description">
-							<?php echo $data['description']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view. ?>
+							<?php echo wp_kses_post( $data['description'] ); ?>
 						</div>
 					<?php endif; ?>
 				</div>

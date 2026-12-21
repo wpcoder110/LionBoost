@@ -74,7 +74,6 @@ function get_lionboost_config_file() { // phpcs:ignore WordPress.NamingConventio
 	 * Filters the activation of the common cache for logged-in users.
 	 *
 	 * @since 2.10
-	 * @author Remy Perona
 	 *
 	 * @param bool True to activate the common cache, false to ignore.
 	 */
@@ -96,7 +95,6 @@ function get_lionboost_config_file() { // phpcs:ignore WordPress.NamingConventio
 	 * 'desktop' will serve desktop to tablets, 'mobile' will serve mobile to tablets
 	 *
 	 * @since 3.2
-	 * @author Remy Perona
 	 *
 	 * @param string $tablet_version valid values are 'mobile' or 'desktop'
 	 */

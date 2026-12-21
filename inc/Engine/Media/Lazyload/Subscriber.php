@@ -134,7 +134,7 @@ class Subscriber implements Subscriber_Interface {
 			$inline_script = $this->minify_script( $inline_script );
 		}
 
-		echo '<script>' . $inline_script . '</script>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view.
+		wp_print_inline_script_tag( str_ireplace( '</script', '<\/script', $inline_script ) );
 	}
 
 	/**

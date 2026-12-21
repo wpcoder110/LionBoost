@@ -25,9 +25,9 @@ defined( 'ABSPATH' ) || exit;
 
 ?>
 
-<div class="lb-field lb-field--select <?php echo esc_attr( $data['container_class'] ); ?>"<?php echo $data['parent']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $data['parent'] escaped with esc_attr. ?>>
+<div class="lb-field lb-field--select <?php echo esc_attr( $data['container_class'] ); ?>"<?php $this->print_attributes( ! empty( $data['parent'] ) ? [ 'data-parent' => $data['parent'] ] : [] ); ?>>
 	<div class="lb-select">
-		<select id="<?php echo esc_attr( $data['id'] ); ?>" name="lionboost_settings[<?php echo esc_attr( $data['id'] ); ?>]"<?php echo $data['input_attr']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view. ?>>
+		<select id="<?php echo esc_attr( $data['id'] ); ?>" name="lionboost_settings[<?php echo esc_attr( $data['id'] ); ?>]"<?php $this->print_attributes( $data['input_attr'] ?? [] ); ?>>
 		<?php foreach ( $data['choices'] as $value => $label ) : // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound ?>
 			<option value="<?php echo esc_attr( $value ); ?>" <?php selected( $value, $data['value'] ); ?>><?php echo esc_html( $label ); ?></option>
 		<?php endforeach; ?>
@@ -45,7 +45,7 @@ defined( 'ABSPATH' ) || exit;
 
 	<?php if ( ! empty( $data['description'] ) ) : ?>
 		<div class="lb-field-description">
-			<?php echo $data['description']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view. ?>
+			<?php echo wp_kses_post( $data['description'] ); ?>
 		</div>
 	<?php endif; ?>
 </div>

@@ -45,7 +45,7 @@ $lionboost_track_context = [
 
 <div class="lb-fieldsContainer <?php echo esc_attr( $data['class'] ); ?>">
 	<div class="lb-fieldsContainer-description">
-		<?php echo $data['description']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view. ?>
+		<?php echo wp_kses_post( $data['description'] ); ?>
 	</div>
 
 	<fieldset class="lb-fieldsContainer-fieldset">
@@ -56,12 +56,12 @@ $lionboost_track_context = [
 		<?php if ( is_array( $data['helper'] ) ) : ?>
 				<?php foreach ( $data['helper'] as $lionboost_helper ) : ?>
 						<div class="lb-fieldsContainer-helper lb-icon-important">
-							<?php echo $lionboost_helper; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view. ?>
+							<?php echo wp_kses_post( $lionboost_helper ); ?>
 						</div>
 				<?php endforeach; ?>
 		<?php else : ?>
 			<div class="lb-fieldsContainer-helper lb-icon-important">
-				<?php echo $data['helper']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view. ?>
+				<?php echo wp_kses_post( $data['helper'] ); ?>
 			</div>
 		<?php endif; ?>
 	<?php endif; ?>

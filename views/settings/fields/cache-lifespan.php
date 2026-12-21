@@ -14,11 +14,11 @@ $lionboost_purge_unit     = get_lionboost_option( 'purge_cron_unit', 'HOUR_IN_SE
 
 <div class="lb-field--cache">
 	<div class="lb-field-description-label">
-		<?php echo $data['label']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view. ?>
+		<?php echo wp_kses_post( $data['label'] ); ?>
 	</div>
 	<?php if ( ! empty( $data['description'] ) ) : ?>
 	<div class="lb-field-description">
-		<?php echo $data['description']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Dynamic content is properly escaped in the view. ?>
+		<?php echo wp_kses_post( $data['description'] ); ?>
 	</div>
 	<?php endif; ?>
 	<div class="lb-field lb-field--text lb-field--number">
