@@ -56,9 +56,12 @@ class OptimizationProcess extends LionBoost_WP_Background_Process {
 		if ( 'database_all_transients' === $item ) {
 			$number = ExpiredTransients::clean();
 		} elseif ( 'database_optimize_tables' === $item ) {
-			// OPTIMIZE changes the table immediately and has no core API or cacheable result.
 			foreach ( CleanupTargets::tables( true ) as $table ) {
-				$number += (int) ( false !== $wpdb->query( $wpdb->prepare( 'OPTIMIZE TABLE %i', $table ) ) );
+				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Core has no table optimization API. Only freshly checked core tables reach this identifier placeholder.
+				$result = $wpdb->query( $wpdb->prepare( 'OPTIMIZE TABLE %i', $table ) );
+				if ( false !== $result && self::optimization_succeeded( $wpdb->last_result ) ) {
+					++$number;
+				}
 			}
 			wp_cache_delete( 'optimizable_tables', 'lionboost' );
 		} elseif ( is_string( $item ) ) {
@@ -87,6 +90,21 @@ class OptimizationProcess extends LionBoost_WP_Background_Process {
 		}
 
 		return false;
+	}
+
+	/** MySQL can return a successful query with an error in the result rows. */
+	private static function optimization_succeeded( array $rows ): bool {
+		$ok = false;
+		foreach ( $rows as $row ) {
+			$type = strtolower( $row->Msg_type ?? '' );
+			if ( 'error' === $type ) {
+				return false;
+			}
+			if ( 'status' === $type ) {
+				$ok = in_array( strtolower( $row->Msg_text ?? '' ), [ 'ok', 'table is already up to date' ], true );
+			}
+		}
+		return $ok;
 	}
 
 	/**
