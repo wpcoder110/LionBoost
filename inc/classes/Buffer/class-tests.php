@@ -108,6 +108,13 @@ class Tests {
 		}
 
 		self::$cookies = ! empty( $args['cookies'] ) && is_array( $args['cookies'] ) ? $args['cookies'] : [];
+		foreach ( self::$cookies as $name => $value ) {
+			if ( Cache::has_login_marker( [ $name => true ] ) ) {
+				self::$cookies[ $name ] = true;
+			} elseif ( ! is_string( $value ) || preg_match( '/[\x00-\x1f\x7f]/', $value ) ) {
+				unset( self::$cookies[ $name ] );
+			}
+		}
 		self::$post    = ! empty( $args['post'] ) && is_array( $args['post'] ) ? $args['post'] : [];
 		self::$get     = ! empty( $args['get'] ) && is_array( $args['get'] ) ? $args['get'] : [];
 

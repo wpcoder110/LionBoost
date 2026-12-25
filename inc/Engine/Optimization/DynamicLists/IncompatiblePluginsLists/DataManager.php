@@ -30,7 +30,7 @@ class DataManager extends AbstractDataManager {
 	 * @return string
 	 */
 	protected function get_cache_transient_name() {
-		return 'lb_dynamic_lists_incompatible_plugins';
+		return 'lionboost_dynamic_lists_incompatible_plugins';
 	}
 
 	/**

@@ -88,7 +88,7 @@ class DeactivationIntent extends Abstract_Render {
 	 */
 	public function deactivate_and_snooze( $snooze ) {
 		$this->set_snooze( $snooze );
-		deactivate_plugins( 'lionboost/lionboost.php' );
+		deactivate_plugins( plugin_basename( LIONBOOST_FILE ) );
 	}
 
 	/**

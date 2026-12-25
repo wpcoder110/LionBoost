@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
  * @param array $excluded_files Array of excluded files.
  */
 function lionboost_exclude_s2member_dynamic_files( $excluded_files ) {
-	$excluded_files[] = lionboost_clean_exclude_file( plugins_url( '/s2member/s2member-o.php' ) );
+	$excluded_files[] = lionboost_clean_exclude_file( trailingslashit( plugins_url() ) . 's2member/s2member-o.php' );
 
 	return $excluded_files;
 }

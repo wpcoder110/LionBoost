@@ -7,17 +7,9 @@ spl_autoload_register(
 			'LionBoost\\Buffer\\Cache'           => [ $lionboost_path . 'inc/classes/Buffer/class-cache.php' ],
 			'LionBoost\\Buffer\\Tests'           => [ $lionboost_path . 'inc/classes/Buffer/class-tests.php' ],
 			'LionBoost\\Buffer\\Config'          => [ $lionboost_path . 'inc/classes/Buffer/class-config.php' ],
-			'LionBoost\\Logger\\HTMLFormatter'   => [
-				$lionboost_path . 'inc/Logger/HTMLFormatter.php',
-				$lionboost_path . 'inc/classes/logger/class-html-formatter.php',
-			],
 			'LionBoost\\Logger\\Logger'          => [
 				$lionboost_path . 'inc/Logger/Logger.php',
 				$lionboost_path . 'inc/classes/logger/class-logger.php',
-			],
-			'LionBoost\\Logger\\StreamHandler'   => [
-				$lionboost_path . 'inc/Logger/StreamHandler.php',
-				$lionboost_path . 'inc/classes/logger/class-stream-handler.php',
 			],
 			'LionBoost\\Traits\\Memoize'         => [ $lionboost_path . 'inc/classes/traits/trait-memoize.php' ],
 		];
@@ -31,20 +23,6 @@ spl_autoload_register(
 					$file = $file_option;
 					break;
 				}
-			}
-		} elseif ( strpos( $class, 'LionBoost\\Dependencies\\Monolog\\' ) === 0 ) {
-			$class = str_replace( 'LionBoost\\Dependencies\\Monolog\\', '', $class );
-
-			$file = $lionboost_path . 'inc/Dependencies/Monolog/' . str_replace( '\\', '/', $class ) . '.php';
-			if ( ! file_exists( $file ) ) {
-				$file = $lionboost_path . 'vendor/monolog/monolog/src/' . str_replace( '\\', '/', $class ) . '.php';
-			}
-		} elseif ( strpos( $class, 'LionBoost\\Dependencies\\Psr\\Log\\' ) === 0 ) {
-			$class = str_replace( 'LionBoost\\Dependencies\\Psr\\Log\\', '', $class );
-
-			$file = $lionboost_path . 'inc/Dependencies/Psr/Log/' . str_replace( '\\', '/', $class ) . '.php';
-			if ( ! file_exists( $file ) ) {
-				$file = $lionboost_path . 'vendor/psr/log/' . str_replace( '\\', '/', $class ) . '.php';
 			}
 		} else {
 			return;

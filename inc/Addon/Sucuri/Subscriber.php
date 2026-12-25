@@ -102,7 +102,7 @@ class Subscriber implements Subscriber_Interface {
 			];
 		}
 
-		set_transient( get_current_user_id() . '_sucuri_purge_result', $purged_result );
+		set_transient( 'lionboost_sucuri_purge_result_' . get_current_user_id(), $purged_result );
 
 		wp_safe_redirect( esc_url_raw( wp_get_referer() ) );
 		die();
@@ -128,13 +128,13 @@ class Subscriber implements Subscriber_Interface {
 
 		$user_id = get_current_user_id();
 
-		$notice = get_transient( $user_id . '_sucuri_purge_result' );
+		$notice = get_transient( 'lionboost_sucuri_purge_result_' . $user_id );
 
 		if ( ! $notice ) {
 			return;
 		}
 
-		delete_transient( $user_id . '_sucuri_purge_result' );
+		delete_transient( 'lionboost_sucuri_purge_result_' . $user_id );
 
 		lionboost_notice_html(
 			[

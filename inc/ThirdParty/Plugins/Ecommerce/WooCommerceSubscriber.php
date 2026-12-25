@@ -391,7 +391,7 @@ class WooCommerceSubscriber implements Event_Manager_Aware_Subscriber_Interface 
 			return;
 		}
 
-		ob_start( [ $this, 'save_cache_empty_cart' ] );
+		\LionBoost\Buffer\Abstract_Buffer::start_buffer( [ $this, 'save_cache_empty_cart' ] );
 	}
 
 	/**

@@ -184,13 +184,69 @@ class Settings {
 	public function sanitize_callback( $input ) {
 		global $wp_settings_errors;
 
-		$input['offline_mode'] = (int) (bool) ( $input['offline_mode'] ?? $this->options->get( 'offline_mode', 1 ) );
-		$css                   = $input['critical_css'] ?? '';
-		$input['critical_css'] = lionboost_validate_critical_css( $css );
-		if ( ! empty( $css ) && '' === $input['critical_css'] ) {
-			add_settings_error( LIONBOOST_PLUGIN_SLUG, 'invalid_critical_css', __( 'Use plain CSS up to 64 KB without markup, URLs, imports or escape sequences.', 'lionboost' ) );
+		if ( ! is_array( $input ) ) {
+			return $this->options->get_options();
 		}
-		$input['async_css'] = ! empty( $input['async_css'] ) && '' !== $input['critical_css'] ? 1 : 0;
+
+		// Keep unknown form fields and nested structures out of the option.
+		$allowed = [
+			'offline_mode', 'async_css', 'cache_logged_user', 'cache_ssl',
+			'cache_mobile', 'do_caching_mobile_files', 'minify_google_fonts', 'minify_css',
+			'minify_js', 'minify_concatenate_js', 'defer_all_js', 'exclude_defer_js',
+			'emoji', 'lazyload', 'lazyload_iframes', 'lazyload_youtube',
+			'purge_cron_interval', 'purge_cron_unit', 'dns_prefetch', 'cache_purge_pages',
+			'cache_reject_uri', 'cache_reject_cookies', 'cache_query_strings', 'cache_reject_ua',
+			'exclude_css', 'exclude_js', 'exclude_inline_js', 'database_revisions',
+			'database_auto_drafts', 'database_trashed_posts', 'database_spam_comments', 'database_trashed_comments',
+			'database_all_transients', 'database_optimize_tables', 'schedule_automatic_cleanup', 'automatic_cleanup_frequency',
+			'manual_preload', 'sucury_waf_cache_sync', 'sucury_waf_api_key', 'ignore',
+			'control_heartbeat', 'heartbeat_site_behavior', 'heartbeat_admin_behavior', 'heartbeat_editor_behavior',
+			'cdn', 'cdn_cnames', 'cdn_zone', 'minify_concatenate_css',
+			'cache_webp', 'host_fonts_locally', 'auto_preload_fonts', 'image_dimensions',
+			'delay_js', 'delay_js_execution_safe_mode', 'delay_js_exclusions', 'delay_js_exclusions_selected',
+			'exclude_lazyload', 'preload_excluded_uri', 'do_cloudflare', 'cloudflare_devmode',
+			'cloudflare_auto_settings', 'cloudflare_protocol_rewrite', 'cloudflare_email', 'cloudflare_zone_id',
+			'varnish_auto_purge', 'preload_links', 'lazyload_css_bg_img',
+			'cloudflare_api_key', 'debug_enabled', 'cdn_reject_files', 'cdn_reject_pages', 'lb-js-tips',
+		];
+		$input = array_intersect_key( $input, array_flip( $allowed ) );
+		$lists = [
+			'cdn_cnames', 'cdn_zone', 'dns_prefetch', 'cache_purge_pages', 'cache_reject_uri',
+			'cache_reject_cookies', 'cache_query_strings', 'cache_reject_ua', 'exclude_css',
+			'exclude_js', 'exclude_inline_js', 'exclude_defer_js', 'cdn_reject_pages',
+			'cdn_reject_files', 'delay_js_exclusions', 'delay_js_exclusions_selected',
+			'exclude_lazyload', 'preload_excluded_uri',
+		];
+		foreach ( $input as $key => $value ) {
+			if ( is_array( $value ) && in_array( $key, $lists, true ) ) {
+				$input[ $key ] = array_values( array_map( 'strval', array_filter( $value, 'is_scalar' ) ) );
+			} elseif ( ! is_scalar( $value ) ) {
+				unset( $input[ $key ] );
+			}
+		}
+		foreach ( [ 'cdn_cnames', 'cdn_zone', 'delay_js_exclusions_selected' ] as $field ) {
+			$input[ $field ] = array_map( 'sanitize_text_field', (array) ( $input[ $field ] ?? [] ) );
+		}
+		foreach ( [ 'exclude_lazyload', 'preload_excluded_uri', 'delay_js_exclusions' ] as $field ) {
+			if ( isset( $input[ $field ] ) ) {
+				$input[ $field ] = array_map( 'sanitize_text_field', is_array( $input[ $field ] ) ? $input[ $field ] : explode( "\n", $input[ $field ] ) );
+			}
+		}
+		$input['cdn_zone'] = array_slice( $input['cdn_zone'], 0, count( $input['cdn_cnames'] ) );
+
+		// Read after any upgrade in this request. The injected options snapshot can predate it.
+		$saved = get_option( LIONBOOST_SLUG, [] );
+		foreach ( [ 'secret_cache_key', 'minify_css_key', 'minify_js_key', 'version', 'previous_version', 'cloudflare_old_settings' ] as $key ) {
+			$input[ $key ] = $saved[ $key ] ?? $this->options->get( $key );
+		}
+		$input['offline_mode'] = (int) (bool) ( $input['offline_mode'] ?? $this->options->get( 'offline_mode', 1 ) );
+		foreach ( [ 'preload_links', 'lazyload_css_bg_img', 'debug_enabled', 'lb-js-tips', 'async_css', 'minify_concatenate_css', 'cache_webp', 'do_cloudflare', 'cloudflare_devmode', 'cloudflare_auto_settings', 'cloudflare_protocol_rewrite', 'host_fonts_locally', 'auto_preload_fonts', 'image_dimensions', 'delay_js', 'delay_js_execution_safe_mode' ] as $key ) {
+			$input[ $key ] = $this->sanitize_checkbox( $input, $key );
+		}
+		foreach ( [ 'cloudflare_zone_id', 'cloudflare_api_key' ] as $key ) {
+			$input[ $key ] = sanitize_text_field( $input[ $key ] ?? '' );
+		}
+		$input['cloudflare_email'] = sanitize_email( $input['cloudflare_email'] ?? '' );
 
 		$input['cache_logged_user'] = ! empty( $input['cache_logged_user'] ) ? 1 : 0;
 
@@ -357,7 +413,7 @@ class Settings {
 		// change a caller had just made through a raw update_option() write earlier in
 		// the SAME request (e.g. CDNOptionsManager::disable(), whose write triggers this
 		// very sanitize_option_lionboost_settings callback via register_setting()).
-		$input['cdn'] = isset( $input['cdn'] ) ? (int) $input['cdn'] : (int) $this->options->get( 'cdn', 0 );
+		$input['cdn'] = isset( $input['cdn'] ) ? (int) (bool) $input['cdn'] : (int) $this->options->get( 'cdn', 0 );
 
 		// Option : CDN Cnames.
 		if ( isset( $input['cdn_cnames'] ) ) {
@@ -382,7 +438,7 @@ class Settings {
 						'js'         => 1,
 					];
 
-					$input['cdn_zone'][ $i ] = isset( $allowed_cdn_zones[ $input['cdn_zone'][ $i ] ] ) ? $input['cdn_zone'][ $i ] : 'all';
+					$input['cdn_zone'][ $i ] = isset( $input['cdn_zone'][ $i ], $allowed_cdn_zones[ $input['cdn_zone'][ $i ] ] ) ? $input['cdn_zone'][ $i ] : 'all';
 				}
 			}
 

@@ -29,14 +29,10 @@ class Test_LocalSettings extends TestCase {
 		$this->assertSame( 1, $saved['offline_mode'] );
 		$this->assertSame( 1, $saved['minify_css'] );
 		$this->assertSame( 0, $saved['async_css'] );
-		$this->assertSame( '', $saved['critical_css'] );
+		$this->assertArrayNotHasKey( 'critical_css', $saved );
 	}
 
-	public function testOnlyPlainCriticalCssIsAccepted() {
-		$css = '@media (min-width:900px){body{color:red}}';
-		$this->assertSame( $css, lionboost_validate_critical_css( $css ) );
-		foreach ( [ [], 'a{color:red', 'a{background:u/**/rl(example)}', '@import "test";a{color:red}', 'a{color:red}</style>', str_repeat( $css, 2000 ) ] as $input ) {
-			$this->assertSame( '', lionboost_validate_critical_css( $input ) );
-		}
+	public function testManualStylesAreNeverPortable() {
+		$this->assertSame( [], lionboost_portable_settings( [ 'critical_css' => 'body{color:red}' ] ) );
 	}
 }

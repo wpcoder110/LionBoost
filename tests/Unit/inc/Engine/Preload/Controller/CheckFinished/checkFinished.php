@@ -47,7 +47,7 @@ class Test_CheckFinished extends TestCase
 		if($config['is_enabled'] && ($config['remaining'] || $config['have_pending'])) {
 			return;
 		}
-		Functions\expect('delete_transient')->with('lb_preload_running');
+		Functions\expect('delete_transient')->with('lionboost_preload_running');
 	}
 
 	protected function configureRecreateTask($config) {

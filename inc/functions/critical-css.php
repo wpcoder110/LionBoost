@@ -1,19 +1,5 @@
 <?php
-/** Site-authored critical CSS. */
 defined( 'ABSPATH' ) || exit;
-
-function lionboost_validate_critical_css( $css ): string {
-	if ( ! is_string( $css ) || strlen( $css ) > 65536 || false !== strpbrk( $css, "<\\\0" ) ) {
-		return '';
-	}
-	$css = trim( (string) preg_replace( '~/\*.*?\*/~s', '', $css ) );
-	if ( ! preg_match( '/\{[^{}]*:[^{}]+\}/', $css )
-		|| preg_match( '~@(?:import|charset|namespace)\b|(?:url|image-set|image|src|expression)\s*\(~i', $css )
-		|| substr_count( $css, '{' ) !== substr_count( $css, '}' ) ) {
-		return '';
-	}
-	return $css;
-}
 
 /** Use the core enqueue system to preserve dependencies, script strategies and CSP attributes. */
 function lionboost_enqueue_critical_css() {
@@ -21,13 +7,10 @@ function lionboost_enqueue_critical_css() {
 		|| is_lionboost_post_excluded_option( 'async_css' ) ) {
 		return;
 	}
-	$css = lionboost_validate_critical_css( get_lionboost_option( 'critical_css', '' ) );
-	if ( '' === $css ) {
+	// The theme and WordPress own the critical styles. Never accept or print CSS here.
+	if ( '' === trim( wp_get_custom_css() ) || ! has_action( 'wp_head', 'wp_custom_css_cb' ) ) {
 		return;
 	}
-	wp_register_style( 'lionboost-critical', false, [], LIONBOOST_VERSION );
-	wp_enqueue_style( 'lionboost-critical' );
-	wp_add_inline_style( 'lionboost-critical', $css );
 
 	$loader = LIONBOOST_ASSETS_JS_URL . 'async-css.js';
 	if ( ! get_lionboost_option( 'async_css', 0 ) || ! lionboost_local_url( $loader ) ) {

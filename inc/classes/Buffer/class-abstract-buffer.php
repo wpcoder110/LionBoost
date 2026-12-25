@@ -9,6 +9,36 @@ use LionBoost\Logger\Logger;
  * @since  3.3
  */
 abstract class Abstract_Buffer {
+	/** Buffers can nest with one another and with unrelated theme or plugin handlers. */
+	private static $buffers = [];
+
+	public static function start_buffer( callable $callback ): void {
+		if ( ! ob_start( $callback ) ) {
+			return;
+		}
+		$level = ob_get_level();
+		self::$buffers[ $level ] = ob_get_status()['name'];
+		if ( function_exists( 'add_action' ) ) {
+			add_action( 'shutdown', [ self::class, 'finish_buffers' ], 0 );
+		} else {
+			register_shutdown_function( [ self::class, 'finish_buffers' ] );
+		}
+	}
+
+	/** Close our own handlers in reverse order before WordPress flushes any remaining stack. */
+	public static function finish_buffers(): void {
+		while ( ob_get_level() ) {
+			$level = ob_get_level();
+			if ( ! isset( self::$buffers[ $level ] ) || self::$buffers[ $level ] !== ob_get_status()['name'] ) {
+				break;
+			}
+			unset( self::$buffers[ $level ] );
+			if ( ! ob_end_flush() ) {
+				break;
+			}
+		}
+	}
+
 
 	/**
 	 * Process identifier used by the logger.
@@ -95,24 +125,7 @@ abstract class Abstract_Buffer {
 	 * @param string $type    Event type to log. Possible values are 'info', 'error', and 'debug' (default).
 	 */
 	protected function log( $message, $data = [], $type = 'debug' ) {
-		$request_uri = $this->tests->get_raw_request_uri();
-
-		if ( '/' === $request_uri ) {
-			$request_uri = '/ Homepage';
-		}
-
-		$data = array_merge(
-			[
-				$this->get_process_id(),
-				'request_uri' => $request_uri,
-			],
-			$data
-		);
-
-		if ( isset( $data['cookies'] ) ) {
-			$data['cookies'] = Logger::remove_auth_cookies( $data['cookies'] );
-		}
-
+		$data = [];
 		switch ( $type ) {
 			case 'info':
 				Logger::info( $message, $data );

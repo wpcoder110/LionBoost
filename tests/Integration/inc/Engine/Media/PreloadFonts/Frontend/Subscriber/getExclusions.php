@@ -14,7 +14,7 @@ class Test_GetExclusions extends TestCase {
 	 * @dataProvider configTestData
 	 */
 	public function testShouldReturnExpected( $config, $expected ) {
-		set_transient( 'lb_dynamic_lists', $config['get_lists'] );
+		set_transient( 'lionboost_dynamic_lists', $config['get_lists'] );
 
 		$this->assertSame(
 			$expected,

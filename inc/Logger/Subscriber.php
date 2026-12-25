@@ -14,17 +14,12 @@ class Subscriber implements Subscriber_Interface {
 	 */
 	public static function get_subscribed_events() {
 		return [
-			'lionboost_before_debug_status_check' => 'maybe_delete_log_file',
+			'lionboost_deactivation' => 'clear_diagnostics',
 		];
 	}
 
-	/**
-	 * Automatically deletes the log file if it exceeds a maximum file size.
-	 *
-	 * @param bool $debug_enabled Whether debug is enabled and log file auto-delete should proceed.
-	 * @return void
-	 */
-	public function maybe_delete_log_file( $debug_enabled ): void {
-		Logger::maybe_delete_log_file( $debug_enabled );
+	/** Keep diagnostics only while the plugin is active. */
+	public function clear_diagnostics(): void {
+		Logger::disable_debug();
 	}
 }

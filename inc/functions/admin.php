@@ -72,7 +72,7 @@ function lionboost_dismiss_box( $function ) { // phpcs:ignore Universal.NamingCo
  * @since 2.1
  */
 function create_lionboost_uniqid() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals
-	return str_replace( '.', '', uniqid( '', true ) );
+	return bin2hex( random_bytes( 32 ) );
 }
 
 /**

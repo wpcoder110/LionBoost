@@ -46,10 +46,8 @@ class Subscriber implements Subscriber_Interface {
 	 */
 	public static function get_subscribed_events() {
 		return [
-			'lionboost_buffer'                               => [
-				[ 'delay_js', 26 ],
-				[ 'add_delay_js_script', 26 ],
-			],
+			'lionboost_buffer'    => [ 'delay_js', 26 ],
+			'wp_enqueue_scripts'  => [ 'enqueue_delay_script', 1 ],
 			'pre_get_lionboost_option_minify_concatenate_js' => 'maybe_disable_option',
 		];
 	}
@@ -64,59 +62,25 @@ class Subscriber implements Subscriber_Interface {
 	 * @return string
 	 */
 	public function delay_js( $buffer_html ) {
+		// If a theme omitted wp_head, its scripts must remain usable without the loader.
+		if ( ! wp_script_is( 'lionboost-delay', 'done' ) || false === strpos( $buffer_html, 'lionboost-delay-js' ) ) {
+			return $buffer_html;
+		}
 		return $this->html->delay_js( $buffer_html );
 	}
 
-	/**
-	 * Displays the inline script to the head when the option is enabled.
-	 *
-	 * @since 3.9.4 Move meta charset to head.
-	 * @since 3.9 Hooked on lionboost_buffer, display the script right after <head>
-	 * @since 3.7
-	 *
-	 * @param string $html HTML content.
-	 *
-	 * @return string
-	 */
-	public function add_delay_js_script( $html ): string {
+	/** Load the interaction handler in the head, before scripts that it delays. */
+	public function enqueue_delay_script(): void {
 		if ( ! $this->html->is_allowed() ) {
-			return $html;
+			return;
 		}
-
-		$pattern = '/<head[^>]*>/i';
-
-		/**
-		 * Select the version of the JS script used for delay js.
-		 *
-		 * @param string $version Version of the script.
-		 */
 		$version = wpm_apply_filters_typesafe( 'lionboost_delay_js_version_js_script', '' );
-
-		$path_script = lionboost_get_constant( 'LIONBOOST_PATH' ) . "assets/js/lazyload-scripts$version.min.js";
-
-		if ( ! $this->filesystem->exists( $path_script ) ) {
-			$path_script = lionboost_get_constant( 'LIONBOOST_PATH' ) . 'assets/js/lazyload-scripts.min.js';
+		$file    = '1.2.6' === $version ? 'lazyload-scripts1.2.6.min.js' : 'lazyload-scripts.min.js';
+		if ( ! $this->filesystem->exists( LIONBOOST_ASSETS_JS_PATH . $file ) ) {
+			return;
 		}
-
-		$lazyload_script = $this->filesystem->get_contents( $path_script );
-
-		$replaced_html = $html;
-
-		if ( false !== $lazyload_script ) {
-			$replaced_html = preg_replace( $pattern, "$0<script>{$lazyload_script}</script>", $replaced_html, 1 );
-
-			if ( empty( $replaced_html ) ) {
-				return $html;
-			}
-		}
-
-		$replaced_html = preg_replace( $pattern, '$0<script>' . $this->html->get_ie_fallback() . '</script>', $replaced_html, 1 );
-
-		if ( empty( $replaced_html ) ) {
-			return $html;
-		}
-
-		return $this->html->move_meta_charset_to_head( $replaced_html );
+		wp_enqueue_script( 'lionboost-delay', LIONBOOST_ASSETS_JS_URL . $file, [], LIONBOOST_VERSION, false );
+		wp_add_inline_script( 'lionboost-delay', $this->html->get_ie_fallback(), 'before' );
 	}
 
 	/**

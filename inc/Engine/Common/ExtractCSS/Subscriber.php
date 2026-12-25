@@ -46,13 +46,7 @@ class Subscriber implements Subscriber_Interface, LoggerAwareInterface {
 	public function extract_css_files_from_html( array $data ): array {
 
 		if ( ! key_exists( 'html', $data ) ) {
-			$this->logger::notice(
-				'Extract CSS files bailed out',
-				[
-					'type' => 'extract_css',
-					'data' => $data,
-				]
-				);
+			$this->logger::notice( 'CSS processing' );
 			return $data;
 		}
 
@@ -76,24 +70,12 @@ class Subscriber implements Subscriber_Interface, LoggerAwareInterface {
 				||
 				strstr( $style['url'], '//fonts.googleapis.com/css' )
 			) {
-				$this->logger::notice(
-					"Skipped URL: {$style['url']}",
-					[
-						'type' => 'extract_css',
-						'data' => $style[0],
-					]
-					);
+				$this->logger::notice( 'CSS processing' );
 				continue;
 			}
 
 			$css_links [] = $style['url'];
-			$this->logger::notice(
-				"Extracted URL: {$style['url']}",
-				[
-					'type' => 'extract_css',
-					'data' => $style[0],
-				]
-				);
+			$this->logger::notice( 'CSS processing' );
 		}
 
 		$data['css_files'] = array_merge( $data['css_files'], $css_links );
@@ -165,13 +147,7 @@ class Subscriber implements Subscriber_Interface, LoggerAwareInterface {
 	 */
 	public function extract_inline_css_from_html( array $data ): array {
 		if ( ! key_exists( 'html', $data ) ) {
-			$this->logger::notice(
-				'Extract CSS inline bailed out',
-				[
-					'type' => 'extract_css',
-					'data' => $data,
-				]
-				);
+			$this->logger::notice( 'CSS processing' );
 			return $data;
 		}
 
@@ -193,24 +169,12 @@ class Subscriber implements Subscriber_Interface, LoggerAwareInterface {
 			$content = trim( $style['content'] );
 
 			if ( empty( $content ) ) {
-				$this->logger::notice(
-					"Skipped Content: {$style['content']}",
-					[
-						'type' => 'extract_css',
-						'data' => $style[0],
-					]
-					);
+				$this->logger::notice( 'CSS processing' );
 				continue;
 			}
 
 			$css_links [] = $content;
-			$this->logger::notice(
-				"Extracted Content: $content",
-				[
-					'type' => 'extract_css',
-					'data' => $style[0],
-				]
-				);
+			$this->logger::notice( 'CSS processing' );
 		}
 
 		$data['css_inline'] = array_merge( $data['css_inline'], $css_links );

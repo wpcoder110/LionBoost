@@ -48,7 +48,6 @@ find "$DEST/vendor" -type d \( -name .git -o -name tests -o -name Tests -o -name
 find "$DEST/vendor" -type f \( -name 'phpunit.xml*' -o -name '.gitattributes' -o -name '.gitignore' -o -name '.travis.yml' \) -delete
 
 if [ "$TARGET" = "wporg" ]; then
-	sed -i "/^define( 'LIONBOOST_VERSION',/a define( 'LIONBOOST_WPORG_BUILD', true );" "$DEST/lionboost.php"
 	rm -rf "$DEST/inc/Engine/GitHubUpdater"
 	sed -i '/lionboost-github-updater:start/,/lionboost-github-updater:end/d' "$DEST/inc/main.php"
 	composer dump-autoload --working-dir="$DEST" --no-dev --optimize --quiet

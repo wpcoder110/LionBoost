@@ -285,7 +285,6 @@ class Plugin {
 			'varnish_subscriber',
 			'detect_missing_tags_subscriber',
 			'purge_actions_subscriber',
-			'user_cache_key_subscriber',
 			'delay_js_admin_subscriber',
 			'preload_subscriber',
 			'preload_front_subscriber',

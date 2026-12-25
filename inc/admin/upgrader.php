@@ -28,9 +28,14 @@ function lionboost_upgrader() {
 
 		$options += [
 			'offline_mode' => 1,
-			'critical_css' => '',
 			'async_css'    => 0,
 		];
+		if ( $actual_version && version_compare( $actual_version, '0.2.3', '<' ) ) {
+			$options['secret_cache_key'] = create_lionboost_uniqid();
+			$options['async_css']        = 0;
+			wp_delete_file( LIONBOOST_CONFIG_PATH . 'lionboost-debug.log.html' );
+		}
+		unset( $options['critical_css'] );
 		$options['version']          = LIONBOOST_VERSION;
 		$options['previous_version'] = $actual_version;
 
@@ -78,7 +83,6 @@ function lionboost_first_install() {
 			'lionboost_first_install_options',
 			[
 				'offline_mode'                => 1,
-				'critical_css'                => '',
 				'async_css'                   => 0,
 				'secret_cache_key'            => $secret_cache_key,
 				'cache_mobile'                => 1,

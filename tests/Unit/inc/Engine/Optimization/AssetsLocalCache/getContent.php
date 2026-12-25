@@ -16,6 +16,8 @@ class Test_GetContent extends FilesystemTestCase {
 
 	public function setUp() : void {
 		parent::setUp();
+		Functions\when( 'lionboost_local_url' )->justReturn( true );
+		Functions\when( 'lionboost_local_resource' )->justReturn( true );
 
 		$this->stubWpParseUrl();
 	}
@@ -27,7 +29,7 @@ class Test_GetContent extends FilesystemTestCase {
 		if ( ! $config['found'] ) {
 			Functions\expect( 'lionboost_safe_http_get' )
 				->once()
-				->with( $config['url'] )
+				->with( $config['url'], [ 'redirection' => 0 ] )
 				->andReturn( $config['response'] );
 
 			Functions\when( 'wp_remote_retrieve_response_code' )->alias(

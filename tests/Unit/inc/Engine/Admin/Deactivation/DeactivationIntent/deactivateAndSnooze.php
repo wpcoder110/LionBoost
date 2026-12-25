@@ -42,6 +42,10 @@ class Test_DeactivateAndSnooze extends TestCase {
 				->once();
 		}
 
+		if ( ! defined( 'LIONBOOST_FILE' ) ) {
+			define( 'LIONBOOST_FILE', '/plugins/lionboost/lionboost.php' );
+		}
+		Functions\when( 'plugin_basename' )->justReturn( 'lionboost/lionboost.php' );
 		Functions\expect( 'deactivate_plugins' )
 			->with( 'lionboost/lionboost.php' )
 			->once();

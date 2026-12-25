@@ -133,8 +133,9 @@ class Combine extends AbstractJSOptimization implements ProcessorInterface {
 			}
 		}
 
-		// phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedScript
-		$html = str_replace( '</body>', '<script src="' . esc_url( $minify_url ) . '" data-minify="1"></script>' . $move_after . '</body>', $html );
+		// The combined file is created from rendered scripts after the enqueue phase.
+		$tag  = wp_get_script_tag( [ 'src' => esc_url( $minify_url ), 'data-minify' => '1' ] );
+		$html = str_replace( '</body>', trim( $tag ) . $move_after . '</body>', $html );
 
 		foreach ( $combine_scripts as $script ) {
 			if ( in_array( $script[0], $this->failed_scripts, true ) ) {
@@ -162,7 +163,7 @@ class Combine extends AbstractJSOptimization implements ProcessorInterface {
 				preg_match( '/<script\s+([^>]+[\s\'"])?src\s*=\s*[\'"]\s*?(?<url>[^\'"]+\.js(?:\?[^\'"]*)?)\s*?[\'"]([^>]+)?\/?>/Umsi', $script[0], $matches );
 
 				if ( isset( $matches['url'] ) ) {
-					if ( defined( 'LIONBOOST_WPORG_BUILD' ) && ! lionboost_local_resource( $matches['url'] ) ) {
+					if ( ! lionboost_local_resource( $matches['url'] ) ) {
 						return;
 					}
 

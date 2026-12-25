@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace LionBoost\Engine\Media\AboveTheFold\AJAX;
 
+use LionBoost\Engine\Common\PerformanceHints\BeaconResults;
+
 use LionBoost\Engine\Common\PerformanceHints\AJAX\AJAXControllerTrait;
 use LionBoost\Engine\Media\AboveTheFold\Database\Queries\AboveTheFold as ATFQuery;
 use LionBoost\Engine\Common\Context\ContextInterface;
@@ -67,7 +69,7 @@ class Controller implements ControllerInterface {
 		$url       = isset( $_POST['url'] ) && is_string( $_POST['url'] ) ? untrailingslashit( esc_url_raw( wp_unslash( $_POST['url'] ) ) ) : '';
 		$is_mobile = isset( $_POST['is_mobile'] ) ? filter_var( wp_unslash( $_POST['is_mobile'] ), FILTER_VALIDATE_BOOLEAN ) : false;
 		$results = isset( $_POST['results'] ) && is_string( $_POST['results'] )
-			? filter_var( wp_unslash( $_POST['results'] ), FILTER_CALLBACK, [ 'options' => [ \LionBoost\Engine\Common\PerformanceHints\BeaconResults::class, 'decode' ] ] )
+			? BeaconResults::decode( (string) filter_var( wp_unslash( $_POST['results'] ), FILTER_VALIDATE_REGEXP, BeaconResults::ENVELOPE ) )
 			: [];
 		$images    = $results['lcp'] ?? [];
 		$lcp       = 'not found';

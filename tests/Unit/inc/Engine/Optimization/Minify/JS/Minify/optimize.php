@@ -25,6 +25,8 @@ class Test_Optimize extends TestCase {
 
 	public function setUp() : void {
 		parent::setUp();
+		Functions\when( 'lionboost_local_url' )->justReturn( true );
+		Functions\when( 'lionboost_local_resource' )->justReturn( true );
 
 		$GLOBALS['wp_scripts'] = (object) [
 			'registered' => [

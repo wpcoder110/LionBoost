@@ -300,7 +300,7 @@ class Subscriber implements Subscriber_Interface, LoggerAwareInterface {
 			return;
 		}
 
-		set_transient( 'lb_preload_running', true );
+		set_transient( 'lionboost_preload_running', true );
 		$this->queue->add_job_preload_job_check_finished_async();
 		$this->clear_cache->full_clean();
 	}

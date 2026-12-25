@@ -45,7 +45,7 @@ class Test_LoadInitialSitemap extends TestCase {
 			$this->queue->expects()->add_job_preload_job_check_finished_async();
 		}
 		if(key_exists('transient', $expected)) {
-			Functions\expect('set_transient')->with('lb_preload_running', true);
+			Functions\expect('set_transient')->with('lionboost_preload_running', true);
 		}
 
 		Functions\when('home_url')->justReturn($config['home_url']);

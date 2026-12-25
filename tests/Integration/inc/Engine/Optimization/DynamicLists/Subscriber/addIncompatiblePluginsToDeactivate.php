@@ -17,7 +17,7 @@ class Test_AddIncompatiblePluginsToDeactivate extends TestCase {
 	}
 
 	public function tear_down() {
-		delete_transient( 'lb_dynamic_lists_incompatible_plugins' );
+		delete_transient( 'lionboost_dynamic_lists_incompatible_plugins' );
 
 		$this->restoreWpHook( 'lionboost_plugins_to_deactivate' );
 
@@ -28,7 +28,7 @@ class Test_AddIncompatiblePluginsToDeactivate extends TestCase {
 	 * @dataProvider configTestData
 	 */
 	public function testShouldReturnExpected( $original, $plugins_list, $expected ) {
-		set_transient( 'lb_dynamic_lists_incompatible_plugins', $plugins_list, HOUR_IN_SECONDS );
+		set_transient( 'lionboost_dynamic_lists_incompatible_plugins', $plugins_list, HOUR_IN_SECONDS );
 
 		$this->assertSame(
 			$expected,

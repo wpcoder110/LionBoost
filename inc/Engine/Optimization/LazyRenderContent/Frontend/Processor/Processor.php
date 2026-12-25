@@ -19,19 +19,7 @@ class Processor {
 	 * @return void
 	 */
 	public function set_processor( $processor ): void {
-		switch ( $processor ) {
-			case 'dom':
-				$this->processor = new Dom();
-				break;
-			case 'simplehtmldom':
-				$this->processor = new SimpleHtmlDom();
-				break;
-			case 'regex':
-				$this->processor = new Regex();
-				break;
-			default:
-				$this->processor = new Dom();
-		}
+		$this->processor = 'regex' === $processor || ! extension_loaded( 'dom' ) ? new Regex() : new Dom();
 	}
 
 	/**

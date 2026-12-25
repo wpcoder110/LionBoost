@@ -16,10 +16,10 @@ function lionboost_bad_deactivations() {
 		return;
 	}
 
-	$msgs = get_transient( $current_user->ID . '_donotdeactivatelionboost' );
+	$msgs = get_transient( 'lionboost_deactivation_blocked_' . $current_user->ID );
 	if ( current_user_can( 'lionboost_manage_options' ) && $msgs ) {
 
-		delete_transient( $current_user->ID . '_donotdeactivatelionboost' );
+		delete_transient( 'lionboost_deactivation_blocked_' . $current_user->ID );
 		$errors = [];
 
 		foreach ( $msgs as $msg ) {
@@ -143,7 +143,7 @@ function lionboost_plugins_to_deactivate() {
 
 		foreach ( $plugins as $k => $plugin ) {
 			$plugin_data = get_plugin_data( WP_PLUGIN_DIR . DIRECTORY_SEPARATOR . $plugin );
-			$warning    .= '<li><b>' . $plugin_data['Name'] . '</b>' . ( isset( $plugins_explanations[ $k ] ) ? ' - ' . $plugins_explanations[ $k ] : '' ) . '</span> <a href="' . wp_nonce_url( admin_url( 'admin-post.php?action=deactivate_plugin&plugin=' . rawurlencode( $plugin ) ), 'deactivate_plugin' ) . '" class="button-secondary alignright">' . __( 'Deactivate', 'lionboost' ) . '</a></li>';
+			$warning .= '<li><b>' . esc_html( $plugin_data['Name'] ) . '</b>' . ( isset( $plugins_explanations[ $k ] ) ? ' - ' . wp_kses_post( $plugins_explanations[ $k ] ) : '' ) . ' <a href="' . esc_url( admin_url( 'plugins.php' ) ) . '">' . esc_html__( 'Manage plugins', 'lionboost' ) . '</a></li>';
 		}
 
 		$warning .= '</ul>';
@@ -301,7 +301,7 @@ function lionboost_warning_config_dir_permissions() {
 			return;
 		}
 
-		$message = lionboost_notice_writing_permissions( trim( str_replace( ABSPATH, '', LIONBOOST_CONFIG_PATH ), '/' ) );
+		$message = lionboost_notice_writing_permissions( wp_normalize_path( LIONBOOST_CONFIG_PATH ) );
 
 		lionboost_notice_html(
 			[
@@ -509,9 +509,9 @@ function lionboost_notice_html( $args ) {
 			$permit_force_deactivation = apply_filters( 'lionboost_permit_force_deactivation', true );
 
 			// We add a link to permit "force deactivation", use at your own risks.
-			if ( $permit_force_deactivation ) {
+			if ( $permit_force_deactivation && current_user_can( 'deactivate_plugin', plugin_basename( LIONBOOST_FILE ) ) ) {
 				global $status, $page, $s;
-				$plugin_file  = 'lionboost/lionboost.php';
+				$plugin_file  = plugin_basename( LIONBOOST_FILE );
 				$lionboost_nonce = wp_create_nonce( 'force_deactivation' );
 
 				$args['action'] = '<a href="' . wp_nonce_url( 'plugins.php?action=deactivate&amp;lionboost_nonce=' . $lionboost_nonce . '&amp;plugin=' . $plugin_file . '&amp;plugin_status=' . $status . '&amp;paged=' . $page . '&amp;s=' . $s, 'deactivate-plugin_' . $plugin_file ) . '">' . __( 'Force deactivation ', 'lionboost' ) . '</a>';

@@ -16,6 +16,8 @@ class Test_ValidateIntegrity extends FilesystemTestCase {
 
 	public function setUp() : void {
 		parent::setUp();
+		Functions\when( 'lionboost_local_url' )->justReturn( true );
+		Functions\when( 'lionboost_local_resource' )->justReturn( true );
 
 		$this->stubWpParseUrl();
 	}
@@ -30,7 +32,7 @@ class Test_ValidateIntegrity extends FilesystemTestCase {
 		if ( ! is_null( $file_contents ) ){
 			Functions\expect( 'lionboost_safe_http_get' )
 				->once()
-				->with( $asset['url'] );
+				->with( $asset['url'], [ 'redirection' => 0 ] );
 
 			Functions\expect( 'wp_remote_retrieve_response_code' )
 				->once()

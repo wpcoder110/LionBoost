@@ -209,7 +209,7 @@ class Controller {
 		$font_provider_path = sprintf( '%s/', $font_provider );
 
 		$original_url  = html_entity_decode( $original_url, ENT_QUOTES );
-		$gf_parameters = wp_parse_url( $original_url, PHP_URL_QUERY );
+		$gf_parameters = (string) wp_parse_url( $original_url, PHP_URL_QUERY );
 
 		if ( $this->is_host_fonts_inline_css() ) {
 			$local_css_path = $this->get_css_path( $hash, $font_provider );
@@ -226,8 +226,8 @@ class Controller {
 
 		return sprintf(
 			'<link rel="stylesheet" href="%1$s" data-lb-hosted-gf-parameters="%2$s"/>', // phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedStylesheet
-			$url,
-			$gf_parameters
+			esc_url( $url ),
+			esc_attr( (string) $gf_parameters )
 		);
 	}
 
@@ -321,8 +321,8 @@ class Controller {
 
 		return sprintf(
 			'<style data-lb-hosted-gf-parameters="%1$s">%2$s</style>',
-			$gf_parameters,
-			$content
+			esc_attr( $gf_parameters ),
+			str_replace( '<', '\\3c ', $content )
 		);
 	}
 

@@ -31,13 +31,13 @@ class Subscriber implements Subscriber_Interface {
 		}
 
 		$user_id = get_current_user_id();
-		$notice  = get_transient( $user_id . '_cloudflare_purge_result' );
+		$notice  = get_transient( 'lionboost_cloudflare_purge_result_' . $user_id );
 
 		if ( ! $notice ) {
 			return;
 		}
 
-		delete_transient( $user_id . '_cloudflare_purge_result' );
+		delete_transient( 'lionboost_cloudflare_purge_result_' . $user_id );
 
 		lionboost_notice_html(
 			[
@@ -60,7 +60,7 @@ class Subscriber implements Subscriber_Interface {
 		}
 
 		$user_id = get_current_user_id();
-		$notices = get_transient( $user_id . '_cloudflare_update_settings' );
+		$notices = get_transient( 'lionboost_cloudflare_update_settings_' . $user_id );
 
 		if ( ! $notices ) {
 			return;
@@ -69,7 +69,7 @@ class Subscriber implements Subscriber_Interface {
 		$errors  = '';
 		$success = '';
 		$pre     = '';
-		delete_transient( $user_id . '_cloudflare_update_settings' );
+		delete_transient( 'lionboost_cloudflare_update_settings_' . $user_id );
 
 		if ( isset( $notices['pre'] ) ) {
 			$pre = $notices['pre'];

@@ -9,16 +9,6 @@ namespace LionBoost\Buffer;
 class Cache extends Abstract_Buffer {
 
 	/**
-	 * Prefix used to build the companion cookie name that validates the per-user cache username.
-	 *
-	 * Defined here rather than in UserCacheKeySubscriber because this class also runs from
-	 * advanced-cache.php, before WordPress and the Composer autoloader are loaded.
-	 *
-	 * @var string
-	 */
-	const USER_CACHE_COOKIE_PREFIX = 'lionboost_ucc_';
-
-	/**
 	 * Process identifier used by the logger.
 	 *
 	 * @var    string
@@ -87,6 +77,14 @@ class Cache extends Abstract_Buffer {
 	 * @since  3.3
 	 */
 	public function maybe_init_process() {
+		// Defer private requests until WordPress itself has authenticated the visitor.
+		if ( self::has_login_marker( (array) $this->tests->get_cookies() ) && ( ! function_exists( 'did_action' ) || ! did_action( 'wp_loaded' ) ) ) {
+			if ( function_exists( 'add_action' ) ) {
+				add_action( 'wp_loaded', [ $this, 'maybe_init_process' ], 1 );
+			}
+			return;
+		}
+
 		if ( ! $this->tests->can_init_process() ) {
 			$this->define_donotoptimize_true();
 			$this->log_last_test_error();
@@ -168,7 +166,7 @@ class Cache extends Abstract_Buffer {
 			]
 		);
 
-		ob_start( [ $this, 'maybe_process_buffer' ] );
+		\LionBoost\Buffer\Abstract_Buffer::start_buffer( [ $this, 'maybe_process_buffer' ] );
 	}
 
 	/**
@@ -615,115 +613,34 @@ class Cache extends Abstract_Buffer {
 			$host = str_replace( '.', '_', $host );
 		}
 
-		$request_uri              = $this->tests->get_clean_request_uri();
-		$cookie_hash              = $this->config->get_config( 'cookie_hash' );
-		$logged_in_cookie         = $this->config->get_config( 'logged_in_cookie' );
-		$logged_in_cookie_no_hash = str_replace( $cookie_hash, '', $logged_in_cookie );
-
-		// Get cache folder of host name.
-		if ( $logged_in_cookie && isset( $cookies[ $logged_in_cookie ] ) && ! $this->tests->has_rejected_cookie( $logged_in_cookie_no_hash ) ) {
-			$user_key = explode( '|', $cookies[ $logged_in_cookie ] );
-			$user_key = reset( $user_key );
-
-			if ( ! $this->is_valid_user_cache_cookie( $cookies, $user_key ) ) {
-				// Could not confirm who this user is. WordPress may still render the page as logged in,
-				// so it must not land in the public folder nor in any per-user folder: bypass the cache.
+		$request_uri = $this->tests->get_clean_request_uri();
+		if ( self::has_login_marker( (array) $cookies ) ) {
+			if ( ! function_exists( 'get_current_user_id' ) || ! function_exists( 'get_lionboost_option' ) || ! get_lionboost_option( 'cache_logged_user' ) ) {
 				return '';
 			}
-
-			if ( $this->config->get_config( 'common_cache_logged_users' ) ) {
-				return $this->cache_dir_path . $host . '-loggedin-' . $this->config->get_config( 'secret_cache_key' ) . rtrim( $request_uri, '/' );
+			$bucket = self::user_bucket( get_current_user_id(), (string) get_lionboost_option( 'secret_cache_key' ) );
+			if ( '' === $bucket ) {
+				return '';
 			}
-
-			$user_key = $this->sanitize_user( $user_key ) . '-' . $this->config->get_config( 'secret_cache_key' );
-
-			// Get cache folder of host name.
-			return $this->cache_dir_path . $host . '-' . $user_key . rtrim( $request_uri, '/' );
+			$host .= '-' . $bucket;
 		}
 
 		return $this->cache_dir_path . $host . rtrim( $request_uri, '/' );
 	}
 
-	/**
-	 * Checks that the companion cache cookie confirms the username segment of the
-	 * `wordpress_logged_in_*` cookie before it is trusted to pick a cache bucket.
-	 *
-	 * Only trust this cookie's username if the companion validation cookie matches and has
-	 * not expired.
-	 *
-	 * @param array  $cookies  Cookies for the current request.
-	 * @param string $username Username segment read from the logged-in cookie.
-	 * @return bool
-	 */
-	private function is_valid_user_cache_cookie( array $cookies, string $username ): bool {
-		$secret      = (string) $this->config->get_config( 'secret_cache_key' );
-		$cookie_name = self::get_user_cache_cookie_name( (string) $this->config->get_config( 'cookie_hash' ), $secret );
-
-		if ( empty( $cookies[ $cookie_name ] ) ) {
-			return false;
+	/** Only inspect names. WordPress validates the session. */
+	public static function has_login_marker( array $cookies ): bool {
+		foreach ( array_keys( $cookies ) as $key ) {
+			if ( 0 === strpos( (string) $key, 'wordpress_logged_in_' ) || ( defined( 'LOGGED_IN_COOKIE' ) && LOGGED_IN_COOKIE === $key ) ) {
+				return true;
+			}
 		}
-
-		return self::is_valid_user_cache_cookie_value( (string) $cookies[ $cookie_name ], $username, $secret );
+		return false;
 	}
 
-	/**
-	 * Gets the name of the companion cookie validating the per-user cache username.
-	 *
-	 * The name is site-specific: on multisite `COOKIEHASH` is shared network-wide while each site
-	 * signs the cookie with its own secret cache key, so a shared name would make sites overwrite
-	 * each other's cookie.
-	 *
-	 * @param string $cookie_hash Cookie hash (`COOKIEHASH`).
-	 * @param string $secret      Secret cache key of the current site.
-	 * @return string
-	 */
-	public static function get_user_cache_cookie_name( string $cookie_hash, string $secret ): string {
-		return self::USER_CACHE_COOKIE_PREFIX . $cookie_hash . '_' . substr( hash_hmac( 'sha256', 'cookie_name', $secret ), 0, 12 );
-	}
-
-	/**
-	 * Gets the value of the companion cookie for a username and expiration.
-	 *
-	 * @param string $username   Username segment of the logged-in cookie.
-	 * @param int    $expiration The time the logged-in cookie expires as a UNIX timestamp.
-	 * @param string $secret     Secret cache key of the current site.
-	 * @return string
-	 */
-	public static function get_user_cache_cookie_value( string $username, int $expiration, string $secret ): string {
-		return $expiration . '|' . hash_hmac( 'sha256', $username . '|' . $expiration, $secret );
-	}
-
-	/**
-	 * Checks a companion cookie value against a username.
-	 *
-	 * @param string $value    Companion cookie value.
-	 * @param string $username Username segment of the logged-in cookie.
-	 * @param string $secret   Secret cache key of the current site.
-	 * @return bool
-	 */
-	public static function is_valid_user_cache_cookie_value( string $value, string $username, string $secret ): bool {
-		if ( '' === $username || '' === $secret ) {
-			return false;
-		}
-
-		// Cookie value shape is "<expiration>|<hmac>", see get_user_cache_cookie_value().
-		$parts = explode( '|', $value, 2 );
-
-		if ( 2 !== count( $parts ) ) {
-			return false;
-		}
-
-		list( $expiration, $mac ) = $parts;
-
-		// Not ctype_digit(): this runs from advanced-cache.php and ctype is an optional PHP extension.
-		// `\z` (not `$`) so a trailing newline is rejected too.
-		if ( ! preg_match( '/^\d+\z/', $expiration ) || (int) $expiration <= time() ) {
-			// Expired (or malformed, non-numeric expiration): do not trust it, even if the HMAC below
-			// would otherwise match.
-			return false;
-		}
-
-		return hash_equals( self::get_user_cache_cookie_value( $username, (int) $expiration, $secret ), $value );
+	/** Keep names, IDs and secrets out of filesystem paths. */
+	public static function user_bucket( int $id, string $secret ): string {
+		return $id > 0 && strlen( $secret ) >= 32 ? hash_hmac( 'sha256', 'user:' . $id, $secret ) : '';
 	}
 
 	/**
@@ -923,17 +840,6 @@ class Cache extends Abstract_Buffer {
 	 */
 	protected function reset_lowercase( $matches ) {
 		return strtolower( $matches[0] );
-	}
-
-	/**
-	 * Sanitizes a string username.
-	 *
-	 * @param string $user String username.
-	 *
-	 * @return string
-	 */
-	private function sanitize_user( string $user = '' ): string {
-		return strtolower( rawurlencode( $user ) );
 	}
 
 	/**

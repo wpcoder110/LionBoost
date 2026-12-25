@@ -81,7 +81,7 @@ class TestSaveCloudflareOptions extends TestCase {
 
 		if ( is_array( $expected ) ) {
 			Functions\expect( 'set_transient' )
-				->with( '1_cloudflare_update_settings', Mockery::type( 'array ') )
+				->with( 'lionboost_cloudflare_update_settings_1', Mockery::type( 'array ') )
 				->once();
 		}
 

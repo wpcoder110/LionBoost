@@ -43,7 +43,7 @@ class TestMaybeDisplayPurgeNotice extends TestCase {
 		wp_set_current_user( $user_id );
 
 		if ( false !== $config['transient'] ) {
-			set_transient( $user_id . '_cloudflare_purge_result', $config['transient'] );
+			set_transient( 'lionboost_cloudflare_purge_result_' . $user_id, $config['transient'] );
 		}
 
 		$this->assertStringContainsStringIgnoringCase(

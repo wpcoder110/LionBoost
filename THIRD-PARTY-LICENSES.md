@@ -16,7 +16,7 @@ Original source authors credited in the inherited PHP files include Arun Basil L
 
 | Component | Location | Copyright | Licence |
 |---|---|---|---|
-| Action Scheduler 4.1.0 | `inc/Dependencies/ActionScheduler` | Automattic | GPL-3.0-or-later |
+| Action Scheduler 4.2.0 | `inc/Dependencies/ActionScheduler` | Automattic | GPL-3.0-or-later |
 | BerlinDB core 2.0.2 | `inc/Dependencies/BerlinDB` | BerlinDB contributors | MIT |
 | League Container 4.2.5 | `inc/Dependencies/League` | The PHP League | MIT |
 | Mobile Detect 3.74.4 | `inc/Dependencies/Detection` | Serban Ghita and contributors | MIT |
@@ -27,7 +27,6 @@ Original source authors credited in the inherited PHP files include Arun Basil L
 | Rocket Lazyload common 3.0.22 | `inc/Dependencies/LionBoostLazyload` | WP Media | GPL-3.0-or-later |
 | WP Background Processing 1.3.2 | `inc/classes/dependencies/wp-media/background-processing/` | Delicious Brains, WP Media | GPL-2.0-or-later |
 | Apply Filters Typed 1.2 | Composer `vendor/` | WP Media | GPL-3.0-or-later |
-| Simple HTML DOM 4.8.10 | Composer `vendor/` | voku and contributors | MIT |
 | Cloudflare IP rewrite 1.0.4 | Composer `vendor/` | Cloudflare | MIT |
 | Composer installers 2.3.0 | Composer `vendor/` | Composer contributors | MIT |
 

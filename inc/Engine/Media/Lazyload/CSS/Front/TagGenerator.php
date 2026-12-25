@@ -28,23 +28,14 @@ class TagGenerator {
 		foreach ( $loaded as $item ) {
 			$loaded_content .= $item['style'];
 		}
-		$loaded_tag = "<style id=\"lb-lazyload-bg-container\"></style><style id=\"lb-lazyload-bg-exclusion\">$loaded_content</style>";
-
-		$nostyle_content = '';
-		foreach ( $mapping as $item ) {
-			$nostyle_content .= $item['style'];
-		}
-		$nostyle_tag = "<noscript>
-<style id=\"lb-lazyload-bg-nostyle\">$nostyle_content</style>
-</noscript>";
-
-		$mapping_json = wp_json_encode( $mapping );
-		$loaded_json  = wp_json_encode( $loaded );
-
-		$script_content = "const lionboost_pairs = $mapping_json; const lionboost_excluded_pairs = $loaded_json;";
-
-		$script_tag = "<script type=\"application/javascript\">$script_content</script>";
-
-		return "$loaded_tag\n$nostyle_tag\n$script_tag";
+		// These mappings only exist after processing the rendered page. They are inert data.
+		$pairs = esc_attr( wp_json_encode( $mapping, JSON_HEX_TAG | JSON_HEX_AMP ) );
+		$css   = implode( '', array_column( $mapping, 'style' ) );
+		// Escape style delimiters without changing selector combinators.
+		$loaded_content = str_replace( '<', '\\3c ', $loaded_content );
+		$css            = str_replace( '<', '\\3c ', $css );
+		return '<style id="lb-lazyload-bg-container" data-lionboost-pairs="' . $pairs . '"></style>'
+			. '<style id="lb-lazyload-bg-exclusion">' . $loaded_content . '</style>'
+			. '<noscript><style id="lb-lazyload-bg-nostyle">' . $css . '</style></noscript>';
 	}
 }

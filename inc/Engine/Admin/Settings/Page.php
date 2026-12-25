@@ -262,7 +262,6 @@ class Page extends Abstract_Render {
 			'do_cloudflare'               => 1,
 			'cloudflare_protocol_rewrite' => 1,
 			'sucury_waf_cache_sync'       => 1,
-			'sucury_waf_api_key'          => 1,
 			'cache_webp'                  => 1,
 			'cache_logged_user'           => 1,
 			'lb-js-tips'                 => 1,
@@ -272,7 +271,7 @@ class Page extends Abstract_Render {
 			wp_die();
 		}
 
-		$value = (int) ! empty( $_POST['option']['value'] );
+		$value = isset( $_POST['option']['value'] ) && is_scalar( $_POST['option']['value'] ) ? (int) (bool) $_POST['option']['value'] : 0;
 
 		update_lionboost_option( sanitize_key( wp_unslash( $_POST['option']['name'] ) ), $value );
 
@@ -420,19 +419,10 @@ class Page extends Abstract_Render {
 					'default'           => [],
 					'sanitize_callback' => 'sanitize_textarea',
 				],
-				'critical_css' => [
-					'type'        => 'textarea',
-					'label'       => __( 'Manual critical CSS', 'lionboost' ),
-					'description' => __( 'Paste trusted CSS for the first screen without style tags, imports or URLs. Leave blank to disable.', 'lionboost' ),
-					'placeholder' => 'body { margin: 0; }',
-					'section'     => 'css',
-					'page'        => 'file_optimization',
-					'default'     => '',
-				],
 				'async_css' => [
 					'type'        => 'checkbox',
 					'label'       => __( 'Load local stylesheets asynchronously', 'lionboost' ),
-					'description' => __( 'Requires manual critical CSS. Add data-no-async to a stylesheet link to exclude it.', 'lionboost' ),
+					'description' => __( 'Requires Additional CSS published through WordPress. Add data-no-async to a stylesheet link to exclude it.', 'lionboost' ),
 					'section'     => 'css',
 					'page'        => 'file_optimization',
 					'default'     => 0,
@@ -1852,12 +1842,6 @@ class Page extends Abstract_Render {
 	private function hidden_fields() {
 
 		$hidden_fields = [
-			'secret_cache_key',
-			'minify_css_key',
-			'minify_js_key',
-			'version',
-			'previous_version',
-			'cloudflare_old_settings',
 			'cache_ssl',
 			'minify_google_fonts',
 			'emoji',

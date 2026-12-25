@@ -74,15 +74,15 @@ class Activation {
 		}
 
 		if ( defined( 'SUNRISE' ) && SUNRISE === 'on' && function_exists( 'domain_mapping_siteurl' ) ) {
-			require LIONBOOST_INC_PATH . 'domain-mapping.php';
+			require_once LIONBOOST_INC_PATH . 'domain-mapping.php';
 		}
 
 		// options.php is required at the top of this method; see the note there (#8768).
-		require LIONBOOST_FUNCTIONS_PATH . 'formatting.php';
-		require LIONBOOST_FUNCTIONS_PATH . 'i18n.php';
-		require LIONBOOST_FUNCTIONS_PATH . 'htaccess.php';
-		require LIONBOOST_FUNCTIONS_PATH . 'api.php';
-		require LIONBOOST_FUNCTIONS_PATH . 'admin.php';
+		require_once LIONBOOST_FUNCTIONS_PATH . 'formatting.php';
+		require_once LIONBOOST_FUNCTIONS_PATH . 'i18n.php';
+		require_once LIONBOOST_FUNCTIONS_PATH . 'htaccess.php';
+		require_once LIONBOOST_FUNCTIONS_PATH . 'api.php';
+		require_once LIONBOOST_FUNCTIONS_PATH . 'admin.php';
 
 		/**
 		 * LionBoost activation.

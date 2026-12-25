@@ -52,7 +52,7 @@ class Test_DeferInlineJs extends TestCase {
 		remove_filter( 'pre_get_lionboost_option_defer_all_js', [ $this, 'set_defer_js' ] );
 		remove_filter( 'pre_get_lionboost_option_exclude_defer_js', [ $this, 'set_exclude_defer_js' ] );
 		delete_post_meta( 100, '_lionboost_exclude_defer_all_js' );
-		delete_transient( 'lb_dynamic_lists' );
+		delete_transient( 'lionboost_dynamic_lists' );
 		delete_transient( 'lionboostcdn_status' );
 
 		$this->restoreWpHook( 'current_screen' );
@@ -87,7 +87,7 @@ class Test_DeferInlineJs extends TestCase {
 		add_filter( 'pre_get_lionboost_option_defer_all_js', [ $this, 'set_defer_js' ] );
 		add_filter( 'pre_get_lionboost_option_exclude_defer_js', [ $this, 'set_exclude_defer_js' ] );
 
-		set_transient( 'lb_dynamic_lists', $config['exclusions'], HOUR_IN_SECONDS );
+		set_transient( 'lionboost_dynamic_lists', $config['exclusions'], HOUR_IN_SECONDS );
 
 		if ( $config['post_meta'] ) {
 			add_post_meta( 100, '_lionboost_exclude_defer_all_js', 1, true );

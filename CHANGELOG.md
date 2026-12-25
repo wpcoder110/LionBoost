@@ -2,6 +2,13 @@
 
 All notable changes to LionBoost are listed here.
 
+## 0.2.3
+
+* Use WordPress authentication for private cache buckets and keep credentials out of cache configuration.
+* Restrict asset processing to local resources, remove the manual CSS field and retire file-based diagnostics.
+* Enqueue frontend and admin assets, validate settings and beacon payloads, and fix activation on empty cache directories.
+* Use Action Scheduler 4.2.0 (WordPress 6.9+) and native HTML processors.
+
 ## 0.2.2
 
 * Process expired transients in batches of 200 and recheck expiration before removal.

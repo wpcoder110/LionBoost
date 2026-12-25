@@ -92,20 +92,14 @@ class Logs implements Subscriber_Interface {
 			$this->redirect( add_query_arg( 'settings-updated', 1, wp_get_referer() ) );
 		}
 
-		$file_name = Logger::get_log_file_path();
-		$file_name = basename( $file_name, '.log' ) . Logger::get_log_file_extension();
-
+		$file_name = 'lionboost-diagnostics.txt';
 		nocache_headers();
-		@header( 'Content-Type: text/x-log' );
+		@header( 'Content-Type: text/plain' );
 		@header( 'Content-Disposition: attachment; filename="' . $file_name . '"' );
 		@header( 'Content-Transfer-Encoding: binary' );
 		@header( 'X-Content-Type-Options: nosniff' );
 		@header( 'Connection: close' );
-		if ( '.html' === Logger::get_log_file_extension() ) {
-			echo wp_kses_post( $contents );
-		} else {
-			echo esc_html( $contents );
-		}
+		echo esc_html( $contents );
 		exit();
 	}
 

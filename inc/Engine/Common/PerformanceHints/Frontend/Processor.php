@@ -86,47 +86,40 @@ class Processor {
 		$url       = untrailingslashit( home_url( add_query_arg( [], $wp->request ) ) );
 		$is_mobile = $this->is_mobile();
 
-		// Set flag as true by default.
-		$optimization_applied = true;
-
 		foreach ( $this->factories as $factory ) {
 			$row = $factory->queries()->get_row( $url, $is_mobile );
-
-			if ( empty( $row ) ) {
-				// Flag false if optimization has not been applied.
-				$optimization_applied = false;
-				continue;
+			if ( ! empty( $row ) ) {
+				$html = $factory->get_frontend_controller()->optimize( $html, $row );
 			}
-
-			$html = $factory->get_frontend_controller()->optimize( $html, $row );
 		}
-
-		// Check if all optimizations were applied: if not, inject beacon.
-		if ( ! $optimization_applied ) {
-			$html = $this->inject_beacon( $html, $url, $is_mobile );
-		}
-
 		return $html;
 	}
 
-	/**
-	 * The `inject_beacon` function is used to inject a JavaScript beacon into the HTML content
-	 *
-	 * @param string $html The HTML content where the beacon will be injected.
-	 * @param string $url The current URL.
-	 * @param bool   $is_mobile True for mobile device, false otherwise.
-	 *
-	 * @return string The modified HTML content with the beacon script injected just before the closing body tag.
-	 */
-	private function inject_beacon( $html, $url, $is_mobile ): string {
-		if ( lionboost_get_constant( 'DONOTLIONBOOSTOPTIMIZE' ) && ! Utils::is_saas_visit() ) {
-			return $html;
+	/** Only request a local beacon while a public page still needs measurements. */
+	public function enqueue_beacon(): void {
+		if ( ! $this->factories || is_user_logged_in() || is_404() || is_search() || is_feed() || is_preview()
+			|| lionboost_bypass() || Utils::is_inspector_visit() || lionboost_get_constant( 'DONOTLIONBOOSTOPTIMIZE' ) ) {
+			return;
+		}
+
+		global $wp;
+		$url       = untrailingslashit( home_url( add_query_arg( [], $wp->request ) ) );
+		$is_mobile = $this->is_mobile();
+		$missing   = false;
+		foreach ( $this->factories as $factory ) {
+			if ( ! $factory->queries()->get_row( $url, $is_mobile ) ) {
+				$missing = true;
+				break;
+			}
+		}
+		if ( ! $missing ) {
+			return;
 		}
 
 		$min = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) ? '' : '.min';
 
 		if ( ! $this->filesystem->exists( lionboost_get_constant( 'LIONBOOST_ASSETS_JS_PATH' ) . 'lb-beacon' . $min . '.js' ) ) {
-			return $html;
+			return;
 		}
 
 		$default_width_threshold  = $is_mobile ? 393 : 1600;
@@ -206,24 +199,9 @@ class Processor {
 			$data = $factory->get_frontend_controller()->add_custom_data( $data );
 		}
 
-		$inline_script = '<script>var lionboost_beacon_data = ' . wp_json_encode( $data ) . '</script>';
-
-		// Get the URL of the script.
 		$script_url = lionboost_get_constant( 'LIONBOOST_ASSETS_JS_URL' ) . 'lb-beacon' . $min . '.js';
-
-		// Create the script tag.
-		$script_tag             = "<script data-name=\"lb-beacon\" src='{$script_url}' async></script>"; // phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedScript
-		$last_body_tag_position = strrpos( $html, '</body>' );
-
-		if ( false !== $last_body_tag_position ) {
-			// Append the script tag just before the last closing body tag especially in cases where there's an iframe.
-			$html = substr_replace( $html, $inline_script . $script_tag . '</body>', $last_body_tag_position, 7 );
-		} else {
-			// Append to the end of html if </body> is not found.
-			$html .= $inline_script . $script_tag;
-		}
-
-		return $html;
+		wp_enqueue_script( 'lionboost-beacon', $script_url, [], LIONBOOST_VERSION, [ 'strategy' => 'defer', 'in_footer' => true ] );
+		wp_add_inline_script( 'lionboost-beacon', 'var lionboost_beacon_data = ' . wp_json_encode( $data, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . ';', 'before' );
 	}
 
 	/**

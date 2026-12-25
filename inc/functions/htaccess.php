@@ -184,13 +184,11 @@ function lionboost_htaccess_rules_test( $rules_name ) {
 		[
 			'redirection' => 0,
 			'timeout'     => 5,
-			'sslverify'   => apply_filters( 'https_local_ssl_verify', false ), // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals
 			'user-agent'  => 'lionboostbot',
-			'cookies'     => $_COOKIE,
 		]
 	);
 
-	$response = lionboost_http_get( site_url( LIONBOOST_URL . 'tests/' . $rules_name . '/index.html' ), $request_args );
+	$response = lionboost_http_get( LIONBOOST_URL . 'tests/' . sanitize_key( $rules_name ) . '/index.html', $request_args );
 
 	if ( is_wp_error( $response ) ) {
 		return $response;
@@ -274,14 +272,11 @@ function get_lionboost_htaccess_mod_rewrite() { // phpcs:ignore WordPress.Naming
 	$home_root = lionboost_extract_url_component( home_url(), PHP_URL_PATH );
 	$home_root = isset( $home_root ) ? trailingslashit( $home_root ) : '/';
 
-	$site_root = lionboost_extract_url_component( site_url(), PHP_URL_PATH );
-	$site_root = isset( $site_root ) ? trailingslashit( $site_root ) : '';
-
-	// Get cache root.
-	if ( strpos( LIONBOOST_CACHE_PATH, ABSPATH ) === false && isset( $_SERVER['DOCUMENT_ROOT'] ) ) {
-		$cache_root = '/' . ltrim( str_replace( sanitize_text_field( wp_unslash( $_SERVER['DOCUMENT_ROOT'] ) ), '', LIONBOOST_CACHE_PATH ), '/' );
-	} else {
-		$cache_root = '/' . ltrim( $site_root . str_replace( ABSPATH, '', LIONBOOST_CACHE_PATH ), '/' );
+	$cache_root = trailingslashit( (string) wp_parse_url( LIONBOOST_CACHE_URL, PHP_URL_PATH ) );
+	$cache_path = trailingslashit( wp_normalize_path( LIONBOOST_CACHE_PATH ) );
+	// Custom or unmapped origins fall back to the PHP cache.
+	if ( ! lionboost_local_url( LIONBOOST_CACHE_URL ) || preg_match( '/[\r\n"]/', $cache_root . $cache_path ) ) {
+		return '';
 	}
 
 	/**
@@ -293,25 +288,11 @@ function get_lionboost_htaccess_mod_rewrite() { // phpcs:ignore WordPress.Naming
 	 */
 	$http_host = apply_filters( 'lionboost_url_no_dots', false ) ? lionboost_remove_url_protocol( home_url() ) : '%{HTTP_HOST}';
 
-	/**
-	 * Allow the path to be fully printed or dependant od %DOCUMENT_ROOT (forced for 1&1 by default)
-	 *
-	 * @since 1.3.0
-	 *
-	 * @param bool true will force the path to be full.
-	 */
-	$is_1and1_or_force = apply_filters( 'lionboost_force_full_path', strpos( sanitize_text_field( wp_unslash( $_SERVER['DOCUMENT_ROOT'] ) ), '/kunden/' ) === 0 );
-
-	$rules      = '';
-	$gzip_rules = '';
-	$enc        = '';
-	$webp       = '';
-
-	if ( $is_1and1_or_force ) {
-		$cache_dir_path = str_replace( '/kunden/', '/', LIONBOOST_CACHE_PATH ) . $http_host . '%{REQUEST_URI}';
-	} else {
-		$cache_dir_path = '%{DOCUMENT_ROOT}/' . ltrim( $cache_root, '/' ) . $http_host . '%{REQUEST_URI}';
-	}
+	$rules          = '';
+	$gzip_rules     = '';
+	$enc            = '';
+	$webp           = '';
+	$cache_dir_path = $cache_path . $http_host . '%{REQUEST_URI}';
 
 	// @codingStandardsIgnoreStart
 	/**
@@ -534,55 +515,55 @@ function get_lionboost_htaccess_mod_deflate() { // phpcs:ignore WordPress.Naming
  * @return string $rules Rules that will be printed
  */
 function get_lionboost_htaccess_mod_expires() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals
-	$rules = <<<HTACCESS
-<IfModule mod_mime.c>
-	AddType image/avif                                  avif
-    AddType image/avif-sequence                         avifs
-</IfModule>
-# Expires headers (for better cache control)
-<IfModule mod_expires.c>
-	ExpiresActive on
-	ExpiresDefault                              "access plus 1 month"
-	# cache.appcache needs re-requests in FF 3.6 (thanks Remy ~Introducing HTML5)
-	ExpiresByType text/cache-manifest           "access plus 0 seconds"
-	# Your document html
-	ExpiresByType text/html                     "access plus 0 seconds"
-	# Data
-	ExpiresByType text/xml                      "access plus 0 seconds"
-	ExpiresByType application/xml               "access plus 0 seconds"
-	ExpiresByType application/json              "access plus 0 seconds"
-	# Feed
-	ExpiresByType application/rss+xml           "access plus 1 hour"
-	ExpiresByType application/atom+xml          "access plus 1 hour"
-	# Favicon (cannot be renamed)
-	ExpiresByType image/x-icon                  "access plus 1 week"
-	# Media: images, video, audio
-	ExpiresByType image/gif                     "access plus 4 months"
-	ExpiresByType image/png                     "access plus 4 months"
-	ExpiresByType image/jpeg                    "access plus 4 months"
-	ExpiresByType image/webp                    "access plus 4 months"
-	ExpiresByType video/ogg                     "access plus 4 months"
-	ExpiresByType audio/ogg                     "access plus 4 months"
-	ExpiresByType video/mp4                     "access plus 4 months"
-	ExpiresByType video/webm                    "access plus 4 months"
-	ExpiresByType image/avif                    "access plus 4 months"
-	ExpiresByType image/avif-sequence           "access plus 4 months"
-	# HTC files  (css3pie)
-	ExpiresByType text/x-component              "access plus 1 month"
-	# Webfonts
-	ExpiresByType font/ttf                      "access plus 4 months"
-	ExpiresByType font/otf                      "access plus 4 months"
-	ExpiresByType font/woff                     "access plus 4 months"
-	ExpiresByType font/woff2                    "access plus 4 months"
-	ExpiresByType image/svg+xml                 "access plus 4 months"
-	ExpiresByType application/vnd.ms-fontobject "access plus 1 month"
-	# CSS and JavaScript
-	ExpiresByType text/css                      "access plus 1 year"
-	ExpiresByType text/javascript               "access plus 1 year"
-	ExpiresByType application/javascript        "access plus 1 year"
-</IfModule>
-
-HTACCESS;
+	$rules = implode( "\n", [
+		'<IfModule mod_mime.c>',
+		'	AddType image/avif                                  avif',
+		'    AddType image/avif-sequence                         avifs',
+		'</IfModule>',
+		'# Expires headers (for better cache control)',
+		'<IfModule mod_expires.c>',
+		'	ExpiresActive on',
+		'	ExpiresDefault                              "access plus 1 month"',
+		'	# cache.appcache needs re-requests in FF 3.6 (thanks Remy ~Introducing HTML5)',
+		'	ExpiresByType text/cache-manifest           "access plus 0 seconds"',
+		'	# Your document html',
+		'	ExpiresByType text/html                     "access plus 0 seconds"',
+		'	# Data',
+		'	ExpiresByType text/xml                      "access plus 0 seconds"',
+		'	ExpiresByType application/xml               "access plus 0 seconds"',
+		'	ExpiresByType application/json              "access plus 0 seconds"',
+		'	# Feed',
+		'	ExpiresByType application/rss+xml           "access plus 1 hour"',
+		'	ExpiresByType application/atom+xml          "access plus 1 hour"',
+		'	# Favicon (cannot be renamed)',
+		'	ExpiresByType image/x-icon                  "access plus 1 week"',
+		'	# Media: images, video, audio',
+		'	ExpiresByType image/gif                     "access plus 4 months"',
+		'	ExpiresByType image/png                     "access plus 4 months"',
+		'	ExpiresByType image/jpeg                    "access plus 4 months"',
+		'	ExpiresByType image/webp                    "access plus 4 months"',
+		'	ExpiresByType video/ogg                     "access plus 4 months"',
+		'	ExpiresByType audio/ogg                     "access plus 4 months"',
+		'	ExpiresByType video/mp4                     "access plus 4 months"',
+		'	ExpiresByType video/webm                    "access plus 4 months"',
+		'	ExpiresByType image/avif                    "access plus 4 months"',
+		'	ExpiresByType image/avif-sequence           "access plus 4 months"',
+		'	# HTC files  (css3pie)',
+		'	ExpiresByType text/x-component              "access plus 1 month"',
+		'	# Webfonts',
+		'	ExpiresByType font/ttf                      "access plus 4 months"',
+		'	ExpiresByType font/otf                      "access plus 4 months"',
+		'	ExpiresByType font/woff                     "access plus 4 months"',
+		'	ExpiresByType font/woff2                    "access plus 4 months"',
+		'	ExpiresByType image/svg+xml                 "access plus 4 months"',
+		'	ExpiresByType application/vnd.ms-fontobject "access plus 1 month"',
+		'	# CSS and JavaScript',
+		'	ExpiresByType text/css                      "access plus 1 year"',
+		'	ExpiresByType text/javascript               "access plus 1 year"',
+		'	ExpiresByType application/javascript        "access plus 1 year"',
+		'</IfModule>',
+		'',
+	] );
 
 	/**
 	 * Filter rules to improve performances with Expires Headers

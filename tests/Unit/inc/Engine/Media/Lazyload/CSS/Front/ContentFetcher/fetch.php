@@ -19,6 +19,8 @@ class TestFetch extends TestCase {
 
 	public function set_up() {
 		parent::set_up();
+		Functions\when( 'lionboost_local_url' )->justReturn( true );
+		Functions\when( 'lionboost_local_resource' )->justReturn( true );
 
 		$this->filesystem = Mockery::mock( WP_Filesystem_Direct::class );
 
@@ -52,7 +54,7 @@ class TestFetch extends TestCase {
 		}
 
 		Functions\expect( 'lionboost_safe_http_get' )
-			->with( $config['path'] )
+			->with( $config['path'], [ 'redirection' => 0 ] )
 			->andReturn( $config['response'] );
 		Functions\expect( 'wp_remote_retrieve_response_code' )
 			->with( $config['response'] )

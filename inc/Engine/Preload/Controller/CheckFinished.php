@@ -48,7 +48,7 @@ class CheckFinished {
 	 */
 	public function check_finished() {
 		if ( ( ! $this->queue->has_remaining_tasks() && ! $this->query->has_pending_jobs() ) || ! $this->settings->is_enabled() ) {
-			delete_transient( 'lb_preload_running' );
+			delete_transient( 'lionboost_preload_running' );
 			return;
 		}
 

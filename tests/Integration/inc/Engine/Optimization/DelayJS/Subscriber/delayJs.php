@@ -53,7 +53,7 @@ class Test_DelayJs extends TestCase {
 		remove_filter( 'pre_get_lionboost_option_delay_js_exclusions', [ $this, 'set_delay_js_exclusions' ] );
 		remove_filter( 'lionboost_disable_meta_generator', '__return_true' );
 		remove_filter( 'pre_get_lionboost_option_delay_js_execution_safe_mode', [ $this, 'set_delay_js_safe_mode' ] );
-		delete_transient( 'lb_dynamic_lists' );
+		delete_transient( 'lionboost_dynamic_lists' );
 
 		if ( isset( $this->post->ID ) ) {
 			delete_post_meta( $this->post->ID, '_lionboost_exclude_delay_js', 1 );
@@ -83,7 +83,7 @@ class Test_DelayJs extends TestCase {
 		add_filter( 'pre_get_lionboost_option_delay_js_execution_safe_mode', [ $this, 'set_delay_js_safe_mode' ] );
 		add_filter( 'pre_get_lionboost_option_delay_js_exclusions', [ $this, 'set_delay_js_exclusions' ] );
 
-		set_transient( 'lb_dynamic_lists', $config['exclusions'], HOUR_IN_SECONDS );
+		set_transient( 'lionboost_dynamic_lists', $config['exclusions'], HOUR_IN_SECONDS );
 
 		if ( $config['bypass'] ) {
 			$_GET['nolionboost'] = 1;

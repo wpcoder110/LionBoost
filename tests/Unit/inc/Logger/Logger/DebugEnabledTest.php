@@ -13,54 +13,16 @@ use LionBoost\Tests\Unit\TestCase;
  * @group Logger
  */
 class DebugEnabledTest extends TestCase {
-	protected function setUp(): void {
-		parent::setUp();
-
-		$_SERVER['HTTP_HOST'] = 'example.org';
-
-		$this->reset_logger_cache();
+	public function testNoDiagnosticsBeforePluginBootstrap() {
+		Functions\when( 'did_action' )->justReturn( 0 );
+		$this->assertFalse( Logger::debug_enabled() );
 	}
 
-	protected function tearDown(): void {
-		$this->reset_logger_cache();
-
-		unset( $_SERVER['REQUEST_URI'], $_SERVER['HTTP_HOST'] );
-
-		parent::tearDown();
-	}
-
-	/**
-	 * Reset Logger static cache properties using reflection
-	 */
-	private function reset_logger_cache() {
-		try {
-			$this->set_reflective_property( null, 'debug_enabled_cache', Logger::class );
-		} catch ( \ReflectionException $e ) {
-			// Property not present on this version; nothing to reset.
-		}
-	}
-
-	/**
-	 * @runInSeparateProcess
-	 * @preserveGlobalState disabled
-	 * @dataProvider configTestData
-	 */
-	public function testShouldReturnExpected( $config, $expected ) {
-		if ( isset( $config['LIONBOOST_DEBUG'] ) ) {
-			define( 'LIONBOOST_DEBUG', $config['LIONBOOST_DEBUG'] );
-		}
-
-		$_SERVER['REQUEST_URI'] = $config['REQUEST_URI'] ?? '/';
-
-		$result = Logger::debug_enabled();
-
-		$this->assertSame( $expected, $result );
-
-		// Test caching behavior if specified
-		if ( isset( $config['test_cache'] ) && $config['test_cache'] ) {
-			// Call again without re-mocking to verify cache is used
-			$result2 = Logger::debug_enabled();
-			$this->assertSame( $expected, $result2 );
-		}
+	public function testOnlySeverityTotalsAreSaved() {
+		Functions\when( 'did_action' )->justReturn( 1 );
+		Functions\when( 'get_option' )->justReturn( true );
+		Functions\expect( 'update_option' )->once()->with( 'lionboost_diagnostics', [ 'warning' => 1 ], false );
+		Logger::warning( 'Private URL', [ 'cookies' => 'private' ] );
+		Logger::save_counts();
 	}
 }

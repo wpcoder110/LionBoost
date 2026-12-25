@@ -30,7 +30,7 @@ class Minify extends AbstractJSOptimization implements ProcessorInterface {
 		}
 
 		foreach ( $scripts as $script ) {
-			if ( defined( 'LIONBOOST_WPORG_BUILD' ) && ! lionboost_local_resource( $script['url'] ) ) {
+			if ( ! lionboost_local_resource( $script['url'] ) ) {
 				continue;
 			}
 

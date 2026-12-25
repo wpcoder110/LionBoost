@@ -5,7 +5,7 @@ namespace LionBoost\Tests\Integration\inc\Engine\Optimization\DelayJS\Subscriber
 use LionBoost\Tests\Integration\TestCase;
 
 /**
- * Test class covering \LionBoost\Engine\Optimization\DelayJS\Subscriber::add_delay_js_script
+ * Test class covering \LionBoost\Engine\Optimization\DelayJS\Subscriber::enqueue_delay_script
  * @group  Optimize
  * @group  DelayJS
  *
@@ -17,7 +17,7 @@ class Test_AddDelayJsScript extends TestCase {
 	protected $js_version;
 
 	public function set_up() {
-		$this->unregisterAllCallbacksExcept( 'lionboost_buffer', 'add_delay_js_script', 26 );
+		$this->unregisterAllCallbacksExcept( 'wp_enqueue_scripts', 'enqueue_delay_script', 1 );
 		add_filter( 'lionboost_delay_js_version_js_script', [ $this, 'set_js_version' ] );
 	}
 
@@ -27,7 +27,9 @@ class Test_AddDelayJsScript extends TestCase {
 		remove_filter( 'lionboost_delay_js_version_js_script', [ $this, 'set_js_version' ] );
 
 		$this->delay_js = false;
-		$this->restoreWpHook( 'lionboost_buffer' );
+		wp_dequeue_script( 'lionboost-delay' );
+		wp_deregister_script( 'lionboost-delay' );
+		$this->restoreWpHook( 'wp_enqueue_scripts' );
 
 		parent::tear_down();
 	}
@@ -46,9 +48,10 @@ class Test_AddDelayJsScript extends TestCase {
 			$_GET['nolionboost'] = 1;
 		}
 
+		do_action( 'wp_enqueue_scripts' );
 		$this->assertSame(
-			$expected,
-			apply_filters( 'lionboost_buffer', $html )
+			! $config['donotoptimize'] && ! $config['bypass'] && ! empty( $config['delay_js'] ),
+			wp_script_is( 'lionboost-delay', 'enqueued' )
 		);
 	}
 

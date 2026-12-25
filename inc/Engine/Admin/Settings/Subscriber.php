@@ -36,13 +36,13 @@ class Subscriber implements Subscriber_Interface {
 	public static function get_subscribed_events() {
 		$events = [
 			'admin_menu'                             => 'add_admin_page',
-			'admin_init'                             => 'configure',
+			'admin_init'                             => [ 'configure', 20 ],
 			'wp_ajax_lionboost_toggle_option'           => 'toggle_option',
 			'lionboost_settings_menu_navigation'        => [
 				[ 'add_menu_tools_page' ],
 				[ 'add_help_links' ],
 			],
-			'admin_enqueue_scripts'                  => 'enqueue_url',
+			'admin_enqueue_scripts'                  => [ 'enqueue_url', 12 ],
 			'lionboost_after_settings_radio_options'    => [ 'display_radio_options_sub_fields', 11 ],
 			'lionboost_settings_tools_content'          => 'display_mobile_cache_option',
 			'wp_ajax_lionboost_enable_mobile_cache'     => 'enable_mobile_cache',

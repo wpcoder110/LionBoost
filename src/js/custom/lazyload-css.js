@@ -1,19 +1,8 @@
 function lionboost_css_lazyload_launch() {
 
-	const usable_pairs = typeof lionboost_pairs === 'undefined' ? [] : lionboost_pairs;
-	const excluded_pairs = typeof lionboost_excluded_pairs === 'undefined' ? [] : lionboost_excluded_pairs;
-
-	excluded_pairs.map(pair => {
-		const selector = pair.selector;
-		const nodes = document.querySelectorAll(selector);
-		nodes.forEach(el => {
-			el.setAttribute(`data-lionboost-lazy-bg-${pair.hash}`, 'excluded');
-		});
-	});
-
-
-
 	const styleElement = document.querySelector('#lb-lazyload-bg-container');
+	if ( !styleElement || !window.IntersectionObserver ) return;
+	const usable_pairs = JSON.parse( styleElement.dataset.lionboostPairs || '[]' );
 
 	const threshold = lionboost_lazyload_css_data.threshold || 300;
 
@@ -40,7 +29,7 @@ function lionboost_css_lazyload_launch() {
 		rootMargin: threshold + 'px'
 	});
 
-	function lazyload(e = []) {
+	function lazyload(e = [document]) {
 
 		const pass = e.length > 0;
 

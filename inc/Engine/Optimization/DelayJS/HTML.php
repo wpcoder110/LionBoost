@@ -98,6 +98,9 @@ class HTML {
 		}
 
 		$this->set_exclusions();
+		$this->excluded[] = 'lionboost-delay-js';
+		$this->excluded[] = 'lionboost-beacon-js';
+		$this->excluded[] = 'lionboost_lazyload_css-js';
 
 		$this->excluded = array_merge( $this->excluded, $this->options->get( 'delay_js_exclusions', [] ) );
 		$this->excluded = array_merge( $this->excluded, $this->options->get( 'delay_js_exclusions_selected_exclusions', [] ) );
@@ -227,39 +230,26 @@ class HTML {
 		// This filter is documented in inc/Engine/Optimization/DelayJS/Subscriber.php.
 		$version = wpm_apply_filters_typesafe( 'lionboost_delay_js_version_js_script', '' );
 
-		if ( empty( $matches['attr'] ) ) {
-			if ( ! empty( $version ) ) {
-				return '<script type="lionboostlazyloadscript">' . $matches['content'] . '</script>';
-			}
-
-			return '<script type="text/lionboostlazyloadscript">' . $matches['content'] . '</script>';
-		}
-
-		$type_regex = '/type\s*=\s*(["\'])(?<type>.*)\1/i';
-		preg_match( $type_regex . 'U', $matches['attr'], $type_matches );
-		if (
-			! empty( $type_matches )
-			&&
-			! empty( trim( $type_matches['type'] ) )
-			&&
-			! in_array( trim( $type_matches['type'] ), $this->allowed_types, true )
-		) {
+		// Change attributes on the existing element without reconstructing its script body.
+		$tag = new \WP_HTML_Tag_Processor( $matches[0] );
+		if ( ! $tag->next_tag( 'SCRIPT' ) ) {
 			return $matches[0];
 		}
-
-		$matches['attr'] = preg_replace( $type_regex, 'data-lionboost-type=$1$2$1', $matches['attr'] );
-		// To remove type attribute without any value.
-		$matches['attr'] = preg_replace( '/(\s+type\s+)|(^type\s+)|(\s+type$)/i', '', $matches['attr'] );
-
-		// Checks if script has src attribute so then treat as external script and replace src with data-lionboost-src.
-		$src_regex       = '/src\s*=\s*(["\'])(.*)\1/i';
-		$matches['attr'] = preg_replace( $src_regex, 'data-lionboost-src=$1$2$1', $matches['attr'] );
-
-		if ( ! empty( $version ) ) {
-			return '<script type="lionboostlazyloadscript" ' . trim( $matches['attr'] ) . '>' . $matches['content'] . '</script>';
+		$type = $tag->get_attribute( 'type' );
+		$type = is_string( $type ) ? trim( $type ) : '';
+		if ( '' !== $type && ! in_array( $type, $this->allowed_types, true ) ) {
+			return $matches[0];
 		}
-
-		return '<script type="text/lionboostlazyloadscript" ' . trim( $matches['attr'] ) . '>' . $matches['content'] . '</script>';
+		if ( is_string( $tag->get_attribute( 'type' ) ) ) {
+			$tag->set_attribute( 'data-lionboost-type', $type );
+		}
+		$src = $tag->get_attribute( 'src' );
+		if ( is_string( $src ) ) {
+			$tag->set_attribute( 'data-lionboost-src', $src );
+			$tag->remove_attribute( 'src' );
+		}
+		$tag->set_attribute( 'type', empty( $version ) ? 'text/lionboostlazyloadscript' : 'lionboostlazyloadscript' );
+		return $tag->get_updated_html();
 	}
 
 

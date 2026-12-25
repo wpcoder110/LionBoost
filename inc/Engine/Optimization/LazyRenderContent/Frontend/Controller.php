@@ -79,7 +79,6 @@ class Controller implements ControllerInterface {
 		$html = $result;
 		$html = $this->remove_hashes( $html );
 
-		$html = $this->add_css( $html );
 
 		return $this->add_meta_comment( 'automatic_lazy_rendering', $html );
 	}
@@ -101,23 +100,11 @@ class Controller implements ControllerInterface {
 		return $result;
 	}
 
-	/**
-	 * Add CSS to the HTML content.
-	 *
-	 * @param string $html The HTML content.
-	 *
-	 * @return string
-	 */
-	private function add_css( $html ) {
-		$css = '<style id="lionboost-lazyrender-inline-css">[data-lb-lazyrender] {content-visibility: auto;}</style>';
-
-		$result = preg_replace( '/<\/head>/i', $css . '</head>', $html, 1 );
-
-		if ( null === $result ) {
-			return $html;
+	/** Add the visibility rule before the theme prints its styles. */
+	public function enqueue_styles(): void {
+		if ( $this->context->is_allowed() && ! lionboost_bypass() ) {
+			wp_enqueue_style( 'lionboost-lazyrender', LIONBOOST_ASSETS_CSS_URL . 'lionboost-lazyrender.css', [], LIONBOOST_VERSION );
 		}
-
-		return $result;
 	}
 
 	/**
