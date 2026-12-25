@@ -50,7 +50,7 @@ function lionboost_init() {
 	do_action( 'lionboost_before_load' );
 
 	// Call defines and functions.
-	require LIONBOOST_FUNCTIONS_PATH . 'options.php';
+	require_once LIONBOOST_FUNCTIONS_PATH . 'options.php';
 	require_once LIONBOOST_FUNCTIONS_PATH . 'critical-css.php';
 	add_action( 'wp_enqueue_scripts', 'lionboost_enqueue_critical_css', 1 );
 
@@ -72,11 +72,11 @@ function lionboost_init() {
 
 	// Call defines and functions.
 	require_once LIONBOOST_FUNCTIONS_PATH . 'api.php';
-	require LIONBOOST_FUNCTIONS_PATH . 'posts.php';
-	require LIONBOOST_FUNCTIONS_PATH . 'admin.php';
-	require LIONBOOST_FUNCTIONS_PATH . 'formatting.php';
-	require LIONBOOST_FUNCTIONS_PATH . 'i18n.php';
-	require LIONBOOST_FUNCTIONS_PATH . 'htaccess.php';
+	require_once LIONBOOST_FUNCTIONS_PATH . 'posts.php';
+	require_once LIONBOOST_FUNCTIONS_PATH . 'admin.php';
+	require_once LIONBOOST_FUNCTIONS_PATH . 'formatting.php';
+	require_once LIONBOOST_FUNCTIONS_PATH . 'i18n.php';
+	require_once LIONBOOST_FUNCTIONS_PATH . 'htaccess.php';
 	require LIONBOOST_3RD_PARTY_PATH . '3rd-party.php';
 	require LIONBOOST_COMMON_PATH . 'admin-bar.php';
 
