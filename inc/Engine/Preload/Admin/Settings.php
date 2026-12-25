@@ -61,7 +61,7 @@ class Settings {
 			return;
 		}
 
-		if ( false === get_transient( 'lb_preload_running' ) ) {
+		if ( false === get_transient( 'lionboost_preload_running' ) ) {
 			return;
 		}
 

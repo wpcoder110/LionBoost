@@ -168,36 +168,12 @@ add_action( 'activated_plugin', 'lionboost_dismiss_plugin_box' );
 add_action( 'deactivated_plugin', 'lionboost_dismiss_plugin_box' );
 
 /**
- * Display a prevention message when enabling or disabling a plugin can be in conflict with LionBoost
- *
- * @since 1.3.0
- */
-function lionboost_deactivate_plugin() {
-	if ( ! isset( $_GET['plugin'], $_GET['_wpnonce'] ) ) {
-		return;
-	}
-	if ( ! wp_verify_nonce( sanitize_key( $_GET['_wpnonce'] ), 'deactivate_plugin' ) ) {
-		wp_nonce_ays( '' );
-	}
-
-	if ( ! current_user_can( 'lionboost_manage_options' ) ) {
-		wp_nonce_ays( '' );
-	}
-
-	deactivate_plugins( sanitize_text_field( wp_unslash( $_GET['plugin'] ) ) );
-
-	wp_safe_redirect( wp_get_referer() );
-	die();
-}
-add_action( 'admin_post_deactivate_plugin', 'lionboost_deactivate_plugin' );
-
-/**
  * This function will force the direct download of the plugin's options, compressed.
  *
  * @since 2.2
  */
 function lionboost_do_options_export() {
-	if ( ! isset( $_GET['_wpnonce'] ) || ! wp_verify_nonce( sanitize_key( $_GET['_wpnonce'] ), 'lionboost_export' ) ) {
+	if ( ! isset( $_GET['_wpnonce'] ) || ! is_string( $_GET['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'lionboost_export' ) ) {
 		wp_nonce_ays( '' );
 	}
 
@@ -271,13 +247,8 @@ function lionboost_handle_settings_import() {
 	}
 
 	// Read old exports containing credentials directly from the temporary upload.
-	$tmp = filter_var(
-		$_FILES['import']['tmp_name'] ?? '',
-		FILTER_CALLBACK,
-		[ 'options' => static function ( $path ) {
-			return '' !== $path && false === strpos( $path, chr( 0 ) ) && is_uploaded_file( $path ) ? realpath( $path ) : false;
-		} ]
-	);
+	$tmp = isset( $_FILES['import']['tmp_name'] ) && is_string( $_FILES['import']['tmp_name'] )
+		? sanitize_text_field( wp_unslash( $_FILES['import']['tmp_name'] ) ) : '';
 	if ( UPLOAD_ERR_OK !== filter_var( $_FILES['import']['error'] ?? -1, FILTER_VALIDATE_INT ) || ! is_string( $tmp ) || ! is_uploaded_file( $tmp ) || filesize( $tmp ) > MB_IN_BYTES ) {
 		lionboost_settings_import_redirect( __( 'Choose a JSON file up to 1 MB.', 'lionboost' ), 'error' );
 	}

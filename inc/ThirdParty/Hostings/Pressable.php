@@ -47,7 +47,9 @@ class Pressable extends AbstractNoCacheHost {
 	 * @return string
 	 */
 	public function fix_wp_includes_path( $file ) {
-		return preg_replace( '#^(.+)(wp-includes(?:.+))$#is', ABSPATH . '$2', $file );
+		$path = wp_normalize_path( $file );
+		$pos  = strrpos( $path, '/' . WPINC . '/' );
+		return false === $pos ? $file : trailingslashit( ABSPATH ) . substr( $path, $pos + 1 );
 	}
 
 	/**

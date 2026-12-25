@@ -29,6 +29,7 @@ class Subscriber implements Subscriber_Interface {
 	 */
 	public static function get_subscribed_events(): array {
 		return [
+			'wp_enqueue_scripts' => 'enqueue_styles',
 			'lionboost_buffer'                   => [ 'add_hashes_when_allowed', 16 ],
 			'lionboost_performance_hints_buffer' => [ 'add_hashes', 16 ],
 		];
@@ -54,5 +55,9 @@ class Subscriber implements Subscriber_Interface {
 	 */
 	public function add_hashes( $html ) {
 		return $this->controller->add_hashes( $html );
+	}
+
+	public function enqueue_styles(): void {
+		$this->controller->enqueue_styles();
 	}
 }

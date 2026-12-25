@@ -44,7 +44,7 @@ class Test_Process extends TestCase {
 		remove_filter( 'lionboost_minify_excluded_external_js', [ $this, 'set_excluded_external'] );
 		remove_filter( 'lionboost_disable_meta_generator', '__return_true' );
 
-		delete_transient( 'lb_dynamic_lists' );
+		delete_transient( 'lionboost_dynamic_lists' );
 
 		$this->unsetSettings();
 	}
@@ -58,7 +58,7 @@ class Test_Process extends TestCase {
 		add_filter( 'lionboost_excluded_inline_js_content', [ $this, 'set_excluded_inline'] );
 		add_filter( 'lionboost_minify_excluded_external_js', [ $this, 'set_excluded_external'] );
 
-		set_transient( 'lb_dynamic_lists', (object) [
+		set_transient( 'lionboost_dynamic_lists', (object) [
 			'defer_js_external_exclusions' => [
 				'gist.github.com',
 				'content.jwplatform.com',

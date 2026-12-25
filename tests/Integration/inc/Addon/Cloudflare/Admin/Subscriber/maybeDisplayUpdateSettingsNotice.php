@@ -43,7 +43,7 @@ class TestMaybeDisplayUpdateSettingsNotice extends TestCase {
 		set_current_screen( $config['current_screen']->id );
 
 		if ( false !== $config['transient'] ) {
-			set_transient( $user_id . '_cloudflare_update_settings', $config['transient'] );
+			set_transient( 'lionboost_cloudflare_update_settings_' . $user_id, $config['transient'] );
 		}
 
 		$this->assertStringContainsStringIgnoringCase(

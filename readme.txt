@@ -1,10 +1,10 @@
 === LionBoost ===
 Contributors: ahmerhassan110
 Tags: cache, performance, minify, lazy load, page speed
-Requires at least: 6.8
+Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.2.2
+Stable tag: 0.2.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,8 +23,8 @@ LionBoost speeds up WordPress by serving cached HTML pages and trimming what eac
 
 = File optimization =
 
-* Add manual critical CSS and optionally load local stylesheets asynchronously
-* Minify CSS and JavaScript. The WordPress.org build leaves third-party scripts and styles on their original servers.
+* Optionally load local stylesheets asynchronously when WordPress publishes Additional CSS
+* Minify CSS and JavaScript. LionBoost leaves third-party scripts and styles on their original servers.
 * Combine JavaScript files
 * Load JavaScript deferred
 * Delay JavaScript until the visitor interacts with the page
@@ -69,9 +69,9 @@ Deactivate any other page cache plugin first.
 
 Offline mode starts enabled on new and upgraded sites. It allows LionBoost to request the site's own WordPress origins. It pauses third-party cache APIs, CDN rewriting, Google Fonts downloads, YouTube thumbnails and GitHub updates. WordPress, themes and other plugins keep their own network settings. Disable offline mode under Add-ons to use those integrations.
 
-= How do I use critical CSS? =
+= How do I use asynchronous stylesheets? =
 
-Supply plain CSS for your first screen under File Optimization. Avoid markup, imports, URLs and escape sequences. The size limit is 64 KB. CSS generation is manual. Test different screen sizes before enabling asynchronous loading. Mark any link that needs to stay render-blocking with data-no-async.
+LionBoost no longer accepts CSS. If upgrading, first save your existing critical styles and publish them through WordPress Additional CSS. Asynchronous loading requires WordPress to print those styles. Enable it after checking the first screen on desktop and mobile. Mark any link that needs to stay render-blocking with data-no-async.
 
 = Does LionBoost send any data to an outside server? =
 
@@ -96,6 +96,12 @@ Use only one page cache at a time. Two plugins can overwrite the same cache file
 Turn the last option you changed back off and clear the cache. Delay JavaScript and Combine JavaScript are the options most likely to need exclusions for some themes and plugins.
 
 == Changelog ==
+
+= 0.2.3 =
+* Require WordPress 6.9 for Action Scheduler 4.2.0.
+* Harden cache isolation, settings, diagnostics and request handling.
+* Fix directory creation during activation and use local-only asset optimization.
+* Retire the manual CSS editor, update Action Scheduler and use native HTML processing.
 
 = 0.2.2 =
 

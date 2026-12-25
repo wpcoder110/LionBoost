@@ -25,6 +25,14 @@ class Test_DelayJs extends TestCase {
 
 	public function setUp() : void {
 		parent::setUp();
+		$root = getenv( 'WP_CORE_DIR' ) ?: '/tmp/wordpress';
+		if ( ! class_exists( 'WP_HTML_Tag_Processor' ) && is_file( $root . '/wp-includes/html-api/class-wp-html-tag-processor.php' ) ) {
+			foreach ( [ 'attribute-token', 'span', 'doctype-info', 'text-replacement', 'decoder', 'tag-processor' ] as $type ) {
+				require_once $root . '/wp-includes/html-api/class-wp-html-' . $type . '.php';
+			}
+		}
+		Functions\when( 'wp_has_noncharacters' )->justReturn( false );
+		Functions\when( 'wp_kses_uri_attributes' )->justReturn( [ 'src', 'href' ] );
 
 		$this->options = Mockery::mock( Options_Data::class );
 		$this->data_manager = Mockery::mock( DataManager::class );
@@ -86,9 +94,14 @@ class Test_DelayJs extends TestCase {
 
 		$delay_js_html = new HTML( $this->options, $this->data_manager, $this->logger );
 
-		$this->assertSame(
-			$expected,
-			$delay_js_html->delay_js( $html )
-		);
+		// WordPress versions serialize modified attributes in different orders.
+		$normalize = static function ( $markup ) {
+			return preg_replace_callback( '/<script\b([^>]*)>/i', static function ( $match ) {
+				preg_match_all( '/[^\s=]+(?:\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s]+))?/', trim( $match[1] ), $attrs );
+				sort( $attrs[0] );
+				return '<script ' . implode( ' ', $attrs[0] ) . '>';
+			}, $markup );
+		};
+		$this->assertSame( $normalize( $expected ), $normalize( $delay_js_html->delay_js( $html ) ) );
 	}
 }

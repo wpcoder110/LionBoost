@@ -130,7 +130,7 @@ class LoadInitialSitemap {
 	 * @param array $sitemaps sitemap used for creating tasks.
 	 */
 	protected function add_task_to_queue( array $sitemaps ) {
-		set_transient( 'lb_preload_running', true );
+		set_transient( 'lionboost_preload_running', true );
 
 		foreach ( $sitemaps as $sitemap ) {
 			$this->queue->add_job_preload_job_parse_sitemap_async( $sitemap );

@@ -20,7 +20,7 @@ Download `lionboost.zip` from the [latest release](https://github.com/wpcoder110
 
 Offline mode defaults to enabled. It limits LionBoost HTTP requests to the WordPress home and site origins, pausing external APIs and the GitHub updater. Install a newer ZIP manually or disable offline mode under Add-ons. The directory edition uses the WordPress updater.
 
-Manual critical CSS and asynchronous stylesheet delivery are optional. Test all payment embeds before enabling delayed JavaScript. Exclude scripts that should run immediately in the Delay JavaScript settings.
+Asynchronous stylesheet delivery is optional and requires Additional CSS published through WordPress. Test all payment embeds before enabling delayed JavaScript. Exclude scripts that should run immediately in the Delay JavaScript settings.
 
 ## Updates
 
@@ -37,10 +37,10 @@ npm ci
 npm run build:js && npm run build:css
 ```
 
-Run the unit tests:
+Set WP_CORE_DIR to a WordPress 6.9 or newer source directory so the JavaScript delay tests use the real WordPress HTML API. Run the unit tests with
 
 ```
-vendor/bin/phpunit -c tests/Unit/phpunit.xml.dist --testsuite unit
+WP_CORE_DIR=/path/to/wordpress vendor/bin/phpunit -c tests/Unit/phpunit.xml.dist --testsuite unit
 ```
 
 ### Gulp tasks

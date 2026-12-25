@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace LionBoost\Engine\Media\PreloadFonts\AJAX;
 
+use LionBoost\Engine\Common\PerformanceHints\BeaconResults;
+
 use LionBoost\Engine\Media\PreloadFonts\Context\Context;
 use LionBoost\Engine\Common\PerformanceHints\AJAX\AJAXControllerTrait;
 use LionBoost\Engine\Common\PerformanceHints\AJAX\ControllerInterface;
@@ -56,7 +58,7 @@ class Controller implements ControllerInterface {
 		$url       = isset( $_POST['url'] ) && is_string( $_POST['url'] ) ? untrailingslashit( esc_url_raw( wp_unslash( $_POST['url'] ) ) ) : '';
 		$is_mobile = isset( $_POST['is_mobile'] ) ? filter_var( wp_unslash( $_POST['is_mobile'] ), FILTER_VALIDATE_BOOLEAN ) : false;
 		$results = isset( $_POST['results'] ) && is_string( $_POST['results'] )
-			? filter_var( wp_unslash( $_POST['results'] ), FILTER_CALLBACK, [ 'options' => [ \LionBoost\Engine\Common\PerformanceHints\BeaconResults::class, 'decode' ] ] )
+			? BeaconResults::decode( (string) filter_var( wp_unslash( $_POST['results'] ), FILTER_VALIDATE_REGEXP, BeaconResults::ENVELOPE ) )
 			: [];
 		$fonts     = $results['preload_fonts'] ?? [];
 

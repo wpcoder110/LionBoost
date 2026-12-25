@@ -37,6 +37,7 @@ class LionBoostUninstall {
 		'lionboost_last_base_url',
 		'lionboost_last_option_hash',
 		'lionboost_debug',
+		'lionboost_diagnostics',
 	];
 
 	/**
@@ -56,13 +57,13 @@ class LionBoostUninstall {
 		'lionboost_database_optimization_process',
 		'lionboost_database_optimization_process_complete',
 		'lionboost_hide_deactivation_form',
-		'lb_preload_running',
+		'lionboost_preload_running',
 		'lionboost_preload_as_tables_count',
 		'lionboost_as_tables_count',
-		'lb_dynamic_lists',
-		'lb_dynamic_lists_delayjs',
+		'lionboost_dynamic_lists',
+		'lionboost_dynamic_lists_delayjs',
 		'lionboost_domain_changed',
-		'lb_dynamic_lists_incompatible_plugins',
+		'lionboost_dynamic_lists_incompatible_plugins',
 		'lionboost_divi_notice',
 		'lionboost_mod_pagespeed_enabled',
 		'lionboost_get_refreshed_fragments_cache',

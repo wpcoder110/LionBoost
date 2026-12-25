@@ -23,6 +23,7 @@ function get_lionboost_option( $option, $default = false ) { // phpcs:ignore Wor
 }
 
 function lionboost_portable_settings( array $settings ): array {
+	unset( $settings['critical_css'] );
 	foreach ( array_keys( $settings ) as $key ) {
 		if ( preg_match( '/^(?:do_cloudflare|cloudflare_|sucur[iy]_|consumer_|version$|previous_version$|offline_mode$)|(?:^|_)(?:key|secret|password|token|credential|credentials)(?:_|$)/i', $key ) ) {
 			unset( $settings[ $key ] );
@@ -35,8 +36,8 @@ function lionboost_import_options( array $incoming, array $current ): array {
 	$portable = lionboost_portable_settings( $incoming );
 	$local    = array_diff_key( $current, lionboost_portable_settings( $current ) );
 	$local   += [ 'offline_mode' => 1 ];
-	$portable['critical_css'] = lionboost_validate_critical_css( $portable['critical_css'] ?? '' );
-	$portable['async_css']    = ! empty( $portable['async_css'] ) && '' !== $portable['critical_css'] ? 1 : 0;
+	unset( $local['critical_css'] );
+	$portable['async_css'] = ! isset( $incoming['critical_css'] ) && ! empty( $portable['async_css'] ) ? 1 : 0;
 	return $local + $portable;
 }
 
@@ -298,13 +299,11 @@ function get_lionboost_cache_reject_uri( $force = false, $show_safe_content = tr
  *
  * @return string A pipe separated list of rejected cookies.
  */
-function get_lionboost_cache_reject_cookies() { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals
-	$logged_in_cookie = explode( COOKIEHASH, LOGGED_IN_COOKIE );
-	$logged_in_cookie = array_map( 'preg_quote', $logged_in_cookie );
-	$logged_in_cookie = implode( '.+', $logged_in_cookie );
-
-	$cookies   = get_lionboost_option( 'cache_reject_cookies', [] );
-	$cookies[] = $logged_in_cookie;
+function get_lionboost_cache_reject_cookies( $for_php_cache = false ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals
+	$cookies = get_lionboost_option( 'cache_reject_cookies', [] );
+	if ( ! $for_php_cache || ! get_lionboost_option( 'cache_logged_user' ) ) {
+		$cookies[] = 'wordpress_logged_in_.+';
+	}
 	$cookies[] = 'wp-postpass_';
 	$cookies[] = 'wptouch_switch_toggle';
 	$cookies[] = 'comment_author_';

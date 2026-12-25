@@ -62,7 +62,7 @@ function lionboost_init() {
 		define( 'LIONBOOST_PLUGIN_SLUG', sanitize_key( LIONBOOST_PLUGIN_NAME ) );
 	}
 
-	require LIONBOOST_INC_PATH . '/API/bypass.php';
+	require_once __DIR__ . '/API/bypass.php';
 
 	$lionboost = new Plugin(
 		LIONBOOST_PATH . 'views',
@@ -83,7 +83,7 @@ function lionboost_init() {
 	require LIONBOOST_COMMON_PATH . 'purge.php';
 
 	if ( is_multisite() && defined( 'SUNRISE' ) && SUNRISE === 'on' && function_exists( 'domain_mapping_siteurl' ) ) {
-		require LIONBOOST_INC_PATH . '/domain-mapping.php';
+		require_once __DIR__ . '/domain-mapping.php';
 	}
 	require LIONBOOST_ADMIN_PATH . 'options.php';
 

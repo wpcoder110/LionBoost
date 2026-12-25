@@ -15,8 +15,8 @@ defined( 'ABSPATH' ) || exit;
 function lionboost_admin_bar( $wp_admin_bar ) {
 	global $pagenow, $post;
 
-	if ( ! empty( $_SERVER['REQUEST_URI'] ) ) {
-		$uri = filter_var( wp_unslash( $_SERVER['REQUEST_URI'], FILTER_SANITIZE_URL ) );
+	if ( ! empty( $_SERVER['REQUEST_URI'] ) && is_string( $_SERVER['REQUEST_URI'] ) ) {
+		$uri = esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) );
 		/**
 		 * Filters to act on the referer url for the admin bar.
 		 *

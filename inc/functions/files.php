@@ -67,19 +67,7 @@ function get_lionboost_config_file() { // phpcs:ignore WordPress.NamingConventio
 	$buffer  = "<?php\n";
 	$buffer .= "defined( 'ABSPATH' ) || exit;\n\n";
 
-	$buffer .= '$lionboost_cookie_hash = \'' . COOKIEHASH . "';\n";
-	$buffer .= '$lionboost_logged_in_cookie = \'' . LOGGED_IN_COOKIE . "';\n";
-
-	/**
-	 * Filters the activation of the common cache for logged-in users.
-	 *
-	 * @since 2.10
-	 *
-	 * @param bool True to activate the common cache, false to ignore.
-	 */
-	if ( apply_filters( 'lionboost_common_cache_logged_users', false ) ) {
-		$buffer .= '$lionboost_common_cache_logged_users = 1;' . "\n";
-	}
+	$buffer .= "// LionBoost cache settings\n";
 
 	if ( ! empty( $options['cache_webp'] ) ) {
 		/** This filter is documented in inc/classes/buffer/class-cache.php */
@@ -116,10 +104,6 @@ function get_lionboost_config_file() { // phpcs:ignore WordPress.NamingConventio
 			$buffer .= '$lionboost_' . $option . ' = ' . (int) $value . ";\n";
 		}
 
-		if ( 'secret_cache_key' === $option ) {
-			$buffer .= '$lionboost_' . $option . ' = \'' . sanitize_key( $value ) . "';\n";
-		}
-
 		if ( 'cache_reject_uri' === $option ) {
 			$buffer .= '$lionboost_' . $option . ' = \'' . get_lionboost_cache_reject_uri( true ) . "';\n";
 		}
@@ -129,16 +113,7 @@ function get_lionboost_config_file() { // phpcs:ignore WordPress.NamingConventio
 		}
 
 		if ( 'cache_reject_cookies' === $option ) {
-			$cookies = get_lionboost_cache_reject_cookies();
-
-			if ( $cookies && get_lionboost_option( 'cache_logged_user' ) ) {
-				// Make sure the "logged-in cookies" are not rejected.
-				$logged_in_cookie = explode( COOKIEHASH, LOGGED_IN_COOKIE );
-				$logged_in_cookie = array_map( 'preg_quote', $logged_in_cookie );
-				$logged_in_cookie = implode( '[^|]*', $logged_in_cookie );
-				$cookies          = preg_replace( '/\|' . $logged_in_cookie . '\|/', '|', '|' . $cookies . '|' );
-				$cookies          = trim( $cookies, '|' );
-			}
+			$cookies = get_lionboost_cache_reject_cookies( true );
 
 			$buffer .= '$lionboost_' . $option . ' = \'' . $cookies . "';\n";
 		}
@@ -254,7 +229,7 @@ function lionboost_delete_config_file() {
 			continue;
 		}
 
-		if ( false === strpos( lionboost_direct_filesystem()->get_contents( $file->getPathname() ), '$lionboost_cookie_hash' ) ) {
+		if ( false === strpos( lionboost_direct_filesystem()->get_contents( $file->getPathname() ), '// LionBoost cache settings' ) ) {
 			continue;
 		}
 
@@ -1081,7 +1056,10 @@ function lionboost_clean_user( $user_id, $lang = '' ) {
 		return;
 	}
 
-	$user_key = rawurlencode( $user->user_login ) . '-' . get_lionboost_option( 'secret_cache_key' );
+	$user_key = \LionBoost\Buffer\Cache::user_bucket( (int) $user_id, (string) get_lionboost_option( 'secret_cache_key' ) );
+	if ( '' === $user_key ) {
+		return;
+	}
 
 	foreach ( $urls as $url ) {
 		$parse_url = get_lionboost_parse_url( $url );
@@ -1315,19 +1293,12 @@ function lionboost_mkdir_p( $target, $filesystem = null ) {
 		return $filesystem->is_dir( $target );
 	}
 
-	// Attempting to create the directory may clutter up our display.
-	if ( lionboost_mkdir( $target ) ) {
-		return true;
-	} elseif ( $filesystem->is_dir( dirname( $target ) ) ) {
+	$parent = dirname( $target );
+	if ( $parent === $target || ( '.' !== $parent && ! $filesystem->is_dir( $parent ) && ! lionboost_mkdir_p( $parent, $filesystem ) ) ) {
 		return false;
 	}
 
-	// If the above failed, attempt to create the parent node, then try again.
-	if ( ( '/' !== $target ) && ( lionboost_mkdir_p( dirname( $target ), $filesystem ) ) ) {
-		return lionboost_mkdir_p( $target, $filesystem );
-	}
-
-	return false;
+	return $filesystem->is_dir( $target ) || lionboost_mkdir( $target ) || $filesystem->is_dir( $target );
 }
 
 /**

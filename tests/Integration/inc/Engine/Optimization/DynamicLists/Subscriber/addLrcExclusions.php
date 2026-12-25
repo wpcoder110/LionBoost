@@ -20,7 +20,7 @@ class Test_AddLrcExclusions extends TestCase {
 	}
 
 	public function tear_down() {
-		remove_filter( 'pre_transient_lb_dynamic_lists', [$this, 'set_dynamic_list'] );
+		remove_filter( 'pre_transient_lionboost_dynamic_lists', [$this, 'set_dynamic_list'] );
 
 		$this->restoreWpHook( 'lionboost_lrc_exclusions' );
 
@@ -32,7 +32,7 @@ class Test_AddLrcExclusions extends TestCase {
 	 */
 	public function testShouldReturnExpected( $config, $expected ) {
 		$this->dynamic_lists = $config['dynamic_lists'];
-		add_filter( 'pre_transient_lb_dynamic_lists', [$this, 'set_dynamic_list'], 12 );
+		add_filter( 'pre_transient_lionboost_dynamic_lists', [$this, 'set_dynamic_list'], 12 );
 
 		$this->assertSame(
 			$expected,

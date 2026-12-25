@@ -222,7 +222,7 @@ class AdminSubscriber implements Event_Manager_Aware_Subscriber_Interface {
 				continue;
 			}
 
-			if ( false === strpos( $this->filesystem->get_contents( $content ), '$lionboost_cookie_hash' ) ) {
+			if ( false === strpos( $this->filesystem->get_contents( $content ), '// LionBoost cache settings' ) ) {
 				continue;
 			}
 

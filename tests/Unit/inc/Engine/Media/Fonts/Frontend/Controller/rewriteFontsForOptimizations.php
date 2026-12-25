@@ -24,6 +24,8 @@ class Test_RewriteFontsForOptimizations extends FilesystemTestCase {
 
 	public function set_up() {
 		parent::set_up();
+		Functions\when( 'esc_attr' )->returnArg();
+		Functions\when( 'esc_url' )->returnArg();
 
 		Functions\when( 'get_current_blog_id' )->justReturn( 1 );
 

@@ -41,7 +41,6 @@
 		"php": ">=7.4",
 		"cloudflare/cf-ip-rewrite": "^1.0",
 		"composer/installers": "^1.0 || ^2.0",
-		"voku/simple_html_dom": "^4.8",
 		"wp-media/apply-filters-typed": "^1.0"
 	},
 	"require-dev": {
@@ -58,7 +57,7 @@
 		"phpcompatibility/phpcompatibility-wp": "^2.0",
 		"phpunit/phpunit": "^7.5 || ^8 || ^9",
 		"psr/container": "1.1.1",
-		"woocommerce/action-scheduler": "4.1.0",
+		"woocommerce/action-scheduler": "4.2.0",
 		"wp-coding-standards/wpcs": "^3",
 		"wp-media/background-processing": "^1.3",
 		"wp-media/monolog": "^0.0",

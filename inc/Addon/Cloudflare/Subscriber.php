@@ -275,7 +275,7 @@ class Subscriber implements Subscriber_Interface {
 				),
 			];
 
-			set_transient( get_current_user_id() . '_cloudflare_purge_result', $cf_purge_result );
+			set_transient( 'lionboost_cloudflare_purge_result_' . get_current_user_id(), $cf_purge_result );
 
 			return;
 		}
@@ -305,7 +305,7 @@ class Subscriber implements Subscriber_Interface {
 			];
 		}
 
-		set_transient( get_current_user_id() . '_cloudflare_purge_result', $cf_purge_result );
+		set_transient( 'lionboost_cloudflare_purge_result_' . get_current_user_id(), $cf_purge_result );
 	}
 
 	/**
@@ -502,7 +502,7 @@ class Subscriber implements Subscriber_Interface {
 				'</strong>&nbsp;'
 			),
 		];
-		$update = get_transient( get_current_user_id() . '_cloudflare_update_settings' );
+		$update = get_transient( 'lionboost_cloudflare_update_settings_' . get_current_user_id() );
 
 		if ( false !== $update ) {
 			$result = $update;
@@ -510,7 +510,7 @@ class Subscriber implements Subscriber_Interface {
 
 		$result[] = $this->save_cloudflare_devmode( $value['cloudflare_devmode'] );
 
-		set_transient( get_current_user_id() . '_cloudflare_update_settings', $result );
+		set_transient( 'lionboost_cloudflare_update_settings_' . get_current_user_id(), $result );
 	}
 
 	/**
@@ -560,7 +560,7 @@ class Subscriber implements Subscriber_Interface {
 
 		$result = array_merge( $result, $this->save_cloudflare_auto_settings( $value['cloudflare_auto_settings'], $value['cloudflare_old_settings'] ) );
 
-		set_transient( get_current_user_id() . '_cloudflare_update_settings', $result );
+		set_transient( 'lionboost_cloudflare_update_settings_' . get_current_user_id(), $result );
 	}
 
 	/**
@@ -645,7 +645,7 @@ class Subscriber implements Subscriber_Interface {
 			return $value;
 		}
 
-		delete_transient( get_current_user_id() . '_cloudflare_update_settings' );
+		delete_transient( 'lionboost_cloudflare_update_settings_' . get_current_user_id() );
 		delete_transient( 'lionboost_cloudflare_is_api_keys_valid' );
 
 		return $value;

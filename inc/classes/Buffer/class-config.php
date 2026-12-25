@@ -43,12 +43,31 @@ class Config {
 			return;
 		}
 
-		if ( ! isset( $args['server'] ) && ! empty( $_SERVER ) && is_array( $_SERVER ) ) {
-			$args['server'] = $_SERVER;
-		}
-
 		self::$config_dir_path = rtrim( $args['config_dir_path'], '/' ) . '/';
-		self::$server          = ! empty( $args['server'] ) && is_array( $args['server'] ) ? $args['server'] : [];
+		self::$server          = [];
+		// The drop-in runs before the WordPress sanitizers are available.
+		$allowed = [
+			'HTTP_HOST', 'REQUEST_METHOD', 'REQUEST_URI', 'HTTP_USER_AGENT', 'HTTP_ACCEPT',
+			'HTTP_ACCEPT_ENCODING', 'HTTP_IF_MODIFIED_SINCE', 'HTTPS', 'SERVER_PORT', 'SERVER_PROTOCOL',
+		];
+		$rules = array_fill_keys( $allowed, [
+			'filter'  => FILTER_VALIDATE_REGEXP,
+			'options' => [ 'regexp' => '/^[^\x00-\x1f\x7f<>]*$/D' ],
+		] );
+		$source = $args['server'] ?? $_SERVER;
+		$server = filter_var_array( is_array( $source ) ? $source : [], $rules, false );
+		foreach ( $allowed as $name ) {
+			$value = $server[ $name ] ?? null;
+			if ( ! is_string( $value ) ) {
+				continue;
+			}
+			if ( 'REQUEST_URI' === $name ) {
+				$value = filter_var( $value, FILTER_SANITIZE_URL );
+			} elseif ( 'HTTP_HOST' === $name && ! preg_match( '/^[a-z0-9.\[\]:_-]+$/iD', $value ) ) {
+				continue;
+			}
+			self::$server[ $name ] = $value;
+		}
 	}
 
 	/**
@@ -117,15 +136,11 @@ class Config {
 		include $config_file_path['path'];
 
 		$config = [
-			'cookie_hash'               => '',
-			'logged_in_cookie'          => '',
-			'common_cache_logged_users' => 0,
 			'cache_mobile_files_tablet' => 'desktop',
 			'cache_ssl'                 => 0,
 			'cache_webp'                => 0,
 			'cache_mobile'              => 0,
 			'do_caching_mobile_files'   => 0,
-			'secret_cache_key'          => '',
 			'cache_reject_uri'          => '',
 			'cache_query_strings'       => [],
 			'cache_ignored_parameters'  => [],

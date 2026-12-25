@@ -41,6 +41,8 @@ class Subscriber implements Subscriber_Interface {
 	 */
 	public static function get_subscribed_events(): array {
 		return [
+			'wp_enqueue_scripts' => 'enqueue_beacon',
+			'wp_script_attributes' => 'identify_beacon',
 			'lionboost_buffer'                   => [
 				[ 'record_page_hosts', 1 ],
 				[ 'maybe_apply_optimizations', 17 ],
@@ -96,7 +98,7 @@ class Subscriber implements Subscriber_Interface {
 			return;
 		}
 
-		ob_start( [ $this, 'performance_hints_buffer' ] );
+		\LionBoost\Buffer\Abstract_Buffer::start_buffer( [ $this, 'performance_hints_buffer' ] );
 	}
 
 	/**
@@ -115,5 +117,17 @@ class Subscriber implements Subscriber_Interface {
 		 * @param $buffer string HTML content.
 		 */
 		return wpm_apply_filters_typed( 'string', 'lionboost_performance_hints_buffer', $buffer );
+	}
+
+	/** Keep the completion marker on the external script during optimization. */
+	public function identify_beacon( array $attributes ): array {
+		if ( 'lionboost-beacon-js' === ( $attributes['id'] ?? '' ) ) {
+			$attributes['data-name'] = 'lb-beacon';
+		}
+		return $attributes;
+	}
+
+	public function enqueue_beacon(): void {
+		$this->processor->enqueue_beacon();
 	}
 }

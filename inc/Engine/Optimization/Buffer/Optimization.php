@@ -43,7 +43,7 @@ class Optimization extends Abstract_Buffer {
 			return;
 		}
 
-		ob_start( [ $this, 'maybe_process_buffer' ] );
+		\LionBoost\Buffer\Abstract_Buffer::start_buffer( [ $this, 'maybe_process_buffer' ] );
 	}
 
 	/**

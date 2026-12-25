@@ -31,7 +31,7 @@ class test_GetLists extends FilesystemTestCase {
 		if ( false === $transient ) {
 			Functions\expect( 'set_transient' )
 				->once()
-				->with( 'lb_dynamic_lists', Mockery::type( 'object' ), WEEK_IN_SECONDS );
+				->with( 'lionboost_dynamic_lists', Mockery::type( 'object' ), WEEK_IN_SECONDS );
 		}
 
 		$this->assertEquals(

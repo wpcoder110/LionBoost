@@ -63,8 +63,8 @@ class SyntaxHighlighter implements Subscriber_Interface, PluginCompatibilityInte
 		return array_merge(
 			$excluded_scripts,
 			[
-				lionboost_clean_exclude_file( plugins_url( 'syntaxhighlighter/syntaxhighlighter3/scripts/(.*).js' ) ),
-				lionboost_clean_exclude_file( plugins_url( 'syntaxhighlighter/syntaxhighlighter2/scripts/(.*).js' ) ),
+				lionboost_clean_exclude_file( trailingslashit( plugins_url() ) . 'syntaxhighlighter/syntaxhighlighter3/scripts/(.*).js' ),
+				lionboost_clean_exclude_file( trailingslashit( plugins_url() ) . 'syntaxhighlighter/syntaxhighlighter2/scripts/(.*).js' ),
 			]
 		);
 	}

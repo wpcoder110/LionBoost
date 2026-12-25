@@ -35,30 +35,6 @@ settings_errors( $data['slug'] ); ?>
 		</header>
 
 		<section class="lb-Content">
-			<?php // Same page lookup as pageManager.js, run before the first paint, at the start of the content so that no section is painted before it: the other sections and the sidebar stay hidden without a flash (pageManager.js removes the style). ?>
-			<script>
-				( function () {
-					try {
-						var page = window.location.hash.slice( 1 ).split( '=' )[0] || window.localStorage.getItem( 'lb-hash' ) || 'dashboard';
-
-						var content = document.querySelector( '.lb-Content' );
-
-						content.dataset.page = page;
-
-						// pageManager.js adds it on every page: adding it now avoids a width change (layout shift) of the
-						// content and sidebar when the script runs, and applies the Dashboard container styles at first paint.
-						content.classList.add( 'isNotFull' );
-
-						if ( /^[\w-]+$/.test( page ) ) {
-							var style = document.createElement( 'style' );
-							style.id = 'lb-first-paint';
-							style.textContent = '.lb-Content .lb-Page:not(#' + page + '){display:none}';
-							style.setAttribute( 'data-page', page );
-							document.head.appendChild( style );
-						}
-					} catch ( e ) {}
-				}() );
-			</script>
 			<form action="options.php" method="POST" id="<?php echo esc_attr( $data['slug'] ); ?>_options">
 				<?php settings_fields( $data['slug'] ); ?>
 				<?php $this->render_form_sections(); ?>
@@ -68,17 +44,6 @@ settings_errors( $data['slug'] ); ?>
 			<?php
 			$this->render_tools_section( $data['tools_page'] );
 			?>
-			<script>
-				// An unknown page must not blank the screen: drop the first paint style when the section does not exist.
-				( function () {
-					var style = document.getElementById( 'lb-first-paint' );
-					var section = style ? document.getElementById( style.getAttribute( 'data-page' ) ) : null;
-
-					if ( style && ( ! section || ! section.classList.contains( 'lb-Page' ) ) ) {
-						style.remove();
-					}
-				}() );
-			</script>
 		</section>
 
 		<?php

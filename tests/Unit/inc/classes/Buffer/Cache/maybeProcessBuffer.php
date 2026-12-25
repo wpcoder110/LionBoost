@@ -28,15 +28,14 @@ class Test_MaybeProcessBuffer extends TestCase {
 
 		$config->shouldReceive( 'get_host' )->andReturn( 'example.org' );
 		$config->shouldReceive( 'get_config' )->with( 'url_no_dots' )->andReturn( 0 );
-		$config->shouldReceive( 'get_config' )->with( 'cookie_hash' )->andReturn( self::COOKIE_HASH );
-		$config->shouldReceive( 'get_config' )->with( 'logged_in_cookie' )->andReturn( 'wordpress_logged_in_' . self::COOKIE_HASH );
-		$config->shouldReceive( 'get_config' )->with( 'secret_cache_key' )->andReturn( 'supersecretcachekey' );
 
 		$tests->shouldReceive( 'can_process_buffer' )->andReturn( true );
 		$tests->shouldReceive( 'get_clean_request_uri' )->andReturn( '/some-page/' );
 		$tests->shouldReceive( 'has_rejected_cookie' )->andReturn( false );
 		$tests->shouldReceive( 'get_raw_request_uri' )->andReturn( '/some-page/' );
-		// Logged-in cookie without a companion cookie: WordPress rendered the page as that user.
+		// A login marker alone is never proof of a session.
+		Functions\when( 'get_option' )->justReturn( [ 'cache_logged_user' => 1 ] );
+		Functions\when( 'get_current_user_id' )->justReturn( 0 );
 		$tests->shouldReceive( 'get_cookies' )->andReturn(
 			[
 				'wordpress_logged_in_' . self::COOKIE_HASH => 'john|9999999999|token|hmac',

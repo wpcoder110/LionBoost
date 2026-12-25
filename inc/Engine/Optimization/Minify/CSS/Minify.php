@@ -33,7 +33,7 @@ class Minify extends AbstractCSSOptimization implements ProcessorInterface {
 		}
 
 		foreach ( $styles as $style ) {
-			if ( defined( 'LIONBOOST_WPORG_BUILD' ) && ! lionboost_local_resource( $style['url'] ) ) {
+			if ( ! lionboost_local_resource( $style['url'] ) ) {
 				continue;
 			}
 

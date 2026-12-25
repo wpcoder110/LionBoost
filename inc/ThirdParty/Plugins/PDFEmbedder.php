@@ -78,7 +78,7 @@ class PDFEmbedder implements Subscriber_Interface, PluginCompatibilityInterface 
 	 */
 	private function pdfembedder_free_scripts() {
 		return [
-			lionboost_clean_exclude_file( plugins_url( '/pdf-embedder/js/(.*).js' ) ),
+			lionboost_clean_exclude_file( trailingslashit( plugins_url() ) . 'pdf-embedder/js/(.*).js' ),
 		];
 	}
 
@@ -89,8 +89,8 @@ class PDFEmbedder implements Subscriber_Interface, PluginCompatibilityInterface 
 	 */
 	private function pdfembedder_premium_scripts() {
 		return [
-			lionboost_clean_exclude_file( plugins_url( '/PDFEmbedder-premium/js/pdfjs/(.*).js' ) ),
-			lionboost_clean_exclude_file( plugins_url( '/PDFEmbedder-premium/js/(.*).js' ) ),
+			lionboost_clean_exclude_file( trailingslashit( plugins_url() ) . 'PDFEmbedder-premium/js/pdfjs/(.*).js' ),
+			lionboost_clean_exclude_file( trailingslashit( plugins_url() ) . 'PDFEmbedder-premium/js/(.*).js' ),
 		];
 	}
 
@@ -101,8 +101,8 @@ class PDFEmbedder implements Subscriber_Interface, PluginCompatibilityInterface 
 	 */
 	private function pdfembedder_secure_scripts() {
 		return [
-			lionboost_clean_exclude_file( plugins_url( '/PDFEmbedder-premium-secure/js/pdfjs/(.*).js' ) ),
-			lionboost_clean_exclude_file( plugins_url( '/PDFEmbedder-premium-secure/js/(.*).js' ) ),
+			lionboost_clean_exclude_file( trailingslashit( plugins_url() ) . 'PDFEmbedder-premium-secure/js/pdfjs/(.*).js' ),
+			lionboost_clean_exclude_file( trailingslashit( plugins_url() ) . 'PDFEmbedder-premium-secure/js/(.*).js' ),
 		];
 	}
 }

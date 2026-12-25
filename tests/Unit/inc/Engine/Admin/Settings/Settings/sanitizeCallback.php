@@ -22,6 +22,12 @@ class Test_SanitizeCallback extends TestCase {
 
 	public function setUp(): void {
 		parent::setUp();
+		if ( ! defined( 'LIONBOOST_SLUG' ) ) {
+			define( 'LIONBOOST_SLUG', 'lionboost_settings' );
+		}
+		Functions\when( 'get_option' )->justReturn( [] );
+		Functions\when( 'sanitize_text_field' )->returnArg();
+		Functions\when( 'sanitize_email' )->returnArg();
 
 		$this->options = Mockery::mock( Options_Data::class );
 		$this->options->shouldReceive( 'get' )

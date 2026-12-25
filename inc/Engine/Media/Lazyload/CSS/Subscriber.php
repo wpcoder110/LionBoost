@@ -215,21 +215,7 @@ class Subscriber implements Subscriber_Interface, LoggerAwareInterface {
 		 */
 		$threshold = (int) apply_filters( 'lionboost_lazyload_threshold', 300 );
 
-		$script_path = lionboost_get_constant( 'LIONBOOST_ASSETS_JS_PATH' ) . 'lazyload-css.min.js';
-
-		if ( ! $this->filesystem->exists( $script_path ) ) {
-			return;
-		}
-
-		$content = $this->filesystem->get_contents( $script_path );
-
-		if ( ! $content ) {
-			return;
-		}
-
-		wp_register_script( 'lionboost_lazyload_css', '', [], false, true ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.NoExplicitVersion
-		wp_enqueue_script( 'lionboost_lazyload_css' );
-		wp_add_inline_script( 'lionboost_lazyload_css', $content, 'after' );
+		wp_enqueue_script( 'lionboost_lazyload_css', lionboost_get_constant( 'LIONBOOST_ASSETS_JS_URL' ) . 'lazyload-css.js', [], lionboost_get_constant( 'LIONBOOST_VERSION' ), true );
 		wp_localize_script(
 			'lionboost_lazyload_css',
 			'lionboost_lazyload_css_data',

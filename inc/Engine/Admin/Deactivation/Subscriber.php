@@ -31,7 +31,7 @@ class Subscriber implements Subscriber_Interface {
 			'admin_footer-plugins.php'                    => 'insert_deactivation_intent_form',
 			'admin_enqueue_scripts'                       => 'add_modal_assets',
 			'admin_post_lionboost_deactivation'              => 'safe_mode_or_deactivate',
-			'plugin_action_links_lionboost/lionboost.php' => 'add_data_attribute',
+			'plugin_action_links_' . plugin_basename( LIONBOOST_FILE ) => 'add_data_attribute',
 		];
 	}
 
@@ -71,12 +71,12 @@ class Subscriber implements Subscriber_Interface {
 
 		$referer = wp_get_referer();
 
-		if ( ! current_user_can( 'manage_options' ) ) {
+		if ( ! current_user_can( 'manage_options' ) || ! current_user_can( 'deactivate_plugin', plugin_basename( LIONBOOST_FILE ) ) ) {
 			wp_safe_redirect( $referer );
 			exit;
 		}
 
-		$mode = isset( $_POST['mode'] ) ? sanitize_key( $_POST['mode'] ) : '';
+		$mode = isset( $_POST['mode'] ) && is_string( $_POST['mode'] ) ? sanitize_key( wp_unslash( $_POST['mode'] ) ) : '';
 
 		if ( 'safe_mode' === $mode ) {
 				$this->deactivation->activate_safe_mode();

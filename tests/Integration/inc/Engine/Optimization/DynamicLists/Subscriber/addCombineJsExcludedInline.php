@@ -11,7 +11,7 @@ use LionBoost\Tests\Integration\TestCase;
  */
 class Test_AddCombineJsExcludedInline extends TestCase {
 	public function tear_down() {
-		delete_transient( 'lb_dynamic_lists' );
+		delete_transient( 'lionboost_dynamic_lists' );
 
 		$this->restoreWpHook( 'lionboost_excluded_inline_js_content' );
 
@@ -28,7 +28,7 @@ class Test_AddCombineJsExcludedInline extends TestCase {
 	 * @dataProvider configTestData
 	 */
 	public function testShouldReturnExpected( $original, $list, $expected ) {
-		set_transient( 'lb_dynamic_lists', $list, HOUR_IN_SECONDS );
+		set_transient( 'lionboost_dynamic_lists', $list, HOUR_IN_SECONDS );
 
 		$this->assertSame(
 			$expected,

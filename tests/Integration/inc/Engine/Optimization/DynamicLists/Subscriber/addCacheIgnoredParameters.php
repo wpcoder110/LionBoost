@@ -11,7 +11,7 @@ use LionBoost\Tests\Integration\TestCase;
  */
 class Test_AddCacheIgnoredParameters extends TestCase {
 	public function tear_down() {
-		delete_transient( 'lb_dynamic_lists' );
+		delete_transient( 'lionboost_dynamic_lists' );
 
 		parent::tear_down();
 	}
@@ -20,7 +20,7 @@ class Test_AddCacheIgnoredParameters extends TestCase {
 	 * @dataProvider configTestData
 	 */
 	public function testShouldReturnExpected( $original, $list, $expected ) {
-		set_transient( 'lb_dynamic_lists', $list, HOUR_IN_SECONDS );
+		set_transient( 'lionboost_dynamic_lists', $list, HOUR_IN_SECONDS );
 
 		$this->assertSame(
 			$expected,

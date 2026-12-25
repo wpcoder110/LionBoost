@@ -18,7 +18,7 @@ class Test_AddStagingExclusions extends TestCase {
 	}
 
 	public function tear_down() {
-		remove_filter( 'pre_transient_lb_dynamic_lists', [$this, 'set_dynamic_list'] );
+		remove_filter( 'pre_transient_lionboost_dynamic_lists', [$this, 'set_dynamic_list'] );
 
 		$this->restoreWpHook( 'lionboost_staging_list' );
 
@@ -30,7 +30,7 @@ class Test_AddStagingExclusions extends TestCase {
 	 */
 	public function testShouldReturnExpected( $original, $list, $expected ) {
 		$this->dynamic_list = $list;
-		add_filter( 'pre_transient_lb_dynamic_lists', [$this, 'set_dynamic_list'], 12 );
+		add_filter( 'pre_transient_lionboost_dynamic_lists', [$this, 'set_dynamic_list'], 12 );
 
 		$this->assertSame(
 			$expected,

@@ -39,14 +39,8 @@ class TestInsertLazyloadScript extends TestCase {
 
 		if($config['is_allowed']) {
 
-			$this->filesystem->shouldReceive('exists')->with($expected['path'])->andReturn($config['exists']);
-
-			$this->filesystem->shouldReceive('get_contents')->with($expected['path'])->andReturn($config['script_data']);
-
 			Filters\expectApplied('lionboost_lazyload_threshold')->with(300)->andReturn($config['threshold']);
-			Functions\expect('wp_register_script')->with('lionboost_lazyload_css', '', [], false, true);
-			Functions\expect('wp_enqueue_script')->with('lionboost_lazyload_css');
-			Functions\expect('wp_add_inline_script')->with('lionboost_lazyload_css', $expected['script_data'], 'after');
+			Functions\expect('wp_enqueue_script')->with('lionboost_lazyload_css', $config['LIONBOOST_ASSETS_JS_URL'] . 'lazyload-css.js', [], $config['LIONBOOST_VERSION'], true);
 			Functions\expect('wp_localize_script')->with('lionboost_lazyload_css', 'lionboost_lazyload_css_data', $expected['data']);
 		}
 

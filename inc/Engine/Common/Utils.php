@@ -191,29 +191,20 @@ class Utils {
 			]
 		);
 
-		$nonce = wp_create_nonce( 'lionboost_ignore_' . $notice_info['dismiss_button'] );
-		?>
-		<script>
-			window.addEventListener( 'DOMContentLoaded', function() {
-				var notice = document.getElementById( '<?php echo esc_js( $notice_id ); ?>' );
-				if ( ! notice ) {
-					return;
-				}
-
-				notice.addEventListener( 'click', function( event ) {
-					var target = event.target;
-
-					if ( ! target.closest( '.notice-dismiss' ) ) {
-						return;
-					}
-
-					var httpRequest = new XMLHttpRequest();
-					httpRequest.open( 'GET', '<?php echo esc_url( admin_url( 'admin-ajax.php' ) ); ?>?action=lionboost_ignore&box=<?php echo esc_js( rawurlencode( $notice_info['dismiss_button'] ) ); ?>&_wpnonce=<?php echo esc_js( $nonce ); ?>' );
-					httpRequest.send();
-				} );
-			} );
-		</script>
-		<?php
+		$url = add_query_arg(
+			[
+				'action'   => 'lionboost_ignore',
+				'box'      => $notice_info['dismiss_button'],
+				'_wpnonce' => wp_create_nonce( 'lionboost_ignore_' . $notice_info['dismiss_button'] ),
+			],
+			admin_url( 'admin-ajax.php' )
+		);
+		wp_enqueue_script( 'lionboost-notice', LIONBOOST_ASSETS_JS_URL . 'lionboost-notice.js', [], LIONBOOST_VERSION, true );
+		wp_add_inline_script(
+			'lionboost-notice',
+			'window.lionboostNotices = window.lionboostNotices || {}; window.lionboostNotices[' . wp_json_encode( $notice_id ) . '] = ' . wp_json_encode( esc_url_raw( $url ), JSON_HEX_TAG | JSON_HEX_AMP ) . ';',
+			'before'
+		);
 	}
 
 	/**

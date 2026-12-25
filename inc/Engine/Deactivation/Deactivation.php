@@ -52,7 +52,7 @@ class Deactivation {
 			$container->get( $deactivator );
 		}
 
-		if ( ! isset( $_GET['lionboost_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_GET['lionboost_nonce'] ), 'force_deactivation' ) ) {
+		if ( ! isset( $_GET['lionboost_nonce'] ) || ! is_string( $_GET['lionboost_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['lionboost_nonce'] ) ), 'force_deactivation' ) ) {
 			$causes = [];
 
 			// .htaccess problem.
@@ -70,7 +70,7 @@ class Deactivation {
 			$causes = (array) apply_filters( 'lionboost_prevent_deactivation', $causes );
 
 			if ( count( $causes ) ) {
-				set_transient( get_current_user_id() . '_donotdeactivatelionboost', $causes );
+				set_transient( 'lionboost_deactivation_blocked_' . get_current_user_id(), $causes );
 				wp_safe_redirect( wp_get_referer() );
 				die();
 			}

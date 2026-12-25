@@ -29,6 +29,11 @@ class Test_Optimize extends TestCase {
 
 	public function setUp(): void {
 		parent::setUp();
+		Functions\when( 'wp_get_script_tag' )->alias( static function ( $attributes ) {
+			return sprintf( '<script src="%s" data-minify="%s"></script>', $attributes['src'], $attributes['data-minify'] );
+		} );
+		Functions\when( 'lionboost_local_url' )->justReturn( true );
+		Functions\when( 'lionboost_local_resource' )->justReturn( true );
 
 		$this->minify = Mockery::mock( Minify\JS::class );
 		$this->minify->shouldReceive( 'add' );
